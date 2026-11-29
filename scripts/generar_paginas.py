@@ -1,6 +1,8 @@
 """Genera los historiales, simulacros, noticias y el sitemap público."""
 
 import json
+from collections import defaultdict
+from datetime import date
 from html import escape
 from xml.etree import ElementTree as ET
 
@@ -10,9 +12,11 @@ from generar_html import (
 )
 
 DOMINIO = "https://examenesperu.netlify.app"
+RUTA_DICIEMBRE = "/calendario/diciembre-2026/"
 RUTAS = (
     "/",
     "/acerca-de/",
+    RUTA_DICIEMBRE,
     "/guia-preparacion-examen-admision-peru/",
     "/historial/",
     "/practica-admision/",
@@ -267,6 +271,7 @@ def generar_simulacros() -> tuple:
         tarjetas.setdefault(institucion["id"], []).append(tarjeta)
         guardar_pagina(ruta, "simulacros.template.html", {
             "TITULO": escape(titulo),
+            "TITULO_BUSQUEDA": escape(titulo + " | Preguntas resueltas"),
             "CANONICAL": DOMINIO + ruta,
             "DESCRIPCION": descripcion,
             "SCRIPT": '    <script src="/practica-admision/practica.js" defer></script>',
@@ -280,8 +285,9 @@ def generar_simulacros() -> tuple:
     )
     guardar_pagina(rutas[0], "simulacros.template.html", {
         "TITULO": "Simulacros de admisión por universidad",
+        "TITULO_BUSQUEDA": "Simulacros de admisión resueltos | UNI, San Marcos y más",
         "CANONICAL": DOMINIO + rutas[0],
-        "DESCRIPCION": "Elige una universidad para resolver ejercicios originales o practicar con un cuadernillo histórico. Revisa tus respuestas y las soluciones.",
+        "DESCRIPCION": "Practica con simulacros de la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios o cuadernillos históricos y revisa la corrección y las soluciones.",
         "SCRIPT": "",
         "MIGAS": '<a href="/">Inicio</a> / Simulacros',
         "CONTENIDO": catalogo,
@@ -302,6 +308,8 @@ def generar_noticias() -> tuple:
         ruta = ruta_noticia(noticia)
         rutas.append(ruta)
         titulo, resumen = escape(noticia["titulo"]), escape(noticia["resumen"])
+        titulo_busqueda = escape(noticia.get("titulo_busqueda", noticia["titulo"]))
+        descripcion = escape(noticia.get("descripcion_busqueda", noticia["resumen"]))
         lugar = escape(noticia["lugar"])
         entrada = escape(noticia["entrada"])
         pie_foto = escape(noticia["pie_foto"])
@@ -320,6 +328,18 @@ def generar_noticias() -> tuple:
             for nombre, url in noticia["fuentes"]
         )
         publicado = fecha_html(noticia["publicado"])
+        marcado = {
+            "@context": "https://schema.org", "@type": "NewsArticle",
+            "mainEntityOfPage": DOMINIO + ruta, "headline": noticia["titulo"],
+            "description": noticia["resumen"], "image": [DOMINIO + imagen_noticia(noticia)],
+            "datePublished": noticia["publicado"], "inLanguage": "es-PE",
+            "author": {"@type": "Organization", "name": "Redacción de Exámenes Perú", "url": DOMINIO + "/acerca-de/"},
+            "publisher": {"@type": "Organization", "name": "Exámenes Perú", "url": DOMINIO + "/"},
+        }
+        datos_articulo = json.dumps(marcado, ensure_ascii=False).replace("<", "\\u003c")
+        guia = ""
+        if noticia["fecha_examen"].startswith("2026-12-"):
+            guia = f'                    <p><a href="{RUTA_DICIEMBRE}">Comparar los exámenes de diciembre de 2026</a></p>'
         relacionados = "\n".join(
             f"""                <li>
                     <a href="{escape(ruta_noticia(otra))}">
@@ -352,6 +372,7 @@ def generar_noticias() -> tuple:
                     <dl>
 {fechas}
                     </dl>
+{guia}
                 </aside>
                 <div class="news-article-text">
                     <p class="news-opening">{entrada}</p>
@@ -372,8 +393,9 @@ def generar_noticias() -> tuple:
             </ul>
         </section>"""
         guardar_pagina(ruta, "noticias.template.html", {
-            "TITULO": titulo, "DESCRIPCION": resumen, "CANONICAL": f"{DOMINIO}{ruta}",
+            "TITULO_BUSQUEDA": titulo_busqueda, "DESCRIPCION": descripcion, "CANONICAL": f"{DOMINIO}{ruta}",
             "TIPO": "article", "NAV_ACTIVA": "", "CONTENIDO": contenido,
+            "ESTRUCTURADOS": f'    <script type="application/ld+json">{datos_articulo}</script>',
             "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}{escape(imagen_noticia(noticia))}">',
             "MIGAS": '<a href="/">Inicio</a> / <a href="/noticias/">Noticias</a>',
         })
@@ -396,12 +418,72 @@ def generar_noticias() -> tuple:
 {lista}
         </div>"""
     guardar_pagina(ruta_indice, "noticias.template.html", {
-        "TITULO": titulo_indice, "DESCRIPCION": bajada_indice, "CANONICAL": f"{DOMINIO}{ruta_indice}",
+        "TITULO_BUSQUEDA": titulo_indice + " | Exámenes Perú", "DESCRIPCION": bajada_indice, "CANONICAL": f"{DOMINIO}{ruta_indice}",
         "TIPO": "website", "NAV_ACTIVA": ' aria-current="page"', "CONTENIDO": contenido_indice,
-        "OG_IMAGEN": "",
+        "OG_IMAGEN": "", "ESTRUCTURADOS": "",
         "MIGAS": '<a href="/">Inicio</a> / <span aria-current="page">Noticias</span>',
     })
     return tuple(rutas)
+
+
+def generar_agenda_diciembre():
+    calendario = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
+    universidades = {u["id"]: u for u in cargar_padron()["universidades"]}
+    jornadas = defaultdict(list)
+    for evento in calendario["eventos"]:
+        if evento["fecha"].startswith("2026-12-"):
+            jornadas[evento["fecha"]].append(evento)
+
+    dias, saltos = [], []
+    for dia, eventos in sorted(jornadas.items()):
+        numero = date.fromisoformat(dia).day
+        saltos.append(f'<a href="#dia-{numero}">{numero} dic.</a>')
+        filas = []
+        for evento in sorted(eventos, key=lambda e: universidades[e["institucion"]]["siglas"]):
+            universidad = universidades[evento["institucion"]]
+            cierre = evento.get("inscripcion", {}).get("fin")
+            plazo = f"Inscripción hasta el {fecha_html(cierre)}." if cierre else "Consulta el plazo de inscripción en la convocatoria."
+            ubicacion = escape(evento.get("ubicacion", universidad["sede"]))
+            fuente = enlace_oficial(evento["fuente"], "Convocatoria oficial", universidad["siglas"])
+            filas.append(f"""                <li>{logo_html(universidad)}<div>
+                    <h3>{escape(universidad["siglas"])} · {escape(universidad["nombre"])}</h3>
+                    <p>{escape(evento["proceso"])}</p><p class="month-place">{ubicacion}</p>
+                    <p>{plazo} {fuente}</p></div></li>""")
+        lista = "\n".join(filas)
+        dias.append(f"""            <section class="month-day" id="dia-{numero}">
+                <h2><time datetime="{dia}">{numero} de diciembre</time></h2>
+                <ul>
+{lista}
+                </ul>
+            </section>""")
+
+    listado = "\n".join(dias)
+    notas = [n for n in cargar_noticias() if n["fecha_examen"].startswith("2026-12-")]
+    lecturas = "".join(f'<li><a href="{ruta_noticia(n)}">{escape(n["titulo"])}</a></li>' for n in notas)
+    titulo = "Exámenes de admisión en Perú en diciembre de 2026"
+    descripcion = "Compara las fechas de la UNI, la UNAC, la UNSAAC y otras universidades. Revisa las modalidades, los plazos de inscripción y la convocatoria oficial por día."
+    contenido = f"""        <header class="month-cover">
+            <h1>{titulo}</h1><p>{descripcion}</p>
+            <nav aria-label="Saltar al día del examen">{''.join(saltos)}</nav>
+        </header>
+        <div class="month-layout">
+            <div>
+{listado}
+            </div>
+            <aside class="month-advice">
+                <h2>Antes de elegir la fecha</h2>
+                <p>El 13 de diciembre coinciden el examen escolar de la UNI y la evaluación del Centro Pre y otras modalidades de la UNAC. Si piensas presentarte a ambos, comprueba la sede y la hora de ingreso antes de pagar.</p>
+                <p>Para el examen general de la UNAC, el 20 de diciembre, el pago cierra el 16 y la inscripción el 17. Guarda ambos plazos.</p>
+                <h2>Guías por universidad</h2><ul>{lecturas}</ul>
+                <a href="/#calendario">Consultar otros meses</a>
+            </aside>
+        </div>"""
+    guardar_pagina(RUTA_DICIEMBRE, "noticias.template.html", {
+        "TITULO_BUSQUEDA": "Exámenes de admisión en diciembre 2026 | Perú",
+        "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + RUTA_DICIEMBRE,
+        "TIPO": "website", "NAV_ACTIVA": "", "OG_IMAGEN": "", "ESTRUCTURADOS": "",
+        "CONTENIDO": contenido, "MIGAS": '<a href="/">Inicio</a> / Calendario de diciembre',
+    })
 
 
 def generar_sitemap(rutas):
@@ -421,4 +503,5 @@ def generar_sitemap(rutas):
 
 if __name__ == "__main__":
     generar_historiales()
+    generar_agenda_diciembre()
     generar_sitemap(RUTAS + generar_simulacros() + generar_noticias())

@@ -1,6 +1,8 @@
 [
   {
     "slug": "uni-ingreso-escolar-2027-1",
+    "titulo_busqueda": "Ingreso Escolar UNI 2027-1 | Inscripción y 18 sedes",
+    "descripcion_busqueda": "El examen escolar UNI 2027-1 es el 13 de diciembre de 2026. Revisa quiénes pueden postular, dónde rendir el examen y cómo inscribirte hasta el día 7.",
     "institucion": "uni",
     "imagen": "uni",
     "lugar": "Lima y sedes regionales",
@@ -26,6 +28,8 @@
   },
   {
     "slug": "unac-examen-general-diciembre-2026",
+    "titulo_busqueda": "Examen de admisión UNAC 2026-II | 20 de diciembre",
+    "descripcion_busqueda": "El examen general UNAC 2026-II es el 20 de diciembre. Revisa el plazo de pago del 16, el cierre de inscripción del 17 y las fechas del Centro Pre.",
     "institucion": "unac",
     "imagen": "unac",
     "lugar": "Callao",
@@ -53,6 +57,8 @@
   },
   {
     "slug": "unsaac-primera-oportunidad-diciembre-2026",
+    "titulo_busqueda": "Admisión UNSAAC 2026 | Primera Oportunidad y fechas",
+    "descripcion_busqueda": "Primera Oportunidad UNSAAC para quinto de secundaria. El examen es el 12 de diciembre de 2026. Consulta los plazos de registro, pago y validación.",
     "institucion": "unsaac",
     "imagen": "unsaac",
     "lugar": "Cusco",
@@ -79,6 +85,8 @@
   },
   {
     "slug": "uncp-primera-seleccion-2027",
+    "titulo_busqueda": "Admisión UNCP 2027 | Primera Selección y vacantes",
+    "descripcion_busqueda": "Consulta el cronograma del 28 y 29 de noviembre de 2026 y la distribución de las 378 vacantes de Primera Selección UNCP 2027.",
     "institucion": "uncp",
     "imagen": "uncp",
     "lugar": "Junín",
@@ -107,6 +115,8 @@
   },
   {
     "slug": "unt-admision-ordinaria-2027-ii",
+    "titulo_busqueda": "Admisión UNT 2027-II | Fechas del examen ordinario",
+    "descripcion_busqueda": "Consulta qué áreas rinden el 6 y 7 de marzo de 2027 en Trujillo y cuándo inscribirte al examen ordinario de la Universidad Nacional de Trujillo.",
     "institucion": "unitru",
     "imagen": "unitru",
     "lugar": "La Libertad",

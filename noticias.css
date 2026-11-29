@@ -1,12 +1,33 @@
 .front-page { padding-top: clamp(18px, 2.7vw, 34px); }
-.front-masthead, .front-news-heading {
+.front-news-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 5px 18px;
 }
-.front-masthead { padding-bottom: 15px; border-bottom: 3px solid var(--navy); }
+.front-masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, .85fr);
+    align-items: center;
+    gap: 16px clamp(22px, 5vw, 66px);
+    padding: clamp(19px, 3vw, 36px);
+    border-radius: 3px 28px 3px 3px;
+    border-top: 4px solid var(--red);
+    background: linear-gradient(110deg, #f3eddf 58%, #eee3d1);
+}
+.front-intro { margin-top: 8px; color: var(--muted); }
+.front-shortcuts { display: flex; flex-wrap: wrap; gap: 7px 14px; align-items: center; margin-top: 12px; }
+.front-shortcuts a:first-child { background: var(--navy); color: white; padding: 8px 14px; border-radius: 22px; text-decoration: none; }
+.front-shortcuts a:first-child:hover { background: var(--red); }
+.university-finder { min-width: 0; position: relative; z-index: 3; }
+.university-finder label { display: block; margin-bottom: 6px; font-size: .92rem; font-weight: 700; }
+.finder-directory { display: inline-block; margin-top: 6px; }
+.university-finder .autocomplete__input { width: 100%; min-height: 45px; border: 1px solid #67768a; border-radius: 8px; padding: 9px 12px; background: #fff; color: var(--navy); font: 1rem var(--sans); }
+.university-finder .autocomplete__input:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+.university-finder .autocomplete__menu { z-index: 4; max-height: min(40vh, 270px); border: 1px solid var(--navy); border-radius: 0 0 8px 8px; box-shadow: 0 8px 20px #17294426; }
+.university-finder .autocomplete__option { padding: 9px 12px; font: .9rem/1.45 var(--sans); }
+.university-finder .autocomplete__option--focused, .university-finder .autocomplete__option:hover { background: var(--navy); color: white; }
 .front-masthead h1, .news-index-hero h1 {
     font-size: clamp(1.85rem, 4.3vw, 3.75rem);
     line-height: 1.04;
@@ -237,7 +258,8 @@
 }
 @media (max-width: 690px) {
     .front-page { padding-inline: 12px; }
-    .front-masthead, .front-news-heading { padding-inline: 4px; }
+    .front-news-heading { padding-inline: 4px; }
+    .front-masthead { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; border-top-width: 3px; }
     .front-slide { display: block; min-height: 0; padding-top: clamp(167px, 44vw, 250px); }
     .front-photo { height: clamp(240px, 61vw, 345px); object-position: 68% 41%; }
     .front-slide::after {
@@ -260,4 +282,27 @@
     .news-article-photo { aspect-ratio: 1.46; }
     .news-keydates, .news-article-text { grid-column: auto; grid-row: auto; }
     .news-article-text { font-size: 1.06rem; }
+}
+
+.month-cover { padding: clamp(20px, 4vw, 46px); background: #182d47; color: white; border-radius: 4px 28px 4px 4px; }
+.month-cover h1 { max-width: 24ch; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.03; letter-spacing: -.045em; }
+.month-cover p { max-width: 72ch; margin-top: 14px; color: #e2e9ef; }
+.month-cover nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+.month-cover a { padding: 6px 12px; border: 1px solid #a3b0bb; border-radius: 22px; color: white; font-weight: 600; }
+.month-cover a:hover, .month-cover a:focus-visible { background: white; color: var(--navy); }
+.month-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr); gap: clamp(18px, 4vw, 54px); margin-top: 25px; align-items: start; }
+.month-day { scroll-margin-top: 15px; }
+.month-day + .month-day { margin-top: 26px; }
+.month-day h2 { padding-bottom: 7px; border-bottom: 2px solid var(--red); }
+.month-day ul { list-style: none; margin: 0; padding: 0; }
+.month-day li { display: flex; align-items: flex-start; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.month-day li p { margin-top: 5px; font-size: .91rem; }
+.month-place { color: var(--muted); }
+.month-advice { padding: 19px; border-radius: 3px 16px 3px 3px; background: var(--warm); }
+.month-advice h2 { font-size: 1.35rem; }
+.month-advice p, .month-advice ul { margin: 9px 0 16px; font-size: .92rem; }
+.month-advice ul { padding-left: 18px; }
+.news-keydates > p { font-size: .85rem; font-weight: 600; }
+@media (max-width: 700px) {
+    .month-layout { grid-template-columns: minmax(0, 1fr); }
 }

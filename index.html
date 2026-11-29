@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cronograma de exámenes de admisión en Perú | Exámenes Perú</title>
-    <meta name="description" content="Noticias, exámenes próximos y fechas de inscripción de universidades nacionales y la PUCP. Consulta el calendario, los simulacros y el historial de San Marcos.">
+    <title>Exámenes de admisión en Perú | Fechas e inscripciones</title>
+    <meta name="description" content="Consulta fechas de examen y plazos de inscripción por universidad. Encuentra convocatorias oficiales, filtra las inscripciones abiertas y practica simulacros.">
     <link rel="canonical" href="https://examenesperu.netlify.app/">
     <link rel="icon" type="image/png" href="/logos/favicon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://examenesperu.netlify.app/">
-    <meta property="og:title" content="Cronograma de exámenes de admisión en Perú">
-    <meta property="og:description" content="Fechas con fuentes oficiales y recursos para preparar tu postulación.">
+    <meta property="og:title" content="Exámenes de admisión en Perú | Fechas e inscripciones">
+    <meta property="og:description" content="Consulta fechas de examen y plazos de inscripción por universidad. Encuentra convocatorias oficiales, filtra las inscripciones abiertas y practica simulacros.">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4574160139184005" crossorigin="anonymous"></script>
@@ -25,8 +25,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/inicio.css">
+    <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
     <link rel="stylesheet" href="/noticias.css">
     <script src="/calendario.js" defer></script>
+    <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
+    <script src="/buscador.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
@@ -47,8 +50,21 @@
     <main id="portada">
         <div class="shell front-page">
             <header class="front-masthead">
-                <h1>Exámenes de admisión en Perú</h1>
-                <a href="#calendario">Calendario completo <span aria-hidden="true">↓</span></a>
+                <div>
+                    <h1>Exámenes de admisión en Perú</h1>
+                    <p class="front-intro">Fechas de examen, inscripciones y convocatorias oficiales por universidad.</p>
+                    <div class="front-shortcuts">
+                        <a href="#calendario">Ver calendario</a>
+                        <a href="/simulacros/">Practicar un simulacro</a>
+                    </div>
+                </div>
+                <div class="university-finder">
+                    <div id="finder-enhanced" hidden>
+                        <label for="finder-input">Encuentra tu universidad</label>
+                        <div id="finder-field"></div>
+                    </div>
+                    <a class="finder-directory" href="#directorio">Explorar el directorio de universidades</a>
+                </div>
             </header>
             <section class="front-news" aria-labelledby="front-news-title">
                 <header class="front-news-heading">
@@ -187,6 +203,13 @@
             </section>
         </div>
         <div class="shell highlight-grid">
+            <section class="highlight highlight-agenda">
+                <div>
+                    <p class="guide-month">Diciembre 2026</p>
+                    <h2><a href="/calendario/diciembre-2026/">Agenda de admisión del mes</a></h2>
+                    <p>Compara exámenes que coinciden, modalidades y cierres de inscripción.</p>
+                </div>
+            </section>
             <section class="highlight highlight-marcos" aria-labelledby="highlight-sm">
                 <span class="highlight-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52"></span>
                 <div>
@@ -194,10 +217,11 @@
                     <p>Fechas por área, puntajes por carrera y sede, reglamentos y solucionarios.</p>
                 </div>
             </section>
-            <section class="highlight highlight-registro" aria-labelledby="highlight-roster">
+            <section class="highlight highlight-uni">
+                <span class="highlight-logo"><img src="/logos/uni.png" alt="" width="52" height="52"></span>
                 <div>
-                    <h2 id="highlight-roster"><a href="#directorio">52 universidades nacionales</a></h2>
-                    <p>Encuentra su portal de admisión y resolución de licenciamiento. La PUCP es la única privada del directorio.</p>
+                    <h2><a href="/uni/">Archivo de la UNI</a></h2>
+                    <p>Consulta procesos de admisión anteriores y sus solucionarios.</p>
                 </div>
             </section>
         </div>
