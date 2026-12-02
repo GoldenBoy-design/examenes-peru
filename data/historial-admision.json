@@ -654,6 +654,30 @@
   ],
   "uncp": [
     {
+      "periodo": "2027-I · Primera Selección",
+      "descripcion": "La convocatoria escolar ofreció 378 vacantes entre tres modalidades. El examen ordinario cubrió 222 de esas plazas.",
+      "jornadas": [
+        {
+          "fecha": "2026-11-28",
+          "detalle": "Áreas I y IV"
+        },
+        {
+          "fecha": "2026-11-29",
+          "detalle": "Áreas II, III y V y filiales de Tarma y Satipo"
+        }
+      ],
+      "recursos": [
+        {
+          "titulo": "Distribución de áreas y sedes",
+          "url": "https://uncp.edu.pe/noticia_uncp/unos-9300-postulantes-rendiran-examen-de-admision-de-primera-seleccion-en-la-uncp/"
+        },
+        {
+          "titulo": "Cuadro de vacantes por modalidad",
+          "url": "https://uncp.edu.pe/noticia_uncp/uncp-ofrece-378-vacantes-para-su-examen-de-admision-de-primera-seleccion-2027/"
+        }
+      ]
+    },
+    {
       "periodo": "2026-II",
       "descripcion": "La Dirección de Admisión conserva el acceso al reglamento, al cuadro de vacantes y a los resultados. Sirven para conocer el proceso de referencia.",
       "jornadas": [],

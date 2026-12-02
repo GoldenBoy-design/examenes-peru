@@ -56,6 +56,7 @@
                     <div class="front-shortcuts">
                         <a href="#calendario">Ver calendario</a>
                         <a href="/simulacros/">Practicar un simulacro</a>
+                        <a href="/san-marcos/#puntajes">Comparar puntajes de San Marcos</a>
                     </div>
                 </div>
                 <div class="university-finder">
@@ -71,7 +72,7 @@
                     <h2 id="front-news-title">Próximos exámenes</h2>
                     <a href="/noticias/">Todas las noticias <span aria-hidden="true">↗</span></a>
                 </header>
-                <div id="front-feature">
+                <div id="front-feature"{{OCULTAR_PORTADA}}>
                     <div id="front-slides">
 {{NOTICIAS}}
                     </div>
@@ -88,7 +89,7 @@
                     </div>
                     <p class="sr-only" id="front-announcement" role="status"></p>
                 </div>
-                <div class="front-empty" id="front-empty" hidden>
+                <div class="front-empty" id="front-empty"{{OCULTAR_SIN_NOTICIAS}}>
                     <p>Consulta las fechas más recientes en el calendario de convocatorias.</p>
                     <a href="#calendario">Ver calendario <span aria-hidden="true">↓</span></a>
                 </div>
@@ -105,15 +106,15 @@
             <section class="highlight highlight-marcos" aria-labelledby="highlight-sm">
                 <span class="highlight-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52"></span>
                 <div>
-                    <h2 id="highlight-sm"><a href="/san-marcos/">Historial de San Marcos</a></h2>
+                    <h2 id="highlight-sm"><a href="/san-marcos/#puntajes">Puntajes de San Marcos</a></h2>
                     <p>Fechas por área, puntajes por carrera y sede, reglamentos y solucionarios.</p>
                 </div>
             </section>
             <section class="highlight highlight-uni">
                 <span class="highlight-logo"><img src="/logos/uni.png" alt="" width="52" height="52"></span>
                 <div>
-                    <h2><a href="/uni/">Archivo de la UNI</a></h2>
-                    <p>Consulta procesos de admisión anteriores y sus solucionarios.</p>
+                    <h2><a href="/uni/#ejercicio">Practica para la UNI</a></h2>
+                    <p>Resuelve un ejercicio de circuitos y consulta los solucionarios por jornada.</p>
                 </div>
             </section>
         </div>
@@ -134,12 +135,17 @@
                     </label>
                     <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo universidades públicas</label>
                     <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
-                    <label class="calendar-controls"><input type="checkbox" id="show-past"> Mostrar fechas pasadas</label>
                 </div>
-                <p id="calendar-empty" class="calendar-empty" role="status" hidden>No hay convocatorias con esta selección. Cambia los filtros o consulta el <a href="#directorio">directorio de admisión</a>.</p>
+                <p id="calendar-empty" class="calendar-empty" role="status"{{OCULTAR_SIN_EVENTOS}}>No hay próximas convocatorias con esta selección. Consulta el <a href="#directorio">directorio de admisión</a> o las fechas pasadas.</p>
                 <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
 {{EVENTOS}}
                 </ul>
+                <details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
+                    <summary>Consultar fechas pasadas</summary>
+                    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
+{{EVENTOS_PASADOS}}
+                    </ul>
+                </details>
             </section>
             <aside class="prep" aria-labelledby="prep-heading">
                 <div class="prep-panel">

@@ -1,15 +1,17 @@
 const calendarEvents = document.getElementById('calendar-events');
 const controls = document.getElementById('calendar-controls');
-const pastToggle = document.getElementById('show-past');
+const calendarArchive = document.getElementById('calendar-archive');
+const pastEvents = document.getElementById('calendar-past-events');
 const publicToggle = document.getElementById('public-only');
 const openToggle = document.getElementById('open-only');
 const dateOrder = document.getElementById('date-order');
-const events = Array.from(calendarEvents.children);
+const events = [...calendarEvents.children, ...pastEvents.children];
 
-function orderCalendar() {
+function orderCalendar(today) {
     const direction = dateOrder.value === 'desc' ? -1 : 1;
     const ordered = [...events].sort((a, b) => direction * a.dataset.fecha.localeCompare(b.dataset.fecha));
-    calendarEvents.append(...ordered);
+    calendarEvents.append(...ordered.filter(event => event.dataset.fecha >= today));
+    pastEvents.append(...ordered.filter(event => event.dataset.fecha < today));
 }
 
 function peruDateTime() {
@@ -28,6 +30,7 @@ function peruDateTime() {
 
 function updateCalendar() {
     const { date: today, time: now } = peruDateTime();
+    orderCalendar(today);
 
     for (const event of events) {
         const past = event.dataset.fecha < today;
@@ -45,20 +48,18 @@ function updateCalendar() {
             apertura && apertura > today ? 'Inscripción próxima' : '';
         registration.hidden = !registration.textContent;
         registration.classList.toggle('is-open', open);
-        event.hidden = (past && !pastToggle.checked) ||
-            (publicToggle.checked && tipo !== 'publica') ||
+        event.hidden = (publicToggle.checked && tipo !== 'publica') ||
             (openToggle.checked && !open);
     }
 
-    const empty = events.every(event => event.hidden);
+    const empty = [...calendarEvents.children].every(event => event.hidden);
     calendarEvents.hidden = empty;
+    calendarArchive.hidden = [...pastEvents.children].every(event => event.hidden);
     document.getElementById('calendar-empty').hidden = !empty;
 }
 
 controls.addEventListener('change', updateCalendar);
-dateOrder.addEventListener('change', orderCalendar);
 controls.hidden = false;
-orderCalendar();
 updateCalendar();
 
 const search = document.getElementById('directory-search');

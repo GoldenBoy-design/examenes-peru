@@ -7,7 +7,7 @@ el aviso de la institución y la modalidad que le corresponde.
 """
 
 import json
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from unicodedata import combining, normalize
@@ -23,6 +23,10 @@ MESES = [
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ]
 HISTORIALES_PROPIOS = {"uni": "/uni/", "unmsm": "/san-marcos/"}
+
+
+def ahora_lima():
+    return datetime.now(timezone(timedelta(hours=-5)))
 
 
 def cargar_padron() -> dict:
@@ -100,7 +104,7 @@ def enlace_oficial(url: str, texto: str, contexto: str) -> str:
     return f'<a class="official-link" href="{escape(url)}" aria-label="{etiqueta}">{escape(texto)}</a>'
 
 
-def ficha_evento(evento: dict, instituciones: dict, historial: dict) -> str:
+def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: datetime) -> str:
     institucion = instituciones[evento["institucion"]]
     siglas = institucion["siglas"]
     proceso = escape(evento["proceso"])
@@ -123,14 +127,27 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict) -> str:
         plazo = "Consulta el plazo en la fuente"
 
     fuente = enlace_oficial(evento["fuente"], "Ver convocatoria oficial", siglas)
+    if evento.get("resultados"):
+        fuente += "\n                    " + enlace_oficial(evento["resultados"], "Ver resultados de esta jornada", siglas)
     fecha = date.fromisoformat(evento["fecha"])
     cierre = date.fromisoformat(fin).isoformat() if fin else ""
     hora_cierre = escape(inscripcion.get("hora_cierre", ""))
     nota = f'\n                    <p class="event-note">{escape(evento["nota"])}</p>' if evento.get("nota") else ""
+    hoy = ahora.date().isoformat()
+    pasada = fecha < ahora.date()
+    estado_fecha = "Fecha pasada" if pasada else "Hoy" if fecha == ahora.date() else ""
+    vencida = cierre and (cierre < hoy or (cierre == hoy and hora_cierre and hora_cierre <= ahora.strftime("%H:%M")))
+    abierta = apertura and cierre and apertura <= hoy and not vencida and not pasada
+    estado_inscripcion = (
+        "Inscripciones abiertas" if abierta else "Plazo vencido" if vencida else
+        "Inscripción próxima" if apertura > hoy else ""
+    )
+    estado = f'<span class="event-state{" is-past" if pasada else ""}"{"" if estado_fecha else " hidden"}>{estado_fecha}</span>'
+    registro = f'<p class="registration-state{" is-open" if abierta else ""}"{"" if estado_inscripcion else " hidden"}>{estado_inscripcion}</p>'
     return f"""
             <li class="event" data-fecha="{fecha.isoformat()}" data-tipo="{escape(institucion["tipo"])}"
                 data-apertura="{escape(apertura)}" data-cierre="{cierre}" data-hora-cierre="{hora_cierre}">
-                <div class="event-date">{fecha_calendario_html(fecha)}<span class="event-state" hidden></span></div>
+                <div class="event-date">{fecha_calendario_html(fecha)}{estado}</div>
                 <div class="event-detail">
                     {logo_html(institucion)}
                     <div>
@@ -145,7 +162,7 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict) -> str:
                 <div class="event-deadline">
                     <p class="deadline-label">Inscripción</p>
                     <p>{plazo}</p>
-                    <p class="registration-state" hidden></p>
+                    {registro}
                     {fuente}
                 </div>
             </li>"""
@@ -227,7 +244,9 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
     return "\n".join(paneles), "\n".join(indice)
 
 
-def main():
+def main(ahora=None):
+    ahora = ahora or ahora_lima()
+    hoy = ahora.date().isoformat()
     datos = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
     registro = cargar_padron()
     instituciones = {item["id"]: item for item in registro["universidades"]}
@@ -246,14 +265,24 @@ def main():
     )
     opciones = "\n".join(f'                            <option value="{escape(region)}">{escape(region)}</option>' for region in regiones)
     nacionales = sum(u["tipo"] == "publica" for u in directorio)
-    noticias, indice_noticias = portada_noticias(cargar_noticias(), instituciones)
+    vigentes = [noticia for noticia in cargar_noticias() if noticia["fecha_examen"] >= hoy]
+    noticias, indice_noticias = portada_noticias(vigentes, instituciones)
+    proximos, archivo = [], []
+    for evento in eventos:
+        destino = proximos if evento["fecha"] >= hoy else archivo
+        destino.append(ficha_evento(evento, instituciones, historial, ahora))
     html = (
         plantilla
         .replace("{{ADSENSE}}", ADSENSE)
         .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
         .replace("{{NOTICIAS}}", noticias)
         .replace("{{INDICE_NOTICIAS}}", indice_noticias)
-        .replace("{{EVENTOS}}", "\n".join(ficha_evento(evento, instituciones, historial) for evento in eventos))
+        .replace("{{OCULTAR_PORTADA}}", "" if vigentes else " hidden")
+        .replace("{{OCULTAR_SIN_NOTICIAS}}", " hidden" if vigentes else "")
+        .replace("{{EVENTOS}}", "\n".join(proximos))
+        .replace("{{EVENTOS_PASADOS}}", "\n".join(reversed(archivo)))
+        .replace("{{OCULTAR_ARCHIVO}}", "" if archivo else " hidden")
+        .replace("{{OCULTAR_SIN_EVENTOS}}", " hidden" if proximos else "")
         .replace("{{DIRECTORIO}}", "\n".join(ficha_directorio(entrada, historial, simulacros) for entrada in directorio))
         .replace("{{REGIONES}}", opciones)
         .replace("{{NACIONALES}}", str(nacionales))

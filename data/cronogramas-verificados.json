@@ -5,11 +5,11 @@
       "institucion": "uncp",
       "fecha": "2026-11-28",
       "proceso": "Primera Selección 2027 · Primera jornada",
-      "fuente": "https://uncp.edu.pe/noticia_uncp/uncp-ofrece-378-vacantes-para-su-examen-de-admision-de-primera-seleccion-2027/",
+      "fuente": "https://uncp.edu.pe/noticia_uncp/unos-9300-postulantes-rendiran-examen-de-admision-de-primera-seleccion-en-la-uncp/",
       "inscripcion": {
         "fin": "2026-11-16"
       },
-      "nota": "Para estudiantes de quinto de secundaria. Confirma la jornada que corresponde a tu carrera en Admisión."
+      "nota": "Jornada de las áreas I y IV."
     },
     {
       "institucion": "unamba",
@@ -30,8 +30,9 @@
         "inicio": "2026-10-01",
         "fin": "2026-11-24"
       },
-      "nota": "La resolución indica requisitos y plazos propios para cada modalidad especial.",
-      "fuente": "https://portal.unapiquitos.edu.pe/wp-content/uploads/2026/09/RR-1256-2026-UNAP.pdf"
+      "nota": "Exonerados y modalidades especiales. El examen general de Iquitos tiene su propio cronograma.",
+      "fuente": "https://portal.unapiquitos.edu.pe/wp-content/uploads/2026/09/RR-1256-2026-UNAP.pdf",
+      "resultados": "https://portal.unapiquitos.edu.pe/wp-content/uploads/2026/11/RESULTADOS-EXONERADOS-Y-ESPECIALES-2027-1.pdf"
     },
     {
       "institucion": "unca",
@@ -48,11 +49,11 @@
       "institucion": "uncp",
       "fecha": "2026-11-29",
       "proceso": "Primera Selección 2027 · Segunda jornada",
-      "fuente": "https://uncp.edu.pe/noticia_uncp/uncp-ofrece-378-vacantes-para-su-examen-de-admision-de-primera-seleccion-2027/",
+      "fuente": "https://uncp.edu.pe/noticia_uncp/unos-9300-postulantes-rendiran-examen-de-admision-de-primera-seleccion-en-la-uncp/",
       "inscripcion": {
         "fin": "2026-11-16"
       },
-      "nota": "Para estudiantes de quinto de secundaria. Confirma la jornada que corresponde a tu carrera en Admisión."
+      "nota": "Jornada de las áreas II, III y V y de las filiales de Tarma y Satipo."
     },
     {
       "institucion": "unsm",

@@ -7,7 +7,7 @@ from html import escape
 from xml.etree import ElementTree as ET
 
 from generar_html import (
-    RAIZ, cargar_historial, cargar_noticias, cargar_padron, cargar_simulacros,
+    RAIZ, ahora_lima, cargar_historial, cargar_noticias, cargar_padron, cargar_simulacros,
     enlace_oficial, fecha_html, foto_noticia, imagen_noticia, logo_html, ruta_noticia,
 )
 
@@ -124,12 +124,19 @@ def generar_historiales():
 
     datos = json.loads((RAIZ / "data/puntajes-san-marcos.json").read_text(encoding="utf-8"))
     escuelas = datos["escuelas"]
+    ejemplo = {escuela["escuela"]: escuela for escuela in escuelas}
     guardar_pagina("/san-marcos/", "san-marcos.template.html", {
         "CONVOCATORIAS": "\n".join(ficha_ciclo_marcos(ciclo, i == 0) for i, ciclo in enumerate(historial["unmsm"])),
         "CICLO": escape(datos["ciclo"]),
         "ESCUELAS": len(escuelas),
         "PUNTAJES": format(sum(escuela["puntajes"] for escuela in escuelas), ",").replace(",", "&nbsp;"),
         "FILAS_PUNTAJES": "\n".join(fila_puntajes(escuela) for escuela in escuelas),
+        "EJEMPLO_PUNTAJES": "\n".join(
+            f'<tr><th scope="row"><a href="{escape(ejemplo[nombre]["fuente"])}">{etiqueta}</a></th>'
+            f'<td>{ejemplo[nombre]["puntajes"]}</td><td>{escape(ejemplo[nombre]["minimo"].replace(".", ","))}</td>'
+            f'<td>{escape(ejemplo[nombre]["maximo"].replace(".", ","))}</td></tr>'
+            for nombre, etiqueta in (("ADMINISTRACIÓN", "Administración"), ("ADMINISTRACIÓN - S.J.L", "Administración · S. J. L."))
+        ),
         "FUENTE_PUNTAJES": escape(datos["fuente"]),
         "REVISION_PUNTAJES": fecha_html(datos["revision"]),
     })
@@ -220,18 +227,19 @@ def contenido_simulacro(simulacro: dict, siglas: str) -> str:
         resultados.append(f'<div><dt>{nombre}</dt><dd data-area="{area}"></dd></div>')
     if simulacro.get("formato") == "cuadernillo":
         instrucciones = f'''
-                <p>{numero - 1} preguntas digitalizadas con su numeración original. Marca una alternativa por pregunta y corrige tus respuestas al terminar.</p>'''
-        etiqueta_fuente = simulacro.get("etiqueta_fuente", "Convocatoria oficial")
+                <p>{numero - 1} preguntas en esta selección histórica. {escape(simulacro["alcance"])}</p>
+                <p>{escape(simulacro["atribucion"])}</p>'''
+        cuadernillo = enlace_oficial(simulacro["fuente_cuadernillo"], "Ver ejemplar del cuadernillo", siglas)
+        instrucciones += f"\n                <p>{cuadernillo}</p>"
     else:
         instrucciones = f'''
-                <p>{numero - 1} preguntas originales · Tiempo sugerido de {simulacro["minutos"]} minutos.</p>
-                <p>Marca una alternativa por pregunta. Al terminar, corrige tus respuestas y abre las soluciones para revisar el procedimiento.</p>'''
-        etiqueta_fuente = "Referencia oficial de admisión"
-    fuente = enlace_oficial(simulacro["fuente"], etiqueta_fuente, siglas)
+                <p><strong>Práctica original.</strong> {numero - 1} ejercicios y soluciones de Exámenes Perú. Tiempo sugerido de {simulacro["minutos"]} minutos.</p>'''
+    fuente = enlace_oficial(simulacro["fuente"], "Portal de referencia para el proceso de admisión", siglas)
     return f'''
             <section aria-labelledby="instrucciones">
                 <h2 id="instrucciones">{escape(simulacro["enfoque"])}</h2>
 {instrucciones}
+                <p>Marca una alternativa por pregunta. Al terminar, compara tus aciertos por bloque y abre las soluciones para repasar el procedimiento.</p>
                 <nav class="simulacro-secciones" aria-label="Secciones del simulacro">
                     {" ".join(enlaces_secciones)} <a href="#revision">Revisar respuestas</a>
                 </nav>
@@ -267,7 +275,9 @@ def generar_simulacros() -> tuple:
             descripcion = f"{nombre} · Cuadernillo digitalizado con alternativas, corrección y soluciones explicadas."
         else:
             descripcion = f"{nombre} · Práctica original con corrección y soluciones explicadas."
-        tarjeta = f'<li><strong><a href="{ruta}">{escape(titulo)}</a></strong><br>{enfoque}</li>'
+        tipo = "Selección histórica" if simulacro.get("formato") == "cuadernillo" else "Práctica original"
+        cantidad = sum(len(bloque["preguntas"]) for bloque in simulacro["bloques"])
+        tarjeta = f'<li><strong><a href="{ruta}">{escape(titulo)}</a></strong><br>{tipo} · {cantidad} preguntas<br>{enfoque}</li>'
         tarjetas.setdefault(institucion["id"], []).append(tarjeta)
         guardar_pagina(ruta, "simulacros.template.html", {
             "TITULO": escape(titulo),
@@ -287,7 +297,7 @@ def generar_simulacros() -> tuple:
         "TITULO": "Simulacros de admisión por universidad",
         "TITULO_BUSQUEDA": "Simulacros de admisión resueltos | UNI, San Marcos y más",
         "CANONICAL": DOMINIO + rutas[0],
-        "DESCRIPCION": "Practica con simulacros de la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios o cuadernillos históricos y revisa la corrección y las soluciones.",
+        "DESCRIPCION": "Practica para la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios de Exámenes Perú y revisa tus resultados por tema.",
         "SCRIPT": "",
         "MIGAS": '<a href="/">Inicio</a> / Simulacros',
         "CONTENIDO": catalogo,
@@ -295,14 +305,31 @@ def generar_simulacros() -> tuple:
     return tuple(rutas)
 
 
-def generar_noticias() -> tuple:
+def estado_noticia(noticia: dict, hoy: str) -> str:
+    if noticia["fecha_examen"] < hoy:
+        return "Convocatoria pasada"
+    inscripcion = noticia.get("inscripcion")
+    if not inscripcion:
+        return "Examen programado"
+    if inscripcion["fin"] < hoy:
+        return "Inscripción cerrada"
+    if inscripcion["inicio"] and inscripcion["inicio"] > hoy:
+        return "Inscripción próxima"
+    if inscripcion["fin"] == hoy:
+        return "Último día de inscripción"
+    return "Inscripción abierta"
+
+
+def generar_noticias(hoy=None) -> tuple:
+    hoy = hoy or ahora_lima().date().isoformat()
     ruta_indice = "/noticias/"
     titulo_indice = "Noticias de admisión universitaria"
     bajada_indice = "Fechas, modalidades y avisos de inscripción, con enlaces a las universidades que los publican."
     noticias = cargar_noticias()
     instituciones = {item["id"]: item for item in cargar_padron()["universidades"]}
-    rutas, tarjetas = [ruta_indice], []
-    for noticia in sorted(noticias, key=lambda item: item["publicado"], reverse=True):
+    rutas, proximas, anteriores = [ruta_indice], [], []
+    noticias.sort(key=lambda item: (item["fecha_examen"] < hoy, item.get("primera_jornada", item["fecha_examen"])))
+    for noticia in noticias:
         institucion = instituciones[noticia["institucion"]]
         siglas = escape(institucion["siglas"])
         ruta = ruta_noticia(noticia)
@@ -313,21 +340,32 @@ def generar_noticias() -> tuple:
         lugar = escape(noticia["lugar"])
         entrada = escape(noticia["entrada"])
         pie_foto = escape(noticia["pie_foto"])
-        foto = foto_noticia(noticia, "news-article-photo", "(max-width: 1100px) 94vw, 1056px", True)
+        foto = foto_noticia(noticia, "news-article-photo", "(max-width: 780px) 94vw, (max-width: 1200px) 43vw, 520px", True)
         modalidad = escape(noticia["modalidad"])
         fechas = "\n".join(
             f"                        <dt>{escape(etiqueta)}</dt><dd>{fecha_html(dia)}</dd>"
             for etiqueta, dia in noticia["fechas"]
         )
         secciones = "\n".join(
-            f'                    <section class="news-section"><h2>{escape(encabezado)}</h2><p>{escape(parrafo)}</p></section>'
-            for encabezado, parrafo in noticia["secciones"]
+            f'                    <section class="news-section" id="tema-{indice}"><h2>{escape(encabezado)}</h2>'
+            + "".join(f"<p>{escape(parrafo)}</p>" for parrafo in parrafos)
+            + "</section>"
+            for indice, (encabezado, *parrafos) in enumerate(noticia["secciones"], 1)
+        )
+        indice_temas = "".join(
+            f'<li><a href="#tema-{indice}">{escape(seccion[0])}</a></li>'
+            for indice, seccion in enumerate(noticia["secciones"], 1)
         )
         fuentes = "\n".join(
             f"                            <li>{enlace_oficial(url, nombre, institucion['siglas'])}</li>"
             for nombre, url in noticia["fuentes"]
         )
         publicado = fecha_html(noticia["publicado"])
+        actualizado = fecha_html(noticia["actualizado"]) if noticia.get("actualizado") else ""
+        revision = f"<p>Actualizado el {actualizado}</p>" if actualizado else ""
+        estado = estado_noticia(noticia, hoy)
+        pasada = noticia["fecha_examen"] < hoy
+        clase_estado = " is-archive" if pasada else ""
         marcado = {
             "@context": "https://schema.org", "@type": "NewsArticle",
             "mainEntityOfPage": DOMINIO + ruta, "headline": noticia["titulo"],
@@ -336,6 +374,8 @@ def generar_noticias() -> tuple:
             "author": {"@type": "Organization", "name": "Redacción de Exámenes Perú", "url": DOMINIO + "/acerca-de/"},
             "publisher": {"@type": "Organization", "name": "Exámenes Perú", "url": DOMINIO + "/"},
         }
+        if actualizado:
+            marcado["dateModified"] = noticia["actualizado"]
         datos_articulo = json.dumps(marcado, ensure_ascii=False).replace("<", "\\u003c")
         guia = ""
         if noticia["fecha_examen"].startswith("2026-12-"):
@@ -350,29 +390,33 @@ def generar_noticias() -> tuple:
             for otra in [otra for otra in noticias if otra["slug"] != noticia["slug"]][:2]
         )
         contenido = f"""        <article class="news-article">
+          <div class="news-lead-grid">
             <header class="news-article-header">
                 <div class="news-article-label">
                     {logo_html(institucion)}
                     <div><p>{siglas} · {lugar}</p><p>{modalidad}</p></div>
+                    <p class="news-status{clase_estado}">{estado}</p>
                 </div>
                 <h1>{titulo}</h1>
                 <p class="news-article-lead">{resumen}</p>
                 <div class="news-byline">
                     <span class="brand-mark" aria-hidden="true">EP</span>
-                    <div><p><strong>Redacción de Exámenes Perú</strong></p><p>Publicado el {publicado}</p></div>
+                    <div><p><strong>Redacción de Exámenes Perú</strong></p><p>Publicado el {publicado}</p>{revision}</div>
                 </div>
             </header>
             <figure class="news-figure">
                 {foto}
                 <figcaption><span>{pie_foto}</span><span>Ilustración generada con IA</span></figcaption>
             </figure>
+          </div>
             <div class="news-article-grid">
                 <aside class="news-keydates" aria-labelledby="news-dates-title">
-                    <h2 id="news-dates-title">Agenda del postulante</h2>
+                    <h2 id="news-dates-title">{"Fechas de la convocatoria" if pasada else "Agenda del postulante"}</h2>
                     <dl>
 {fechas}
                     </dl>
 {guia}
+                    <nav class="news-topics" aria-label="Temas de la noticia"><ul>{indice_temas}</ul></nav>
                 </aside>
                 <div class="news-article-text">
                     <p class="news-opening">{entrada}</p>
@@ -399,24 +443,28 @@ def generar_noticias() -> tuple:
             "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}{escape(imagen_noticia(noticia))}">',
             "MIGAS": '<a href="/">Inicio</a> / <a href="/noticias/">Noticias</a>',
         })
+        tarjetas = anteriores if pasada else proximas
         tarjetas.append(f"""            <article class="news-card">
                 <img src="{escape(imagen_noticia(noticia, miniatura=True))}" alt="" width="640" height="427" loading="lazy" decoding="async">
                 <div>
                     <p class="story-kicker">{siglas} · {lugar}</p>
-                    <h2><a href="{escape(ruta)}">{titulo}</a></h2>
+                    <p class="news-status{clase_estado}">{estado}</p>
+                    <h3><a href="{escape(ruta)}">{titulo}</a></h3>
                     <p class="news-card-date">Publicado el {publicado}</p>
                     <p class="story-summary">{resumen}</p>
                 </div>
             </article>""")
 
-    lista = "\n".join(tarjetas)
+    grupos = [
+        f'<section class="news-edition"><h2>{titulo}</h2><div class="news-index">' + "\n".join(tarjetas) + "</div></section>"
+        for titulo, tarjetas in (("Próximos exámenes", proximas), ("Archivo de convocatorias", anteriores))
+        if tarjetas
+    ]
     contenido_indice = f"""        <header class="news-index-hero">
             <h1>{titulo_indice}</h1>
             <p>{bajada_indice}</p>
         </header>
-        <div class="news-index">
-{lista}
-        </div>"""
+        {''.join(grupos)}"""
     guardar_pagina(ruta_indice, "noticias.template.html", {
         "TITULO_BUSQUEDA": titulo_indice + " | Exámenes Perú", "DESCRIPCION": bajada_indice, "CANONICAL": f"{DOMINIO}{ruta_indice}",
         "TIPO": "website", "NAV_ACTIVA": ' aria-current="page"', "CONTENIDO": contenido_indice,
@@ -442,7 +490,7 @@ def generar_agenda_diciembre():
         for evento in sorted(eventos, key=lambda e: universidades[e["institucion"]]["siglas"]):
             universidad = universidades[evento["institucion"]]
             cierre = evento.get("inscripcion", {}).get("fin")
-            plazo = f"Inscripción hasta el {fecha_html(cierre)}." if cierre else "Consulta el plazo de inscripción en la convocatoria."
+            plazo = f"Cierre de inscripción el {fecha_html(cierre)}." if cierre else "Consulta el plazo de inscripción en la convocatoria."
             ubicacion = escape(evento.get("ubicacion", universidad["sede"]))
             fuente = enlace_oficial(evento["fuente"], "Convocatoria oficial", universidad["siglas"])
             filas.append(f"""                <li>{logo_html(universidad)}<div>

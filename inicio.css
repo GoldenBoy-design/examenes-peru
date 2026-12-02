@@ -61,6 +61,9 @@ h3 { font-size: 1rem; line-height: 1.35; }
 .calendar-order { max-width: 100%; flex-wrap: wrap; }
 .calendar-order select { padding: 4px; color: var(--navy); background: var(--white); border: 1px solid #9dabb9; border-radius: 4px; font: inherit; }
 .calendar-empty { padding: 14px 16px; margin-top: 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); }
+.calendar-archive { margin-top: 16px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: var(--warm); }
+.calendar-archive summary { font-weight: 700; cursor: pointer; }
+.calendar-archive .events { margin-top: 12px; border-top-color: #8b7764; }
 .events, .directory-list { padding: 0; margin: 18px 0 0; list-style: none; }
 .events { border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 12px; background: var(--white); overflow: hidden; }
 .event { display: grid; grid-template-columns: minmax(76px, .75fr) minmax(0, 2.15fr) minmax(82px, .95fr) minmax(120px, 1.15fr); gap: 12px; padding: 18px 15px; }

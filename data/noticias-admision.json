@@ -14,17 +14,51 @@
     "entrada": "Para los escolares de último año que quieren postular a la UNI, el primer dato que conviene revisar es la sede. La evaluación se toma el mismo día en Lima y en otras regiones del país, y el portal de admisión muestra dónde rendirla en cada localidad.",
     "pie_foto": "Una postulante repasa ejercicios para el Ingreso Escolar Nacional.",
     "fechas": [
-      ["Cierre de inscripciones", "2026-12-07"],
-      ["Examen presencial", "2026-12-13"]
+      [
+        "Simulacro virtual realizado",
+        "2026-10-18"
+      ],
+      [
+        "Apertura del registro",
+        "2026-10-19"
+      ],
+      [
+        "Cierre de inscripciones",
+        "2026-12-07"
+      ],
+      [
+        "Examen presencial",
+        "2026-12-13"
+      ]
     ],
     "secciones": [
-      ["Quiénes pueden postular", "El Ingreso Escolar Nacional está dirigido a estudiantes que cursan quinto de secundaria en 2026. La UNI también incluye Talento Beca 18 en el cronograma. Cada modalidad tiene requisitos propios, así que conviene revisar la guía antes de elegir una en el formulario."],
-      ["Cómo ubicar tu sede", "El examen se toma en simultáneo en el campus del Rímac y en sedes de otras regiones. El directorio de la UNI permite buscar por localidad y muestra la dirección y el contacto de cada sede."],
-      ["Qué revisar al inscribirte", "Consulta las vacantes de tu especialidad y los medios de pago autorizados. Luego completa el registro y verifica la validación de tus documentos y la sede que figura en la constancia."]
+      [
+        "Quién puede postular y por qué vía",
+        "La UNI dedica el Ingreso Escolar Nacional a escolares de quinto de secundaria. La plataforma distingue Lima Metropolitana y Callao de otras regiones y Lima provincias. También publica Talento Beca 18 dentro del mismo cronograma, con requisitos vinculados a PRONABEC.",
+        "Antes de elegir, cruza la modalidad con tu especialidad en el cuadro de vacantes. La tabla está organizada por vía de ingreso y una especialidad puede ofrecer un número distinto de plazas en cada una."
+      ],
+      [
+        "Cómo encontrar tu sede en las 16 regiones",
+        "Las 18 sedes rinden el mismo día. En Lima, la referencia del portal es el Pabellón Central de la UNI, en la avenida Túpac Amaru 210, Rímac. Para otras localidades, abre el mapa y comprueba el nombre del local, su dirección y el contacto del promotor.",
+        "Guarda la dirección de la sede asignada y comprueba la hora de ingreso en los avisos o en tu constancia. Si también planeas rendir otra prueba el 13 de diciembre, compara horarios y traslados antes de pagar."
+      ],
+      [
+        "Qué trámites tienen plazos distintos",
+        "El registro y la validación del IEN y de Talento Beca 18 figuran del 19 de octubre al 7 de diciembre. El simulacro virtual del 18 de octubre y el periodo de solicitud de becas socioeconómicas del 19 al 26 de octubre son hitos anteriores de esta convocatoria.",
+        "Al finalizar el registro, guarda el comprobante y comprueba que la universidad haya validado los documentos. Quienes obtengan una plaza por IEN deberán realizar el ciclo introductorio que indica la UNI."
+      ]
     ],
     "fuentes": [
-      ["Cronograma, modalidades y mapa de sedes de la UNI", "https://ien.admision.uni.edu.pe/"]
-    ]
+      [
+        "Cronograma, modalidades y mapa de sedes de la UNI",
+        "https://ien.admision.uni.edu.pe/"
+      ]
+    ],
+    "actualizado": "2026-12-01",
+    "inscripcion": {
+      "inicio": "2026-10-19",
+      "fin": "2026-12-07"
+    }
   },
   {
     "slug": "unac-examen-general-diciembre-2026",
@@ -41,19 +75,62 @@
     "entrada": "El examen general de la Universidad Nacional del Callao será el domingo 20 de diciembre. Para llegar con la inscripción completa hay dos fechas que anotar. La universidad cierra primero el pago y un día después el registro.",
     "pie_foto": "Un postulante se dirige a rendir su examen en una escena inspirada en el Callao.",
     "fechas": [
-      ["Último día de pago del examen general", "2026-12-16"],
-      ["Cierre de inscripciones del examen general", "2026-12-17"],
-      ["Examen general", "2026-12-20"]
+      [
+        "Pago hasta esta fecha para Centro Pre",
+        "2026-12-07"
+      ],
+      [
+        "Registro hasta esta fecha para Centro Pre",
+        "2026-12-10"
+      ],
+      [
+        "Prueba de Centro Pre y otras modalidades",
+        "2026-12-13"
+      ],
+      [
+        "Último día de pago del examen general",
+        "2026-12-16"
+      ],
+      [
+        "Cierre de inscripciones del examen general",
+        "2026-12-17"
+      ],
+      [
+        "Examen general",
+        "2026-12-20"
+      ]
     ],
     "secciones": [
-      ["Fechas para los tres bloques", "El cronograma de la Universidad Nacional del Callao aplica los mismos plazos de pago e inscripción a los bloques I, II y III del examen general. Identifica el bloque de tu carrera antes de pagar en Scotiabank y reserva tiempo para completar el registro."],
-      ["La jornada del Centro Pre", "El Centro Preuniversitario y otras modalidades rinden el 13 de diciembre. Para esa jornada, el pago vence el 7 y la inscripción cierra el 10 de diciembre."],
-      ["Qué sigue si ingresas", "El pago por la constancia de ingreso está previsto del 21 de diciembre al 15 de enero. La recepción de documentos va del 18 al 22 de enero de 2027. Consulta el prospecto para preparar los documentos de tu modalidad."]
+      [
+        "Examen general del 20 de diciembre",
+        "Los bloques I, II y III comparten el cierre de pago en Scotiabank del 16 y el de registro del 17 de diciembre. El día 17 sirve para completar la inscripción dentro del plazo de registro. Si aún falta el pago, consulta a Admisión antes de continuar.",
+        "Usa la carrera para ubicar el bloque y guarda por separado el comprobante de pago y la constancia de inscripción. Confirma la sede y la hora con los avisos oficiales antes de salir."
+      ],
+      [
+        "Centro Pre y otras modalidades",
+        "El calendario reserva el 13 de diciembre para el Centro Pre y otras modalidades. El pago se programa hasta el 7 y la inscripción hasta el 10 de diciembre. Anota ambos plazos si esta es tu jornada."
+      ],
+      [
+        "Si obtienes una vacante",
+        "El cronograma fija el pago por la constancia del 21 de diciembre al 15 de enero. Después viene la recepción de documentos del 18 al 22 de enero. La entrega de la constancia figura del 19 al 25 de enero de 2027.",
+        "Conviene revisar por adelantado qué documentos corresponden a tu modalidad y separar la preparación del expediente del día en que te toca entregarlo."
+      ]
     ],
     "fuentes": [
-      ["Cronograma 2026-II de la UNAC", "https://admision.unac.edu.pe/cronograma/"],
-      ["Portal de admisión de la UNAC", "https://admision.unac.edu.pe/"]
-    ]
+      [
+        "Cronograma 2026-II de la UNAC",
+        "https://admision.unac.edu.pe/cronograma/"
+      ],
+      [
+        "Portal de admisión de la UNAC",
+        "https://admision.unac.edu.pe/"
+      ]
+    ],
+    "actualizado": "2026-12-01",
+    "inscripcion": {
+      "inicio": "2026-10-13",
+      "fin": "2026-12-17"
+    }
   },
   {
     "slug": "unsaac-primera-oportunidad-diciembre-2026",
@@ -65,28 +142,55 @@
     "publicado": "2026-11-26",
     "fecha_examen": "2026-12-12",
     "modalidad": "Primera Oportunidad",
-    "titulo": "¿Postulas a la UNSAAC? Anota el 1 de diciembre",
+    "titulo": "Primera Oportunidad UNSAAC. Registro, validación y examen",
     "resumen": "El examen para estudiantes de quinto de secundaria será el 12 de diciembre. El pago y la validación tienen plazo hasta el día 2.",
     "entrada": "Primera Oportunidad concentra tres trámites antes del examen. En Cusco, la oficina de Admisión de la UNSAAC cierra el registro virtual un día antes del pago y la validación. La diferencia importa si todavía tienes documentos por reunir.",
     "pie_foto": "Una escolar revisa sus apuntes en una escena inspirada en Cusco.",
     "fechas": [
-      ["Cierre del registro virtual", "2026-12-01"],
-      ["Cierre de pago y validación", "2026-12-02"],
-      ["Examen de Primera Oportunidad", "2026-12-12"]
+      [
+        "Cierre del registro virtual",
+        "2026-12-01"
+      ],
+      [
+        "Cierre de pago y validación",
+        "2026-12-02"
+      ],
+      [
+        "Examen de Primera Oportunidad",
+        "2026-12-12"
+      ]
     ],
     "secciones": [
-      ["A quién va dirigido el examen", "Primera Oportunidad abre una convocatoria para quienes están terminando el colegio. La Universidad Nacional de San Antonio Abad del Cusco pide una constancia oficial de estudios de quinto, el DNI ampliado y una foto digital de 704 × 480 píxeles."],
-      ["El registro, el pago y la validación tienen plazos propios", "El registro virtual se completa hasta el 1 de diciembre. La dirección de Admisión publica un derecho de S/ 300 para estudiantes de colegios públicos y privados. El 2 de diciembre es el último día para pagar y para validar los datos."],
-      ["Qué hacer después del registro", "Guarda tu comprobante y confirma que la validación haya concluido. El portal de Admisión publica los canales de atención por localidad para resolver dudas sobre el trámite y la sede."]
+      [
+        "Documentos y costo",
+        "Primera Oportunidad está dirigida a estudiantes de quinto de secundaria. La UNSAAC pide una constancia oficial de último año, el DNI ampliado y una fotografía digital de 704 × 480 píxeles. La tarifa publicada es de S/ 300 para colegios estatales y particulares."
+      ],
+      [
+        "Registro, pago y validación",
+        "El 1 de diciembre figura como último día para iniciar el registro virtual. El cronograma da un día adicional para pagar y validar los datos. El periodo de validación comenzó el 16 de noviembre.",
+        "Si ya completaste el registro, verifica si el portal aceptó tus documentos y guarda el comprobante. Si tu ficha sigue pendiente, consulta el canal oficial antes del 2 de diciembre."
+      ],
+      [
+        "Del trámite a la fecha de examen",
+        "El examen figura para el sábado 12 de diciembre. Cuando el portal publique las indicaciones para rendirlo, confirma la sede y la hora de ingreso. Guarda juntas las constancias que te pida la universidad."
+      ]
     ],
     "fuentes": [
-      ["Requisitos y fechas de Primera Oportunidad de la UNSAAC", "https://admision.unsaac.edu.pe/modalidad-primera-opcion/"]
-    ]
+      [
+        "Requisitos y fechas de Primera Oportunidad de la UNSAAC",
+        "https://admision.unsaac.edu.pe/modalidad-primera-opcion/"
+      ]
+    ],
+    "actualizado": "2026-12-01",
+    "inscripcion": {
+      "inicio": "2026-11-02",
+      "fin": "2026-12-01"
+    }
   },
   {
     "slug": "uncp-primera-seleccion-2027",
     "titulo_busqueda": "Admisión UNCP 2027 | Primera Selección y vacantes",
-    "descripcion_busqueda": "Consulta el cronograma del 28 y 29 de noviembre de 2026 y la distribución de las 378 vacantes de Primera Selección UNCP 2027.",
+    "descripcion_busqueda": "Archivo de Primera Selección UNCP 2027. Qué áreas rindieron el 28 y 29 de noviembre y cómo se repartieron las 378 vacantes.",
     "institucion": "uncp",
     "imagen": "uncp",
     "lugar": "Junín",
@@ -94,24 +198,59 @@
     "primera_jornada": "2026-11-28",
     "fecha_examen": "2026-11-29",
     "modalidad": "Primera Selección 2027",
-    "titulo": "378 vacantes en la UNCP. Qué saber antes de las dos jornadas",
-    "resumen": "El examen se realizará el 28 y 29 de noviembre. La convocatoria escolar reúne 378 vacantes entre sus modalidades.",
-    "entrada": "Para quienes ya se inscribieron en Primera Selección, la siguiente tarea es confirmar la jornada que corresponde a su carrera. El proceso de la Universidad Nacional del Centro del Perú se divide en dos días y la mayor parte de sus vacantes se asigna por examen ordinario.",
+    "titulo": "UNCP Primera Selección 2027. Jornadas, sedes y vacantes",
+    "resumen": "La convocatoria escolar del 28 y 29 de noviembre reunió 378 vacantes. Consulta qué áreas y filiales correspondieron a cada día y cuántas plazas fueron por examen ordinario.",
+    "entrada": "Las dos jornadas de Primera Selección 2027 ya pasaron. La UNCP reportó 9 300 inscritos antes de la evaluación. La distribución por jornada y el cuadro de vacantes ayudan a distinguir el examen de escolares de otras vías del mismo ciclo.",
     "pie_foto": "Dos estudiantes revisan sus apuntes en una escena inspirada en el valle del Mantaro.",
     "fechas": [
-      ["Cierre de inscripciones", "2026-11-16"],
-      ["Primera jornada", "2026-11-28"],
-      ["Segunda jornada", "2026-11-29"]
+      [
+        "Cierre de inscripciones",
+        "2026-11-16"
+      ],
+      [
+        "Primera jornada",
+        "2026-11-28"
+      ],
+      [
+        "Segunda jornada",
+        "2026-11-29"
+      ]
     ],
     "secciones": [
-      ["Cómo se reparten las vacantes", "La Universidad Nacional del Centro del Perú anunció 222 plazas para el examen ordinario, 120 para su centro preuniversitario y 36 para la modalidad de personas con discapacidad. Agronomía e Ingeniería Agroindustrial figuran entre las carreras con mayor oferta."],
-      ["Cómo será la evaluación", "La convocatoria se dirige a estudiantes de quinto de secundaria. El examen dura tres horas y tiene 80 preguntas. La universidad asigna las plazas disponibles por orden de mérito."],
-      ["Qué revisar antes de ir", "La inscripción cerró el 16 de noviembre. Si completaste el registro, confirma en Admisión qué jornada y sede corresponden a tu carrera antes de salir."]
+      [
+        "Qué áreas y sedes figuraron en cada jornada",
+        "El 28 de noviembre se programaron las áreas I y IV. El 29 correspondió a las áreas II, III y V, además de las filiales de Tarma y Satipo.",
+        "La universidad destinó tres horas a 80 preguntas. Eso equivale a 2 minutos y 15 segundos por pregunta como promedio de referencia si quieres hacer una práctica cronometrada."
+      ],
+      [
+        "Cuántas vacantes se decidían en el examen",
+        "De las 378 vacantes anunciadas, 222 correspondieron al examen ordinario de Primera Selección. La UNCP reservó otras 120 a CEPRE y 36 a la modalidad de personas con discapacidad.",
+        "Al comparar la oferta de una carrera, busca la columna de tu modalidad. La suma de las tres vías describe la convocatoria completa y puede diferir de la oferta del examen que rendiste."
+      ],
+      [
+        "Dónde confirmar resultados",
+        "La inscripción cerró el 16 de noviembre de 2026. Si rendiste la prueba, abre el portal de Admisión y busca el aviso del examen ordinario de Primera Selección 2027 y de tu sede. El consultor de aulas y los resultados del CEPRE corresponden a trámites distintos."
+      ]
     ],
     "fuentes": [
-      ["Comunicado de la UNCP sobre Primera Selección 2027", "https://uncp.edu.pe/noticia_uncp/uncp-ofrece-378-vacantes-para-su-examen-de-admision-de-primera-seleccion-2027/"],
-      ["Portal de admisión de la UNCP", "https://uncp.edu.pe/admision/"]
-    ]
+      [
+        "Comunicado de la UNCP sobre Primera Selección 2027",
+        "https://uncp.edu.pe/noticia_uncp/uncp-ofrece-378-vacantes-para-su-examen-de-admision-de-primera-seleccion-2027/"
+      ],
+      [
+        "Portal de admisión de la UNCP",
+        "https://uncp.edu.pe/admision/"
+      ],
+      [
+        "Distribución de áreas y filiales para el 28 y 29 de noviembre",
+        "https://uncp.edu.pe/noticia_uncp/unos-9300-postulantes-rendiran-examen-de-admision-de-primera-seleccion-en-la-uncp/"
+      ]
+    ],
+    "actualizado": "2026-12-01",
+    "inscripcion": {
+      "inicio": null,
+      "fin": "2026-11-16"
+    }
   },
   {
     "slug": "unt-admision-ordinaria-2027-ii",
@@ -124,23 +263,62 @@
     "primera_jornada": "2027-03-06",
     "fecha_examen": "2027-03-07",
     "modalidad": "Ordinario 2027-II",
-    "titulo": "¿Vas por la UNT? El registro abre en diciembre y el examen es en marzo",
+    "titulo": "Admisión UNT 2027-II. Qué día rinde cada área",
     "resumen": "Las inscripciones comienzan el 14 de diciembre. El examen ordinario será presencial en Trujillo y se dividirá en dos días según el área.",
     "entrada": "Quienes planean postular por examen ordinario a la Universidad Nacional de Trujillo pueden organizar el trámite desde diciembre. El registro es virtual y la evaluación, ya en marzo, se toma en la sede de Trujillo. La carrera elegida determina la jornada.",
     "pie_foto": "Un postulante repasa antes del examen en una escena inspirada en Trujillo.",
     "fechas": [
-      ["Apertura de inscripciones", "2026-12-14"],
-      ["Cierre de inscripciones", "2027-02-20"],
-      ["Examen de las áreas A y C", "2027-03-06"],
-      ["Examen de las áreas B y D", "2027-03-07"]
+      [
+        "Apertura de inscripciones",
+        "2026-12-14"
+      ],
+      [
+        "Cierre de inscripción extraordinaria",
+        "2027-02-06"
+      ],
+      [
+        "Examen extraordinario",
+        "2027-02-14"
+      ],
+      [
+        "Cierre de inscripciones",
+        "2027-02-20"
+      ],
+      [
+        "Examen de las áreas A y C",
+        "2027-03-06"
+      ],
+      [
+        "Examen de las áreas B y D",
+        "2027-03-07"
+      ]
     ],
     "secciones": [
-      ["Qué día toca por área", "La Universidad Nacional de Trujillo programó el 6 de marzo para las áreas A y C y el 7 para las áreas B y D. Consulta en Admisión a qué área pertenece la carrera que elegiste para confirmar tu jornada."],
-      ["Cuándo inscribirte y cuándo acreditar el ingreso", "El registro ordinario es virtual y está previsto del 14 de diciembre de 2026 al 20 de febrero de 2027. Si obtienes una vacante por esta vía, el cronograma reserva del 9 al 19 de marzo para acreditar tu ingreso."],
-      ["La convocatoria extraordinaria va por separado", "El proceso extraordinario también empieza su registro el 14 de diciembre, con cierre el 6 de febrero y examen el 14 de febrero. Incluye modalidades como premios de excelencia, deportistas, personas con discapacidad y víctimas de violencia."]
+      [
+        "Dos jornadas del ordinario en Trujillo",
+        "La UNT asigna las áreas A y C al sábado 6 de marzo de 2027, y las áreas B y D al domingo 7. La carrera que elijas determina tu área. Verifícala antes de organizar el viaje o de escoger qué temario estudiar.",
+        "El portal de Admisión separa carreras por área, temas, vacantes y costos. Anota la jornada que corresponde a tu carrera y comprueba las instrucciones de ingreso cuando se publiquen."
+      ],
+      [
+        "La vía extraordinaria tiene otro calendario",
+        "El registro ordinario va del 14 de diciembre al 20 de febrero. El extraordinario comparte la fecha de inicio, pero cierra el 6 de febrero y rinde el 14. Incluye premios de excelencia, personas con discapacidad, deportistas y víctimas de violencia.",
+        "El cronograma reserva del 15 al 20 de febrero para la inscripción de no ingresantes por premios de excelencia. Revisa los requisitos de tu modalidad antes de pagar."
+      ],
+      [
+        "Qué ocurre después del examen",
+        "Si ingresas por el ordinario, la acreditación figura del 9 al 19 de marzo. Si ingresas por el extraordinario, figura del 15 al 19 de febrero. Guarda los documentos del registro y consulta la sección oficial de acreditación para preparar tu expediente."
+      ]
     ],
     "fuentes": [
-      ["Cronograma y enlaces de postulación de la UNT", "https://admisionunt.info/index.php/cronograma"]
-    ]
+      [
+        "Cronograma y enlaces de postulación de la UNT",
+        "https://admisionunt.info/index.php/cronograma"
+      ]
+    ],
+    "actualizado": "2026-12-01",
+    "inscripcion": {
+      "inicio": "2026-12-14",
+      "fin": "2027-02-20"
+    }
   }
 ]

@@ -183,9 +183,15 @@ h3 { margin: 1.2em 0 .55em; font-size: 1.25rem; }
 .editorial-main .links li { border-left: 3px solid var(--accent); }
 .pdf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pdf-card { margin: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 9px; background: var(--white); }
-.pdf-card iframe { display: block; width: 100%; height: 260px; border: 0; background: var(--cream); }
+.pdf-open { display: block; padding: 11px 14px; border-bottom: 1px solid var(--rule); background: #eaf1f8; color: #23425d; font-size: .85rem; font-weight: 700; }
+.pdf-open:hover { background: #dbe9f4; }
+.pdf-open:focus-visible { outline-offset: -4px; }
 .pdf-card figcaption { padding: 12px 14px; line-height: 1.4; font-weight: 700; }
 .pdf-card figcaption span { display: block; margin-top: 4px; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.study-note { padding: clamp(14px, 3vw, 24px); border: 1px solid #dfd2b8; border-left: 4px solid #aa712a; border-radius: 9px; background: #faf5e7; }
+.study-note h3 { margin-top: 0; }
+.study-note summary { color: #1c3851; cursor: pointer; font-weight: 700; }
+.study-note p:last-child { margin-bottom: 0; }
 
 .editorial-footer {
     border-top: 1px solid var(--rule);
