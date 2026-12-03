@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+    <title>Iniciar sesión o crear cuenta gratis | Exámenes Perú</title>
+    <meta name="description" content="Únete gratis a Exámenes Perú con tu cuenta Gmail o Google. Guarda tu historial de simulacros, marca universidades favoritas, activa recordatorios y explora el mapa de carreras del Perú.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://examenesperu.netlify.app/acceso/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://examenesperu.netlify.app/acceso/">
+    <meta property="og:title" content="Únete gratis a Exámenes Perú | Panel del postulante">
+    <meta property="og:description" content="Guarda tus simulacros, sigue tus universidades favoritas, programa recordatorios y explora el mapa de universidades por carrera.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+    <meta property="og:site_name" content="Exámenes Perú">
+    <meta property="og:locale" content="es_PE">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/chrome.css">
+    <link rel="stylesheet" href="/editorial.css">
+    <link rel="stylesheet" href="/auth/auth.css">
+    <script src="/auth/supabase-config.js" defer></script>
+    <script src="/auth/db.js" defer></script>
+    <script src="/site.js" defer></script>
+    <script src="/auth/acceso.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+        <div class="shell masthead">
+            <a class="brand" href="/">
+                <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40">
+                <span class="brand-text">
+                    <span class="brand-name">Exámenes Perú</span>
+                    <span class="brand-tagline">Admisión Universitaria</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span>Menú</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+                <a href="/#calendario">Calendario</a>
+                <a href="/#directorio">Universidades</a>
+                <a href="/noticias/">Noticias</a>
+                <a href="/historial/">Historial</a>
+                <a href="/guia-preparacion-examen-admision-peru/">Guía</a>
+                <a href="/contacto/">Contacto</a>
+                <a href="/simulacros/" class="nav-cta">Simulacros</a>
+                <a href="/acceso/" class="nav-auth" data-auth-nav aria-current="page">Ingresar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell auth-stage" id="contenido" tabindex="-1">
+        <div class="auth-split">
+            <section class="auth-benefits" aria-labelledby="benefits-title">
+                <p class="eyebrow">Beneficios exclusivos · 100 % gratis</p>
+                <h1 id="benefits-title">Tu espacio personal de postulante</h1>
+                <p>Crea tu cuenta con tus datos personales y tu Gmail, o entra en un clic con Google, para desbloquear herramientas pensadas para organizar tu ingreso universitario.</p>
+                <ul class="benefit-list">
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
+                        <div>
+                            <strong>Mapa interactivo de universidades por carrera</strong>
+                            <span>Elige la carrera que te interesa y ubica en el mapa del Perú todas las universidades licenciadas que la ofrecen.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                        <div>
+                            <strong>Historial y progreso en simulacros</strong>
+                            <span>Cada simulacro que resuelvas guarda automáticamente tu puntaje, porcentaje de acierto y evolución por bloque.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                        <div>
+                            <strong>Tus universidades de interés en un solo lugar</strong>
+                            <span>Guarda tus casas de estudio favoritas y consulta sus próximas fechas verificadas y cierres de inscripción al instante.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="benefit-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+                        <div>
+                            <strong>Recordatorios de pagos, cierres y examen</strong>
+                            <span>Crea alertas personalizadas, activa notificaciones del navegador y exporta fechas a Google Calendar o archivo .ics.</span>
+                        </div>
+                    </li>
+                </ul>
+                <span class="auth-mode-badge" id="auth-mode-badge">Verificando conexión…</span>
+            </section>
+
+            <section class="auth-card" aria-label="Formulario de acceso y registro">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Iniciar sesión</button>
+                    <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Crear cuenta</button>
+                </div>
+
+                <div id="auth-alert" class="auth-alert" role="alert" hidden></div>
+
+                <!-- PANEL 1: INICIAR SESIÓN -->
+                <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+                    <button type="button" class="google-btn" data-google-auth>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+                            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                        </svg>
+                        <span>Continuar con Google</span>
+                    </button>
+
+                    <div class="auth-divider">o ingresa con tu Gmail</div>
+
+                    <form class="auth-form" id="form-login" novalidate>
+                        <div class="field">
+                            <label for="login-email">Usuario (Correo Gmail)</label>
+                            <input type="email" id="login-email" autocomplete="username" placeholder="tucorreo@gmail.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="login-password">Contraseña</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="login-password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                                <button type="button" class="pw-toggle" data-toggle-pw="login-password">Ver</button>
+                            </div>
+                        </div>
+                        <button type="button" class="auth-link-btn" id="btn-forgot">¿Olvidaste tu contraseña?</button>
+                        <button type="submit" class="auth-submit">Entrar a mi panel</button>
+                    </form>
+                </div>
+
+                <!-- PANEL 2: CREAR CUENTA -->
+                <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+                    <button type="button" class="google-btn" data-google-auth>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+                            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                        </svg>
+                        <span>Unirme rápido con Google</span>
+                    </button>
+
+                    <div class="auth-divider">o crea tu cuenta con tus datos</div>
+
+                    <form class="auth-form" id="form-register" novalidate>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="reg-nombre">Nombre</label>
+                                <input type="text" id="reg-nombre" autocomplete="given-name" placeholder="Ej. Lucía" required>
+                            </div>
+                            <div class="field">
+                                <label for="reg-apellido">Apellido</label>
+                                <input type="text" id="reg-apellido" autocomplete="family-name" placeholder="Ej. Quispe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="reg-edad">Edad</label>
+                                <input type="number" id="reg-edad" min="12" max="90" placeholder="Ej. 17" required>
+                            </div>
+                            <div class="field">
+                                <label for="reg-telefono">Teléfono / Celular</label>
+                                <input type="tel" id="reg-telefono" autocomplete="tel" placeholder="Ej. 987 654 321" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="reg-email">Correo Gmail (será tu usuario)</label>
+                            <input type="email" id="reg-email" autocomplete="email" placeholder="nombre@gmail.com" required>
+                            <p class="field-hint">Usa una dirección @gmail.com para ingresar y recibir avisos.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="reg-carrera">Carrera que te interesa (opcional)</label>
+                            <input type="text" id="reg-carrera" list="carreras-sugeridas" placeholder="Ej. Medicina Humana, Ingeniería de Sistemas, Derecho…">
+                            <datalist id="carreras-sugeridas">
+                                <option value="Medicina Humana">
+                                <option value="Ingeniería de Sistemas">
+                                <option value="Ingeniería Civil">
+                                <option value="Ingeniería Industrial">
+                                <option value="Derecho">
+                                <option value="Administración">
+                                <option value="Contabilidad">
+                                <option value="Economía">
+                                <option value="Arquitectura">
+                                <option value="Psicología">
+                                <option value="Enfermería">
+                                <option value="Ingeniería de Minas">
+                                <option value="Ingeniería Ambiental">
+                                <option value="Educación">
+                                <option value="Comunicación Social">
+                                <option value="Agronomía">
+                                <option value="Biología">
+                                <option value="Turismo">
+                            </datalist>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="reg-password">Contraseña</label>
+                                <div class="pw-wrap">
+                                    <input type="password" id="reg-password" autocomplete="new-password" minlength="8" placeholder="Mín. 8 caracteres" required>
+                                    <button type="button" class="pw-toggle" data-toggle-pw="reg-password">Ver</button>
+                                </div>
+                                <div class="pw-strength" aria-hidden="true"><div class="pw-strength-fill" id="pw-strength-fill"></div></div>
+                            </div>
+                            <div class="field">
+                                <label for="reg-password2">Confirmar contraseña</label>
+                                <div class="pw-wrap">
+                                    <input type="password" id="reg-password2" autocomplete="new-password" minlength="8" placeholder="Repite tu clave" required>
+                                    <button type="button" class="pw-toggle" data-toggle-pw="reg-password2">Ver</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="auth-submit">Crear mi cuenta gratuita</button>
+                        <p class="field-hint">Al unirte aceptas nuestra <a href="/privacidad/">Política de privacidad</a>. Tu cuenta es gratuita y puedes cerrar sesión en cualquier momento.</p>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de vista previa de Google (solo cuando aún no se configuran claves de Supabase) -->
+    <div class="ep-modal-backdrop" id="google-demo-modal" hidden>
+        <div class="ep-modal" role="dialog" aria-modal="true" aria-labelledby="google-demo-title">
+            <h2 id="google-demo-title">Continuar con Google</h2>
+            <p>El proyecto está en modo local (sin claves de Supabase cargadas todavía). Ingresa tu nombre y tu Gmail para simular el acceso con Google y probar todo el panel de postulante al instante.</p>
+            <div id="google-demo-error" class="auth-alert auth-alert--error" hidden></div>
+            <form class="auth-form" id="google-demo-form">
+                <div class="field">
+                    <label for="google-demo-name">Nombre completo de Google</label>
+                    <input type="text" id="google-demo-name" placeholder="Ej. Alfredo Bazán" required>
+                </div>
+                <div class="field">
+                    <label for="google-demo-email">Cuenta Gmail</label>
+                    <input type="email" id="google-demo-email" placeholder="tucuenta@gmail.com" required>
+                </div>
+                <div class="ep-modal-actions">
+                    <button type="button" class="quiz-secondary-btn" id="google-demo-close">Cancelar</button>
+                    <button type="submit" class="auth-submit" style="width:auto;margin:0;">Continuar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/">
+                    <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40" loading="lazy">
+                    <span class="brand-text">
+                        <span class="brand-name">Exámenes Perú</span>
+                        <span class="brand-tagline">Portal independiente · PSY Team</span>
+                    </span>
+                </a>
+                <p>Calendario verificado de admisión universitaria en el Perú, puntajes históricos, guías detalladas por universidad y simulacros gratuitos con soluciones explicadas.</p>
+                <a class="footer-contact-pill" href="mailto:alfredbazan6@gmail.com">✉ alfredbazan6@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="/#calendario">Calendario de convocatorias</a></li>
+                    <li><a href="/calendario/diciembre-2026/">Agenda de diciembre 2026</a></li>
+                    <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
+                    <li><a href="/historial/">Historial de admisión</a></li>
+                    <li><a href="/noticias/">Noticias de admisión</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Guías por universidad</h3>
+                <ul>
+                    <li><a href="/san-marcos/">UNMSM · San Marcos</a></li>
+                    <li><a href="/uni/">UNI · Ingeniería</a></li>
+                    <li><a href="/unac/">UNAC · Callao</a></li>
+                    <li><a href="/unsaac/">UNSAAC · Cusco</a></li>
+                    <li><a href="/unt/">UNT · Trujillo</a></li>
+                    <li><a href="/unsa/">UNSA · Arequipa</a></li>
+                    <li><a href="/uncp/">UNCP · Huancayo</a></li>
+                    <li><a href="/unc/">UNC · Cajamarca</a></li>
+                    <li><a href="/pucp/">PUCP · Católica</a></li>
+                    <li><a href="/unap/">UNAP · Iquitos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Preparación y sitio</h3>
+                <ul>
+                    <li><a href="/mi-cuenta/">Mi panel de postulante</a></li>
+                    <li><a href="/simulacros/">Simulacros por universidad</a></li>
+                    <li><a href="/practica-admision/">Prueba diagnóstica (10 preguntas)</a></li>
+                    <li><a href="/guia-preparacion-examen-admision-peru/">Guía y plan de 6 semanas</a></li>
+                    <li><a href="/acerca-de/">Fuentes y metodología</a></li>
+                    <li><a href="/contacto/">Contacto y correcciones</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="shell footer-bottom">
+            <p>© 2026 Exámenes Perú · PSY Team. Proyecto informativo independiente; no gestionamos inscripciones ni pagos universitarios.</p>
+            <div class="footer-legal">
+                <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a>
+                <a href="/acerca-de/">Metodología</a>
+                <a href="/privacidad/">Privacidad</a>
+                <a href="/contacto/">Contacto</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

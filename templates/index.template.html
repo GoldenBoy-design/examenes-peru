@@ -3,73 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exámenes de admisión en Perú | Fechas e inscripciones</title>
-    <meta name="description" content="Consulta fechas de examen y plazos de inscripción por universidad. Encuentra convocatorias oficiales, filtra las inscripciones abiertas y practica simulacros.">
+    <title>Exámenes de admisión en Perú | Fechas, guías y simulacros</title>
+    <meta name="description" content="Consulta fechas verificadas de examen, plazos de inscripción, guías detalladas por universidad, puntajes de San Marcos y simulacros gratuitos en Perú.">
     <link rel="canonical" href="https://examenesperu.netlify.app/">
-    <link rel="icon" type="image/png" href="/logos/favicon.png">
+{{FAVICONS}}
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://examenesperu.netlify.app/">
-    <meta property="og:title" content="Exámenes de admisión en Perú | Fechas e inscripciones">
-    <meta property="og:description" content="Consulta fechas de examen y plazos de inscripción por universidad. Encuentra convocatorias oficiales, filtra las inscripciones abiertas y practica simulacros.">
+    <meta property="og:title" content="Exámenes de admisión en Perú | Fechas, guías y simulacros">
+    <meta property="og:description" content="Consulta fechas verificadas de examen, plazos de inscripción, guías detalladas por universidad y simulacros gratuitos.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     {{ADSENSE}}
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVM0FBT909"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XVM0FBT909');
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{{ANALYTICS}}
+{{FONTS}}
+    <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/inicio.css">
     <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
     <link rel="stylesheet" href="/noticias.css">
+    <script src="/site.js" defer></script>
     <script src="/calendario.js" defer></script>
     <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
     <script src="/buscador.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
-    <a class="skip" href="#portada">Ir al contenido</a>
-    <header class="site-header">
-        <div class="shell masthead">
-            <a class="brand" href="/" aria-current="page"><span class="brand-mark" aria-hidden="true">EP</span> Exámenes Perú</a>
-            <nav class="site-nav" aria-label="Navegación principal">
-                <a href="/noticias/">Noticias</a>
-                <a href="#calendario">Calendario</a>
-                <a href="#directorio">Universidades</a>
-                <a href="/historial/">Historial</a>
-                <a href="/guia-preparacion-examen-admision-peru/" aria-label="Guía de estudio">Guía</a>
-                <a href="/simulacros/">Simulacros</a>
-            </nav>
-        </div>
-    </header>
+{{HEADER}}
     <main id="portada">
         <div class="shell front-page">
             <header class="front-masthead">
                 <div>
+                    <p class="front-eyebrow">Calendario verificado · Perú</p>
                     <h1>Exámenes de admisión en Perú</h1>
-                    <p class="front-intro">Fechas de examen, inscripciones y convocatorias oficiales por universidad.</p>
+                    <p class="front-intro">Fechas de examen, plazos de inscripción, guías detalladas por universidad y simulacros gratuitos cotejados con fuentes oficiales.</p>
                     <div class="front-shortcuts">
-                        <a href="#calendario">Ver calendario</a>
+                        <a href="#calendario">Ver calendario ↓</a>
                         <a href="/simulacros/">Practicar un simulacro</a>
-                        <a href="/san-marcos/#puntajes">Comparar puntajes de San Marcos</a>
+                        <a href="/acceso/#registro">Crear cuenta · Mapa de carreras</a>
+                    </div>
+                    <div class="front-stats" aria-label="Resumen del portal">
+                        <span><strong>{{TOTAL_DIRECTORIO}}</strong> universidades SUNEDU</span>
+                        <span><strong>10</strong> guías universitarias</span>
+                        <span><strong>{{PROXIMOS_COUNT}}</strong> exámenes próximos</span>
+                        <span><strong>6</strong> simulacros gratuitos</span>
                     </div>
                 </div>
                 <div class="university-finder">
                     <div id="finder-enhanced" hidden>
                         <label for="finder-input">Encuentra tu universidad</label>
                         <div id="finder-field"></div>
+                        <p class="finder-hint">Busca por sigla (UNMSM, UNI, UNAC, UNT…) o región.</p>
                     </div>
-                    <a class="finder-directory" href="#directorio">Explorar el directorio de universidades</a>
+                    <a class="finder-directory" href="#directorio">Explorar el directorio completo <span aria-hidden="true">↓</span></a>
                 </div>
             </header>
+
+            <section class="guides-section" aria-labelledby="guides-title">
+                <div class="guides-heading">
+                    <div>
+                        <h2 id="guides-title">Guías detalladas por universidad</h2>
+                        <p>Consulta cronogramas verificados, modalidades, historial, ejercicios resueltos paso a paso y preguntas frecuentes.</p>
+                    </div>
+                    <a href="/historial/">Ver historial de todas las universidades <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="guides-grid">
+{{GUIAS_UNIVERSIDADES}}
+                </div>
+            </section>
+
             <section class="front-news" aria-labelledby="front-news-title">
                 <header class="front-news-heading">
-                    <h2 id="front-news-title">Próximos exámenes</h2>
+                    <h2 id="front-news-title">Próximos exámenes destacados</h2>
                     <a href="/noticias/">Todas las noticias <span aria-hidden="true">↗</span></a>
                 </header>
                 <div id="front-feature"{{OCULTAR_PORTADA}}>
@@ -95,45 +101,53 @@
                 </div>
             </section>
         </div>
+
         <div class="shell highlight-grid">
             <section class="highlight highlight-agenda">
                 <div>
                     <p class="guide-month">Diciembre 2026</p>
                     <h2><a href="/calendario/diciembre-2026/">Agenda de admisión del mes</a></h2>
-                    <p>Compara exámenes que coinciden, modalidades y cierres de inscripción.</p>
+                    <p>Compara exámenes que coinciden en la misma fecha, modalidades y cierres de inscripción.</p>
                 </div>
             </section>
             <section class="highlight highlight-marcos" aria-labelledby="highlight-sm">
                 <span class="highlight-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52"></span>
                 <div>
+                    <span class="highlight-kicker">UNMSM · 95 carreras y sedes</span>
                     <h2 id="highlight-sm"><a href="/san-marcos/#puntajes">Puntajes de San Marcos</a></h2>
-                    <p>Fechas por área, puntajes por carrera y sede, reglamentos y solucionarios.</p>
+                    <p>Compara mínimos y máximos por carrera y sede, filtra con tu puntaje y revisa solucionarios.</p>
                 </div>
             </section>
             <section class="highlight highlight-uni">
                 <span class="highlight-logo"><img src="/logos/uni.png" alt="" width="52" height="52"></span>
                 <div>
+                    <span class="highlight-kicker">UNI · Práctica y archivo</span>
                     <h2><a href="/uni/#ejercicio">Practica para la UNI</a></h2>
-                    <p>Resuelve un ejercicio de circuitos y consulta los solucionarios por jornada.</p>
+                    <p>Resuelve ejercicios paso a paso de Física y Matemática, y consulta los 13 solucionarios PDF.</p>
                 </div>
             </section>
         </div>
+
         <div class="shell primary-grid">
             <section class="calendar" id="calendario">
                 <div class="section-heading">
                     <div>
                         <h2>Calendario de convocatorias</h2>
-                        <p class="review-date">Calendario actualizado el {{FECHA_REVISION}}. Horario de Perú.</p>
+                        <p class="review-date">Calendario actualizado el {{FECHA_REVISION}}. Horario de Perú (GMT-5).</p>
                     </div>
                 </div>
                 <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
-                    <label class="calendar-controls calendar-order" for="date-order">Orden por fecha
+                    <div class="calendar-search-wrap">
+                        <label class="sr-only" for="calendar-search">Filtrar calendario por universidad o ciudad</label>
+                        <input type="search" id="calendar-search" placeholder="Filtrar por sigla, ciudad o modalidad…">
+                    </div>
+                    <label class="calendar-controls calendar-order" for="date-order">Orden
                         <select id="date-order" aria-controls="calendar-events">
                             <option value="asc">Más próxima primero</option>
                             <option value="desc">Más lejana primero</option>
                         </select>
                     </label>
-                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo universidades públicas</label>
+                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
                     <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
                 </div>
                 <p id="calendar-empty" class="calendar-empty" role="status"{{OCULTAR_SIN_EVENTOS}}>No hay próximas convocatorias con esta selección. Consulta el <a href="#directorio">directorio de admisión</a> o las fechas pasadas.</p>
@@ -147,46 +161,52 @@
                     </ul>
                 </details>
             </section>
+
             <aside class="prep" aria-labelledby="prep-heading">
                 <div class="prep-panel">
                     <h2 id="prep-heading">Prepara tu postulación</h2>
                     <div class="prep-links">
                         <div>
+                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
+                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
+                        </div>
+                        <div>
                             <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
-                            <p>Practica para San Marcos, la UNI o Cajamarca y revisa tus respuestas por tema.</p>
+                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
                         </div>
                         <div>
-                            <h3><a href="/practica-admision/">Prueba de práctica</a></h3>
-                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora y revisa las soluciones.</p>
+                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
+                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
                         </div>
                         <div>
-                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio de seis semanas</a></h3>
-                            <p>Convierte tu temario oficial en un plan y organiza el repaso con un registro de errores.</p>
+                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
+                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
                         </div>
                     </div>
                 </div>
                 <div class="checklist">
                     <h3>Antes de elegir una fecha</h3>
                     <ol class="steps">
-                        <li><strong>Compara modalidades.</strong> La UNAC publica fechas distintas para el examen general y el ingreso por su centro preuniversitario.</li>
-                        <li><strong>Anota tres plazos.</strong> Guarda la fecha límite de pago, el cierre de inscripción y el día del examen.</li>
-                        <li><strong>Confirma la sede.</strong> Guarda tu constancia y vuelve a consultar el aviso oficial antes de salir.</li>
+                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
+                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
+                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
                     </ol>
                 </div>
             </aside>
         </div>
+
         <section class="directory" id="directorio">
             <div class="shell">
                 <div class="section-heading">
                     <div>
                         <h2>Directorio de universidades</h2>
-                        <p class="section-copy">Busca por nombre, sigla o departamento. Cada ficha incluye su portal y resolución de licenciamiento. <a href="{{FUENTE_SUNEDU}}">Consulta el padrón de SUNEDU</a>.</p>
+                        <p class="section-copy">Busca por nombre, sigla o departamento entre las {{NACIONALES}} universidades nacionales licenciadas y la PUCP. Cada ficha incluye su portal y resolución de licenciamiento. <a href="{{FUENTE_SUNEDU}}">Consulta el padrón de SUNEDU</a>.</p>
                     </div>
                 </div>
                 <div class="directory-tools" id="directory-filter" hidden>
                     <div class="directory-filter">
                         <label for="directory-search">Buscar universidad</label>
-                        <input type="search" id="directory-search" placeholder="Ej. San Marcos, UNI o Cusco">
+                        <input type="search" id="directory-search" placeholder="Ej. San Marcos, UNI, Arequipa o Cusco">
                     </div>
                     <div class="directory-filter">
                         <label for="directory-region">Departamento</label>
@@ -204,15 +224,6 @@
             </div>
         </section>
     </main>
-    <footer class="site-footer">
-        <div class="shell footer-inner">
-            <p>Exámenes Perú · PSY Team</p>
-            <nav class="footer-links" aria-label="Información del sitio">
-                <a href="/acerca-de/">Fuentes y metodología</a>
-                <a href="/privacidad/">Privacidad</a>
-                <a href="/historial/">Historial de admisión</a>
-            </nav>
-        </div>
-    </footer>
+{{FOOTER}}
 </body>
 </html>

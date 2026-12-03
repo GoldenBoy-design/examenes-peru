@@ -3,16 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exámenes de admisión en Perú | Fechas e inscripciones</title>
-    <meta name="description" content="Consulta fechas de examen y plazos de inscripción por universidad. Encuentra convocatorias oficiales, filtra las inscripciones abiertas y practica simulacros.">
+    <title>Exámenes de admisión en Perú | Fechas, guías y simulacros</title>
+    <meta name="description" content="Consulta fechas verificadas de examen, plazos de inscripción, guías detalladas por universidad, puntajes de San Marcos y simulacros gratuitos en Perú.">
     <link rel="canonical" href="https://examenesperu.netlify.app/">
-    <link rel="icon" type="image/png" href="/logos/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://examenesperu.netlify.app/">
-    <meta property="og:title" content="Exámenes de admisión en Perú | Fechas e inscripciones">
-    <meta property="og:description" content="Consulta fechas de examen y plazos de inscripción por universidad. Encuentra convocatorias oficiales, filtra las inscripciones abiertas y practica simulacros.">
+    <meta property="og:title" content="Exámenes de admisión en Perú | Fechas, guías y simulacros">
+    <meta property="og:description" content="Consulta fechas verificadas de examen, plazos de inscripción, guías detalladas por universidad y simulacros gratuitos.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4574160139184005" crossorigin="anonymous"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVM0FBT909"></script>
     <script>
@@ -23,27 +29,41 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/inicio.css">
     <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
     <link rel="stylesheet" href="/noticias.css">
+    <script src="/site.js" defer></script>
     <script src="/calendario.js" defer></script>
     <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
     <script src="/buscador.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
-    <a class="skip" href="#portada">Ir al contenido</a>
+    <a class="skip-link" href="#portada">Ir al contenido</a>
     <header class="site-header">
         <div class="shell masthead">
-            <a class="brand" href="/" aria-current="page"><span class="brand-mark" aria-hidden="true">EP</span> Exámenes Perú</a>
-            <nav class="site-nav" aria-label="Navegación principal">
-                <a href="/noticias/">Noticias</a>
+            <a class="brand" href="/" aria-current="page">
+                <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40">
+                <span class="brand-text">
+                    <span class="brand-name">Exámenes Perú</span>
+                    <span class="brand-tagline">Admisión Universitaria</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span>Menú</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
                 <a href="#calendario">Calendario</a>
                 <a href="#directorio">Universidades</a>
+                <a href="/noticias/">Noticias</a>
                 <a href="/historial/">Historial</a>
-                <a href="/guia-preparacion-examen-admision-peru/" aria-label="Guía de estudio">Guía</a>
-                <a href="/simulacros/">Simulacros</a>
+                <a href="/guia-preparacion-examen-admision-peru/">Guía</a>
+                <a href="/contacto/">Contacto</a>
+                <a href="/simulacros/" class="nav-cta">Simulacros</a>
+                <a href="/acceso/" class="nav-auth" data-auth-nav>Ingresar</a>
             </nav>
         </div>
     </header>
@@ -51,25 +71,156 @@
         <div class="shell front-page">
             <header class="front-masthead">
                 <div>
+                    <p class="front-eyebrow">Calendario verificado · Perú</p>
                     <h1>Exámenes de admisión en Perú</h1>
-                    <p class="front-intro">Fechas de examen, inscripciones y convocatorias oficiales por universidad.</p>
+                    <p class="front-intro">Fechas de examen, plazos de inscripción, guías detalladas por universidad y simulacros gratuitos cotejados con fuentes oficiales.</p>
                     <div class="front-shortcuts">
-                        <a href="#calendario">Ver calendario</a>
+                        <a href="#calendario">Ver calendario ↓</a>
                         <a href="/simulacros/">Practicar un simulacro</a>
-                        <a href="/san-marcos/#puntajes">Comparar puntajes de San Marcos</a>
+                        <a href="/acceso/#registro">Crear cuenta · Mapa de carreras</a>
+                    </div>
+                    <div class="front-stats" aria-label="Resumen del portal">
+                        <span><strong>53</strong> universidades SUNEDU</span>
+                        <span><strong>10</strong> guías universitarias</span>
+                        <span><strong>26</strong> exámenes próximos</span>
+                        <span><strong>6</strong> simulacros gratuitos</span>
                     </div>
                 </div>
                 <div class="university-finder">
                     <div id="finder-enhanced" hidden>
                         <label for="finder-input">Encuentra tu universidad</label>
                         <div id="finder-field"></div>
+                        <p class="finder-hint">Busca por sigla (UNMSM, UNI, UNAC, UNT…) o región.</p>
                     </div>
-                    <a class="finder-directory" href="#directorio">Explorar el directorio de universidades</a>
+                    <a class="finder-directory" href="#directorio">Explorar el directorio completo <span aria-hidden="true">↓</span></a>
                 </div>
             </header>
+
+            <section class="guides-section" aria-labelledby="guides-title">
+                <div class="guides-heading">
+                    <div>
+                        <h2 id="guides-title">Guías detalladas por universidad</h2>
+                        <p>Consulta cronogramas verificados, modalidades, historial, ejercicios resueltos paso a paso y preguntas frecuentes.</p>
+                    </div>
+                    <a href="/historial/">Ver historial de todas las universidades <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="guides-grid">
+                    <a class="guide-card" href="/san-marcos/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unmsm.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">San Marcos</span>
+                                <span class="guide-card-city">Lima</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Puntajes 2027-I por carrera y sede, 6 ciclos y 12 solucionarios PDF.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/uni/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/uni.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNI</span>
+                                <span class="guide-card-city">Lima y 16 regiones</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Ingreso Escolar 2027-1, tarifas 2026, práctica de Física y 13 PDF.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/unac/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unac.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNAC</span>
+                                <span class="guide-card-city">Callao</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Examen general y Centro Pre, fechas de pago, historial y simulacro.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/unsaac/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unsaac.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNSAAC</span>
+                                <span class="guide-card-city">Cusco</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Primera Oportunidad, ordinario, validación documental y temario.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/unt/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unitru.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNT</span>
+                                <span class="guide-card-city">Trujillo</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Jornadas 2027-II por área (A, B, C y D), extraordinario y ejercicios.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/unsa/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unsa.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNSA</span>
+                                <span class="guide-card-city">Arequipa</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Ordinario II Fase 2027, evaluación previa y matriz de evaluación.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/uncp/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/uncp.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNCP</span>
+                                <span class="guide-card-city">Huancayo, Junín</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Áreas I a V, filiales Tarma y Satipo, vacantes y ritmo de examen.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/unc/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unc.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNC</span>
+                                <span class="guide-card-city">Cajamarca</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Sede Cajamarca y filiales, balotario oficial y simulacro gratuito.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/pucp/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/pucp.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">PUCP</span>
+                                <span class="guide-card-city">Lima</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Evaluación del Talento 2027-1, Primera Opción y ejercicios guiados.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="guide-card" href="/unap/">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/unap.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">UNAP</span>
+                                <span class="guide-card-city">Iquitos, Loreto</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">Primera y segunda fase en Iquitos y filiales, rezagados y resolución.</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </section>
+
             <section class="front-news" aria-labelledby="front-news-title">
                 <header class="front-news-heading">
-                    <h2 id="front-news-title">Próximos exámenes</h2>
+                    <h2 id="front-news-title">Próximos exámenes destacados</h2>
                     <a href="/noticias/">Todas las noticias <span aria-hidden="true">↗</span></a>
                 </header>
                 <div id="front-feature">
@@ -181,45 +332,53 @@
                 </div>
             </section>
         </div>
+
         <div class="shell highlight-grid">
             <section class="highlight highlight-agenda">
                 <div>
                     <p class="guide-month">Diciembre 2026</p>
                     <h2><a href="/calendario/diciembre-2026/">Agenda de admisión del mes</a></h2>
-                    <p>Compara exámenes que coinciden, modalidades y cierres de inscripción.</p>
+                    <p>Compara exámenes que coinciden en la misma fecha, modalidades y cierres de inscripción.</p>
                 </div>
             </section>
             <section class="highlight highlight-marcos" aria-labelledby="highlight-sm">
                 <span class="highlight-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52"></span>
                 <div>
+                    <span class="highlight-kicker">UNMSM · 95 carreras y sedes</span>
                     <h2 id="highlight-sm"><a href="/san-marcos/#puntajes">Puntajes de San Marcos</a></h2>
-                    <p>Fechas por área, puntajes por carrera y sede, reglamentos y solucionarios.</p>
+                    <p>Compara mínimos y máximos por carrera y sede, filtra con tu puntaje y revisa solucionarios.</p>
                 </div>
             </section>
             <section class="highlight highlight-uni">
                 <span class="highlight-logo"><img src="/logos/uni.png" alt="" width="52" height="52"></span>
                 <div>
+                    <span class="highlight-kicker">UNI · Práctica y archivo</span>
                     <h2><a href="/uni/#ejercicio">Practica para la UNI</a></h2>
-                    <p>Resuelve un ejercicio de circuitos y consulta los solucionarios por jornada.</p>
+                    <p>Resuelve ejercicios paso a paso de Física y Matemática, y consulta los 13 solucionarios PDF.</p>
                 </div>
             </section>
         </div>
+
         <div class="shell primary-grid">
             <section class="calendar" id="calendario">
                 <div class="section-heading">
                     <div>
                         <h2>Calendario de convocatorias</h2>
-                        <p class="review-date">Calendario actualizado el <time datetime="2026-11-24">24 de noviembre de 2026</time>. Horario de Perú.</p>
+                        <p class="review-date">Calendario actualizado el <time datetime="2026-11-24">24 de noviembre de 2026</time>. Horario de Perú (GMT-5).</p>
                     </div>
                 </div>
                 <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
-                    <label class="calendar-controls calendar-order" for="date-order">Orden por fecha
+                    <div class="calendar-search-wrap">
+                        <label class="sr-only" for="calendar-search">Filtrar calendario por universidad o ciudad</label>
+                        <input type="search" id="calendar-search" placeholder="Filtrar por sigla, ciudad o modalidad…">
+                    </div>
+                    <label class="calendar-controls calendar-order" for="date-order">Orden
                         <select id="date-order" aria-controls="calendar-events">
                             <option value="asc">Más próxima primero</option>
                             <option value="desc">Más lejana primero</option>
                         </select>
                     </label>
-                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo universidades públicas</label>
+                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
                     <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
                 </div>
                 <p id="calendar-empty" class="calendar-empty" role="status" hidden>No hay próximas convocatorias con esta selección. Consulta el <a href="#directorio">directorio de admisión</a> o las fechas pasadas.</p>
@@ -231,7 +390,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unsaac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unsaac">UNSAAC</a></h3>
+                        <h3><a href="/unsaac/">UNSAAC</a></h3>
                         <p class="event-process">Primera Oportunidad · Examen para escolares de quinto de secundaria</p>
                     <p class="event-note">El pago y la validación de datos tienen plazo hasta el 2 de diciembre.</p>
                     </div>
@@ -254,7 +413,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unac">UNAC</a></h3>
+                        <h3><a href="/unac/">UNAC</a></h3>
                         <p class="event-process">Admisión 2026-II · Centro Pre y otras modalidades</p>
                     <p class="event-note">El cronograma fija el último día de pago el 7 de diciembre.</p>
                     </div>
@@ -277,7 +436,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3>UNAP</h3>
+                        <h3><a href="/unap/">UNAP</a></h3>
                         <p class="event-process">Admisión 2027, primera fase · Examen general, Iquitos</p>
                     <p class="event-note">Inscripción extemporánea el 3 y 4 de diciembre.</p>
                     </div>
@@ -503,7 +662,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unac">UNAC</a></h3>
+                        <h3><a href="/unac/">UNAC</a></h3>
                         <p class="event-process">Admisión 2026-II · Examen general</p>
                     <p class="event-note">El cronograma fija el último día de pago el 16 de diciembre.</p>
                     </div>
@@ -595,7 +754,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3>UNAP</h3>
+                        <h3><a href="/unap/">UNAP</a></h3>
                         <p class="event-process">Admisión 2027 · Segunda fase, examen general en filiales</p>
                     <p class="event-note">Plazo para rezagados del 8 al 9 de febrero. Revisa las sedes en el anexo.</p>
                     </div>
@@ -618,7 +777,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unitru.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unitru">UNT</a></h3>
+                        <h3><a href="/unt/">UNT</a></h3>
                         <p class="event-process">Admisión 2027-II · Examen extraordinario</p>
                     <p class="event-note">Para las modalidades de premios de excelencia, discapacidad, deportistas y víctimas de la violencia.</p>
                     </div>
@@ -663,7 +822,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/pucp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3>PUCP</h3>
+                        <h3><a href="/pucp/">PUCP</a></h3>
                         <p class="event-process">Admisión 2027-1 · Evaluación del Talento</p>
                     </div>
                 </div>
@@ -685,7 +844,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unitru.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unitru">UNT</a></h3>
+                        <h3><a href="/unt/">UNT</a></h3>
                         <p class="event-process">Admisión 2027-II · Ordinario, áreas A y C</p>
                     </div>
                 </div>
@@ -707,7 +866,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3>UNAP</h3>
+                        <h3><a href="/unap/">UNAP</a></h3>
                         <p class="event-process">Admisión 2027 · Segunda fase, examen general en Iquitos</p>
                     <p class="event-note">Plazo para rezagados del 25 al 26 de febrero.</p>
                     </div>
@@ -730,7 +889,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unitru.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unitru">UNT</a></h3>
+                        <h3><a href="/unt/">UNT</a></h3>
                         <p class="event-process">Admisión 2027-II · Ordinario, áreas B y D</p>
                     </div>
                 </div>
@@ -774,7 +933,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unsa.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#unsa">UNSA</a></h3>
+                        <h3><a href="/unsa/">UNSA</a></h3>
                         <p class="event-process">Admisión 2027, Ordinario II Fase · Evaluación de conocimientos</p>
                     <p class="event-note">El cronograma fija el 7 de marzo para la evaluación previa de Arquitectura y Artes.</p>
                     </div>
@@ -823,7 +982,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/pucp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3>PUCP</h3>
+                        <h3><a href="/pucp/">PUCP</a></h3>
                         <p class="event-process">Admisión 2027-1 · La Primera Opción y Rendimiento Superior, tercera convocatoria</p>
                     </div>
                 </div>
@@ -867,7 +1026,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/uncp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#uncp">UNCP</a></h3>
+                        <h3><a href="/uncp/">UNCP</a></h3>
                         <p class="event-process">Primera Selección 2027 · Segunda jornada</p>
                     <p class="event-note">Jornada de las áreas II, III y V y de las filiales de Tarma y Satipo.</p>
                     </div>
@@ -913,7 +1072,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3>UNAP</h3>
+                        <h3><a href="/unap/">UNAP</a></h3>
                         <p class="event-process">Admisión 2027, primera fase · Modalidades especiales, Iquitos</p>
                     <p class="event-note">Exonerados y modalidades especiales. El examen general de Iquitos tiene su propio cronograma.</p>
                     </div>
@@ -960,7 +1119,7 @@
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/uncp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <h3><a href="/historial/#uncp">UNCP</a></h3>
+                        <h3><a href="/uncp/">UNCP</a></h3>
                         <p class="event-process">Primera Selección 2027 · Primera jornada</p>
                     <p class="event-note">Jornada de las áreas I y IV.</p>
                     </div>
@@ -979,46 +1138,52 @@
                     </ul>
                 </details>
             </section>
+
             <aside class="prep" aria-labelledby="prep-heading">
                 <div class="prep-panel">
                     <h2 id="prep-heading">Prepara tu postulación</h2>
                     <div class="prep-links">
                         <div>
+                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
+                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
+                        </div>
+                        <div>
                             <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
-                            <p>Practica para San Marcos, la UNI o Cajamarca y revisa tus respuestas por tema.</p>
+                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
                         </div>
                         <div>
-                            <h3><a href="/practica-admision/">Prueba de práctica</a></h3>
-                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora y revisa las soluciones.</p>
+                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
+                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
                         </div>
                         <div>
-                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio de seis semanas</a></h3>
-                            <p>Convierte tu temario oficial en un plan y organiza el repaso con un registro de errores.</p>
+                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
+                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
                         </div>
                     </div>
                 </div>
                 <div class="checklist">
                     <h3>Antes de elegir una fecha</h3>
                     <ol class="steps">
-                        <li><strong>Compara modalidades.</strong> La UNAC publica fechas distintas para el examen general y el ingreso por su centro preuniversitario.</li>
-                        <li><strong>Anota tres plazos.</strong> Guarda la fecha límite de pago, el cierre de inscripción y el día del examen.</li>
-                        <li><strong>Confirma la sede.</strong> Guarda tu constancia y vuelve a consultar el aviso oficial antes de salir.</li>
+                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
+                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
+                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
                     </ol>
                 </div>
             </aside>
         </div>
+
         <section class="directory" id="directorio">
             <div class="shell">
                 <div class="section-heading">
                     <div>
                         <h2>Directorio de universidades</h2>
-                        <p class="section-copy">Busca por nombre, sigla o departamento. Cada ficha incluye su portal y resolución de licenciamiento. <a href="https://www.sunedu.gob.pe/lista-de-universidades-licenciadas/">Consulta el padrón de SUNEDU</a>.</p>
+                        <p class="section-copy">Busca por nombre, sigla o departamento entre las 52 universidades nacionales licenciadas y la PUCP. Cada ficha incluye su portal y resolución de licenciamiento. <a href="https://www.sunedu.gob.pe/lista-de-universidades-licenciadas/">Consulta el padrón de SUNEDU</a>.</p>
                     </div>
                 </div>
                 <div class="directory-tools" id="directory-filter" hidden>
                     <div class="directory-filter">
                         <label for="directory-search">Buscar universidad</label>
-                        <input type="search" id="directory-search" placeholder="Ej. San Marcos, UNI o Cusco">
+                        <input type="search" id="directory-search" placeholder="Ej. San Marcos, UNI, Arequipa o Cusco">
                     </div>
                     <div class="directory-filter">
                         <label for="directory-region">Departamento</label>
@@ -1056,20 +1221,167 @@
                 <p id="directory-empty" class="calendar-empty" role="status" hidden>No hay coincidencias. Prueba con otra sigla o ciudad.</p>
                 <ul class="directory-list" id="directory-list" role="list">
 
-            <li class="directory-item" id="universidad-unmsm" data-region="Lima">
+            <li class="directory-item has-guide" id="universidad-unmsm" data-region="Lima">
                 <div class="directory-heading">
                     <span class="institution-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
-                        <p class="directory-code">UNMSM <span>Nacional</span></p>
+                        <p class="directory-code">UNMSM <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
                         <p class="directory-location">Lima</p>
                     </div>
                 </div>
                 <h3 class="directory-name"><a href="/san-marcos/">Universidad Nacional Mayor de San Marcos</a></h3>
                 <div class="directory-actions">
-                    <a class="directory-primary" href="/san-marcos/" aria-label="Historial de admisión de UNMSM">Historial de admisión</a>
+                    <a class="directory-primary directory-primary--guide" href="/san-marcos/" aria-label="Ver guía completa de UNMSM">Ver guía completa</a>
                     <a class="official-link" href="https://admision.unmsm.edu.pe/portal/" aria-label="Portal de admisión de UNMSM">Portal de admisión</a>
                     <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_036-2018-licenciamiento-unmsm.pdf" aria-label="Licencia SUNEDU de UNMSM">Licencia SUNEDU</a>
                     <a class="directory-primary" href="/simulacros/#institucion-unmsm" aria-label="Simulacros de UNMSM">Simulacros</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-unac" data-region="Callao">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/unac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNAC <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Callao</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/unac/">Universidad Nacional del Callao</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/unac/" aria-label="Ver guía completa de UNAC">Ver guía completa</a>
+                    <a class="official-link" href="https://admision.unac.edu.pe/" aria-label="Portal de admisión de UNAC">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/res-171-2019-sunedu-cd-resuelve-otorgar-el-licenciamiento-institucional-unc.pdf" aria-label="Licencia SUNEDU de UNAC">Licencia SUNEDU</a>
+                    <a class="directory-primary" href="/simulacros/#institucion-unac" aria-label="Simulacros de UNAC">Simulacros</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-unap" data-region="Loreto">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNAP <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Iquitos, Loreto</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/unap/">Universidad Nacional de la Amazonía Peruana</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/unap/" aria-label="Ver guía completa de UNAP">Ver guía completa</a>
+                    <a class="official-link" href="https://admision.unapiquitos.edu.pe/" aria-label="Portal de admisión de UNAP">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/resolucion_consejo_directivo_012-2019-resuelve-otorgar-licencia-institucional-a-unap--28itl-29.pdf" aria-label="Licencia SUNEDU de UNAP">Licencia SUNEDU</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-unc" data-region="Cajamarca">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/unc.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNC <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Cajamarca</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/unc/">Universidad Nacional de Cajamarca</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/unc/" aria-label="Ver guía completa de UNC">Ver guía completa</a>
+                    <a class="official-link" href="https://www.unc.edu.pe/" aria-label="Portal institucional de UNC">Portal institucional</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_080-2018-resuelve-aprobar-licenciamiento-institucional-uncajamarca.pdf" aria-label="Licencia SUNEDU de UNC">Licencia SUNEDU</a>
+                    <a class="directory-primary" href="/simulacros/#institucion-unc" aria-label="Simulacros de UNC">Simulacros</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-uncp" data-region="Junín">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/uncp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNCP <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Huancayo, Junín</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/uncp/">Universidad Nacional del Centro del Perú</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/uncp/" aria-label="Ver guía completa de UNCP">Ver guía completa</a>
+                    <a class="official-link" href="https://uncpadmision.edu.pe/" aria-label="Portal de admisión de UNCP">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/resolucion_consejo_directivo_022-2019-resuelve-otorgar-licencia-institucional-a-uncp.pdf" aria-label="Licencia SUNEDU de UNCP">Licencia SUNEDU</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-uni" data-region="Lima">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/uni.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNI <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Lima</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/uni/">Universidad Nacional de Ingeniería</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/uni/" aria-label="Ver guía completa de UNI">Ver guía completa</a>
+                    <a class="official-link" href="https://www.admision.uni.edu.pe/" aria-label="Portal de admisión de UNI">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/151/1591199-1.pdf" aria-label="Licencia SUNEDU de UNI">Licencia SUNEDU</a>
+                    <a class="directory-primary" href="/simulacros/#institucion-uni" aria-label="Simulacros de UNI">Simulacros</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-unsa" data-region="Arequipa">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/unsa.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNSA <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Arequipa</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/unsa/">Universidad Nacional de San Agustín</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/unsa/" aria-label="Ver guía completa de UNSA">Ver guía completa</a>
+                    <a class="official-link" href="https://transparencia.unsa.edu.pe/handle/123456789/38" aria-label="Portal de admisión de UNSA">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/res-098-2018-sunedu-cd-resuelve-aprobar-el-licenciamiento-institucional-unsa.pdf" aria-label="Licencia SUNEDU de UNSA">Licencia SUNEDU</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-unsaac" data-region="Cusco">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/unsaac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNSAAC <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Cusco</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/unsaac/">Universidad Nacional de San Antonio Abad del Cusco</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/unsaac/" aria-label="Ver guía completa de UNSAAC">Ver guía completa</a>
+                    <a class="official-link" href="https://admision.unsaac.edu.pe/" aria-label="Portal de admisión de UNSAAC">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/res-056-2019-sunedu-cd-resuelve-otorgar-licencia-institucional-a-unsaac.pdf" aria-label="Licencia SUNEDU de UNSAAC">Licencia SUNEDU</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-unitru" data-region="La Libertad">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/unitru.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">UNT <span>Nacional</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Trujillo, La Libertad</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/unt/">Universidad Nacional de Trujillo</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/unt/" aria-label="Ver guía completa de UNT">Ver guía completa</a>
+                    <a class="official-link" href="https://admisionunt.info/" aria-label="Portal de admisión de UNT">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_127-2018-resuelve-aprobar-el-licenciamiento-institucional-de-la-untrujillo.pdf" aria-label="Licencia SUNEDU de UNT">Licencia SUNEDU</a>
+                </div>
+            </li>
+
+            <li class="directory-item has-guide" id="universidad-pucp" data-region="Lima">
+                <div class="directory-heading">
+                    <span class="institution-logo"><img src="/logos/pucp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <p class="directory-code">PUCP <span>Privada</span> <span class="guide-pill">Guía detallada</span></p>
+                        <p class="directory-location">Lima</p>
+                    </div>
+                </div>
+                <h3 class="directory-name"><a href="/pucp/">Pontificia Universidad Católica del Perú</a></h3>
+                <div class="directory-actions">
+                    <a class="directory-primary directory-primary--guide" href="/pucp/" aria-label="Ver guía completa de PUCP">Ver guía completa</a>
+                    <a class="official-link" href="https://admision.pucp.edu.pe/" aria-label="Portal de admisión de PUCP">Portal de admisión</a>
+                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/127/Resolucion-PUCP.pdf" aria-label="Licencia SUNEDU de PUCP">Licencia SUNEDU</a>
                 </div>
             </li>
 
@@ -1130,23 +1442,6 @@
                 <div class="directory-actions">
                     <a class="directory-primary" href="https://admision.unab.edu.pe/http/dashboard" aria-label="Portal de admisión de UNAB">Portal de admisión</a>
                     <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_047-2018.pdf" aria-label="Licencia SUNEDU de UNAB">Licencia SUNEDU</a>
-                </div>
-            </li>
-
-            <li class="directory-item" id="universidad-unac" data-region="Callao">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/unac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNAC <span>Nacional</span></p>
-                        <p class="directory-location">Callao</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/historial/#unac">Universidad Nacional del Callao</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/historial/#unac" aria-label="Historial de admisión de UNAC">Historial de admisión</a>
-                    <a class="official-link" href="https://admision.unac.edu.pe/" aria-label="Portal de admisión de UNAC">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/res-171-2019-sunedu-cd-resuelve-otorgar-el-licenciamiento-institucional-unc.pdf" aria-label="Licencia SUNEDU de UNAC">Licencia SUNEDU</a>
-                    <a class="directory-primary" href="/simulacros/#institucion-unac" aria-label="Simulacros de UNAC">Simulacros</a>
                 </div>
             </li>
 
@@ -1275,21 +1570,6 @@
                 </div>
             </li>
 
-            <li class="directory-item" id="universidad-unap" data-region="Loreto">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNAP <span>Nacional</span></p>
-                        <p class="directory-location">Iquitos, Loreto</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="https://admision.unapiquitos.edu.pe/">Universidad Nacional de la Amazonía Peruana</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="https://admision.unapiquitos.edu.pe/" aria-label="Portal de admisión de UNAP">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/resolucion_consejo_directivo_012-2019-resuelve-otorgar-licencia-institucional-a-unap--28itl-29.pdf" aria-label="Licencia SUNEDU de UNAP">Licencia SUNEDU</a>
-                </div>
-            </li>
-
             <li class="directory-item" id="universidad-unas" data-region="Huánuco">
                 <div class="directory-heading">
                     <span class="institution-logo"><img src="/logos/unas.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
@@ -1353,23 +1633,6 @@
                 </div>
             </li>
 
-            <li class="directory-item" id="universidad-unc" data-region="Cajamarca">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/unc.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNC <span>Nacional</span></p>
-                        <p class="directory-location">Cajamarca</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/historial/#unc">Universidad Nacional de Cajamarca</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/historial/#unc" aria-label="Historial de admisión de UNC">Historial de admisión</a>
-                    <a class="official-link" href="https://www.unc.edu.pe/" aria-label="Portal institucional de UNC">Portal institucional</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_080-2018-resuelve-aprobar-licenciamiento-institucional-uncajamarca.pdf" aria-label="Licencia SUNEDU de UNC">Licencia SUNEDU</a>
-                    <a class="directory-primary" href="/simulacros/#institucion-unc" aria-label="Simulacros de UNC">Simulacros</a>
-                </div>
-            </li>
-
             <li class="directory-item" id="universidad-unca" data-region="La Libertad">
                 <div class="directory-heading">
                     <span class="institution-logo"><img src="/logos/unca.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
@@ -1382,22 +1645,6 @@
                 <div class="directory-actions">
                     <a class="directory-primary" href="https://admision.unca.edu.pe/" aria-label="Portal de admisión de UNCA">Portal de admisión</a>
                     <a class="official-link" href="https://www.gob.pe/institucion/sunedu/normas-legales/4711485-029-2023-sunedu-cd" aria-label="Licencia SUNEDU de UNCA">Licencia SUNEDU</a>
-                </div>
-            </li>
-
-            <li class="directory-item" id="universidad-uncp" data-region="Junín">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/uncp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNCP <span>Nacional</span></p>
-                        <p class="directory-location">Huancayo, Junín</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/historial/#uncp">Universidad Nacional del Centro del Perú</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/historial/#uncp" aria-label="Historial de admisión de UNCP">Historial de admisión</a>
-                    <a class="official-link" href="https://uncpadmision.edu.pe/" aria-label="Portal de admisión de UNCP">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/resolucion_consejo_directivo_022-2019-resuelve-otorgar-licencia-institucional-a-uncp.pdf" aria-label="Licencia SUNEDU de UNCP">Licencia SUNEDU</a>
                 </div>
             </li>
 
@@ -1519,23 +1766,6 @@
                 <div class="directory-actions">
                     <a class="directory-primary" href="https://www.unheval.edu.pe/portal/" aria-label="Portal institucional de UNHEVAL">Portal institucional</a>
                     <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/resolucion_consejo_directivo_099-2019-resuelve-otorgar-licenciamiento-institucional-unheval.pdf" aria-label="Licencia SUNEDU de UNHEVAL">Licencia SUNEDU</a>
-                </div>
-            </li>
-
-            <li class="directory-item" id="universidad-uni" data-region="Lima">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/uni.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNI <span>Nacional</span></p>
-                        <p class="directory-location">Lima</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/uni/">Universidad Nacional de Ingeniería</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/uni/" aria-label="Historial de admisión de UNI">Historial de admisión</a>
-                    <a class="official-link" href="https://www.admision.uni.edu.pe/" aria-label="Portal de admisión de UNI">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/151/1591199-1.pdf" aria-label="Licencia SUNEDU de UNI">Licencia SUNEDU</a>
-                    <a class="directory-primary" href="/simulacros/#institucion-uni" aria-label="Simulacros de UNI">Simulacros</a>
                 </div>
             </li>
 
@@ -1722,38 +1952,6 @@
                 </div>
             </li>
 
-            <li class="directory-item" id="universidad-unsa" data-region="Arequipa">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/unsa.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNSA <span>Nacional</span></p>
-                        <p class="directory-location">Arequipa</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/historial/#unsa">Universidad Nacional de San Agustín</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/historial/#unsa" aria-label="Historial de admisión de UNSA">Historial de admisión</a>
-                    <a class="official-link" href="https://transparencia.unsa.edu.pe/handle/123456789/38" aria-label="Portal de admisión de UNSA">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/res-098-2018-sunedu-cd-resuelve-aprobar-el-licenciamiento-institucional-unsa.pdf" aria-label="Licencia SUNEDU de UNSA">Licencia SUNEDU</a>
-                </div>
-            </li>
-
-            <li class="directory-item" id="universidad-unsaac" data-region="Cusco">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/unsaac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNSAAC <span>Nacional</span></p>
-                        <p class="directory-location">Cusco</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/historial/#unsaac">Universidad Nacional de San Antonio Abad del Cusco</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/historial/#unsaac" aria-label="Historial de admisión de UNSAAC">Historial de admisión</a>
-                    <a class="official-link" href="https://admision.unsaac.edu.pe/" aria-label="Portal de admisión de UNSAAC">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/res-056-2019-sunedu-cd-resuelve-otorgar-licencia-institucional-a-unsaac.pdf" aria-label="Licencia SUNEDU de UNSAAC">Licencia SUNEDU</a>
-                </div>
-            </li>
-
             <li class="directory-item" id="universidad-unsch" data-region="Ayacucho">
                 <div class="directory-heading">
                     <span class="institution-logo"><img src="/logos/unsch.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
@@ -1783,22 +1981,6 @@
                     <a class="directory-primary" href="/historial/#unsm" aria-label="Historial de admisión de UNSM">Historial de admisión</a>
                     <a class="official-link" href="https://admision.unsm.edu.pe/" aria-label="Portal de admisión de UNSM">Portal de admisión</a>
                     <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/320/res-055-2019-sunedu-cd-resuelve-otorgar-licencia-institucional-a-unsm.pdf" aria-label="Licencia SUNEDU de UNSM">Licencia SUNEDU</a>
-                </div>
-            </li>
-
-            <li class="directory-item" id="universidad-unitru" data-region="La Libertad">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/unitru.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">UNT <span>Nacional</span></p>
-                        <p class="directory-location">Trujillo, La Libertad</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="/historial/#unitru">Universidad Nacional de Trujillo</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="/historial/#unitru" aria-label="Historial de admisión de UNT">Historial de admisión</a>
-                    <a class="official-link" href="https://admisionunt.info/" aria-label="Portal de admisión de UNT">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_127-2018-resuelve-aprobar-el-licenciamiento-institucional-de-la-untrujillo.pdf" aria-label="Licencia SUNEDU de UNT">Licencia SUNEDU</a>
                 </div>
             </li>
 
@@ -1861,33 +2043,70 @@
                     <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/290/resolucion_consejo_directivo_149-2018-resuelve-aprobar-el-licenciamiento-institucional-unu.pdf" aria-label="Licencia SUNEDU de UNU">Licencia SUNEDU</a>
                 </div>
             </li>
-
-            <li class="directory-item" id="universidad-pucp" data-region="Lima">
-                <div class="directory-heading">
-                    <span class="institution-logo"><img src="/logos/pucp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <p class="directory-code">PUCP <span>Privada</span></p>
-                        <p class="directory-location">Lima</p>
-                    </div>
-                </div>
-                <h3 class="directory-name"><a href="https://admision.pucp.edu.pe/">Pontificia Universidad Católica del Perú</a></h3>
-                <div class="directory-actions">
-                    <a class="directory-primary" href="https://admision.pucp.edu.pe/" aria-label="Portal de admisión de PUCP">Portal de admisión</a>
-                    <a class="official-link" href="https://intranet.sunedu.gob.pe/documentos/directorios/127/Resolucion-PUCP.pdf" aria-label="Licencia SUNEDU de PUCP">Licencia SUNEDU</a>
-                </div>
-            </li>
                 </ul>
             </div>
         </section>
     </main>
     <footer class="site-footer">
-        <div class="shell footer-inner">
-            <p>Exámenes Perú · PSY Team</p>
-            <nav class="footer-links" aria-label="Información del sitio">
-                <a href="/acerca-de/">Fuentes y metodología</a>
+        <div class="shell footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/">
+                    <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40" loading="lazy">
+                    <span class="brand-text">
+                        <span class="brand-name">Exámenes Perú</span>
+                        <span class="brand-tagline">Portal independiente · PSY Team</span>
+                    </span>
+                </a>
+                <p>Calendario verificado de admisión universitaria en el Perú, puntajes históricos, guías detalladas por universidad y simulacros gratuitos con soluciones explicadas.</p>
+                <a class="footer-contact-pill" href="mailto:alfredbazan6@gmail.com">✉ alfredbazan6@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="/#calendario">Calendario de convocatorias</a></li>
+                    <li><a href="/calendario/diciembre-2026/">Agenda de diciembre 2026</a></li>
+                    <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
+                    <li><a href="/historial/">Historial de admisión</a></li>
+                    <li><a href="/noticias/">Noticias de admisión</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Guías por universidad</h3>
+                <ul>
+                    <li><a href="/san-marcos/">UNMSM · San Marcos</a></li>
+                    <li><a href="/uni/">UNI · Ingeniería</a></li>
+                    <li><a href="/unac/">UNAC · Callao</a></li>
+                    <li><a href="/unsaac/">UNSAAC · Cusco</a></li>
+                    <li><a href="/unt/">UNT · Trujillo</a></li>
+                    <li><a href="/unsa/">UNSA · Arequipa</a></li>
+                    <li><a href="/uncp/">UNCP · Huancayo</a></li>
+                    <li><a href="/unc/">UNC · Cajamarca</a></li>
+                    <li><a href="/pucp/">PUCP · Católica</a></li>
+                    <li><a href="/unap/">UNAP · Iquitos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Preparación y sitio</h3>
+                <ul>
+                    <li><a href="/acceso/">Crear cuenta / Ingresar</a></li>
+                    <li><a href="/mi-cuenta/#mapa">Mapa de universidades y carreras</a></li>
+                    <li><a href="/simulacros/">Simulacros por universidad</a></li>
+                    <li><a href="/practica-admision/">Prueba diagnóstica (10 preguntas)</a></li>
+                    <li><a href="/guia-preparacion-examen-admision-peru/">Guía y plan de 6 semanas</a></li>
+                    <li><a href="/acerca-de/">Fuentes y metodología</a></li>
+                    <li><a href="/contacto/">Contacto y correcciones</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="shell footer-bottom">
+            <p>© 2026 Exámenes Perú · PSY Team. Proyecto informativo independiente; no gestionamos inscripciones ni pagos universitarios.</p>
+            <div class="footer-legal">
+                <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a>
+                <a href="/acerca-de/">Metodología</a>
                 <a href="/privacidad/">Privacidad</a>
-                <a href="/historial/">Historial de admisión</a>
-            </nav>
+                <a href="/contacto/">Contacto</a>
+            </div>
         </div>
     </footer>
 </body>

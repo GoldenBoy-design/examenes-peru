@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Exámenes Perú">
+  <defs>
+    <linearGradient id="ep-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19355d"/>
+      <stop offset="100%" stop-color="#0c1b33"/>
+    </linearGradient>
+    <linearGradient id="ep-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae09e"/>
+      <stop offset="100%" stop-color="#c99130"/>
+    </linearGradient>
+    <linearGradient id="ep-crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d63341"/>
+      <stop offset="100%" stop-color="#9b1a25"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded institutional crest tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ep-bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="url(#ep-gold)" stroke-width="1.6" stroke-opacity="0.82"/>
+  <!-- Mortarboard crown (larger, perfectly centered optically) -->
+  <path d="M32 13L9.5 24.5 32 36l22.5-11.5L32 13z" fill="#ffffff"/>
+  <path d="M32 16.2L48.2 24.5 32 32.8 15.8 24.5 32 16.2z" fill="url(#ep-crimson)"/>
+  <!-- Center gold star/emblem -->
+  <polygon points="32,20.8 34.7,24.5 32,28.2 29.3,24.5" fill="url(#ep-gold)"/>
+  <!-- Open book / academic crown base -->
+  <path d="M18 32.2v10.6c0 3.7 6.2 7.2 14 7.2s14-3.5 14-7.2V32.2L32 39.2 18 32.2z" fill="#ffffff"/>
+  <!-- Book spine + subtle page accent -->
+  <path d="M32 39.2V49.8" stroke="#142b4d" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+  <!-- Gold tassel -->
+  <path d="M49.5 26.2v13.8" stroke="url(#ep-gold)" stroke-width="2.7" stroke-linecap="round"/>
+  <circle cx="49.5" cy="41.8" r="3" fill="url(#ep-gold)"/>
+</svg>

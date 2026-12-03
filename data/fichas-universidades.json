@@ -1,0 +1,564 @@
+[
+  {
+    "id": "unac",
+    "slug": "unac",
+    "nombre_corto": "UNAC",
+    "titulo_h1": "Admisión UNAC: cronograma, bloques, modalidades y práctica",
+    "titulo_busqueda": "Admisión UNAC 2026-II y 2027 | Fechas, modalidades y simulacro",
+    "descripcion": "Consulta las fechas verificadas de la Universidad Nacional del Callao (UNAC), plazos de pago e inscripción, historial de procesos, ejercicios resueltos y simulacro gratuito.",
+    "bajada": "Revisa el calendario verificado del examen general y del Centro Preuniversitario de la UNAC, compara los plazos de pago y registro, y practica con ejercicios resueltos.",
+    "resumen_guia": "Fechas de examen general y Centro Pre, plazos de pago, historial y simulacro.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Examen general (Bloques I, II y III)",
+        "texto": "Es la vía principal para egresados de secundaria. La carrera elegida define tu bloque de evaluación. El cronograma 2026-II separa el último día de pago bancario del último día de registro virtual: conviene pagar al menos un día antes para evitar retrasos de validación."
+      },
+      {
+        "titulo": "Centro Preuniversitario y otras modalidades",
+        "texto": "La UNAC fija una fecha independiente para las evaluaciones de Centro Pre y modalidades especiales. Sus fechas límite de pago e inscripción cierran antes que las del examen general, por lo que no deben confundirse."
+      },
+      {
+        "titulo": "Trámites posteriores al ingreso",
+        "texto": "Si obtienes una vacante, la universidad establece un calendario específico para el pago por constancia de ingreso, recepción de expediente y entrega de constancia. Prepara certificados y DNI con anticipación."
+      },
+      {
+        "titulo": "Verificación de sede y temario",
+        "texto": "La Oficina de Admisión publica el temario oficial en su portal. Confirma siempre el local asignado, la hora de ingreso y los útiles permitidos en la constancia generada al finalizar tu registro."
+      }
+    ],
+    "checklist": [
+      "Identifica el bloque (I, II o III) que corresponde a tu carrera profesional antes de descargar el temario oficial.",
+      "Anota por separado tres fechas clave: el cierre de pago en banco, el cierre de inscripción web y el día de la evaluación.",
+      "Conserva tanto el comprobante de pago como la constancia de inscripción en formato digital e impreso.",
+      "Refuerza razonamiento matemático, aritmética, física y lectura con prácticas cronometradas antes del examen."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Aritmética · Variaciones porcentuales sucesivas",
+        "enunciado": "En su preparación para la UNAC, un postulante resuelve 60 problemas en la primera semana. En la segunda semana resuelve 25 % más que en la primera, y en la tercera semana 20 % menos que en la segunda. ¿Cuántos problemas resuelve en la tercera semana?",
+        "pasos": [
+          "Calcula el 25 % adicional de la segunda semana: 60 × 1,25 = 75 problemas.",
+          "Sobre esos 75 problemas aplica la reducción del 20 %: 75 × 0,80 = 60 problemas.",
+          "El resultado es 60 problemas. Aumentar 25 % y luego disminuir 20 % devuelve la cantidad inicial porque 1,25 × 0,80 = 1."
+        ]
+      },
+      {
+        "tema": "Física · Movimiento rectilíneo uniforme (encuentro)",
+        "enunciado": "Dos móviles parten simultáneamente desde dos puntos separados por 360 m y avanzan al encuentro en línea recta con rapideces constantes de 14 m/s y 16 m/s. ¿En cuántos segundos se encuentran?",
+        "pasos": [
+          "Como avanzan en sentidos opuestos al encuentro, sus rapideces se suman: 14 + 16 = 30 m/s.",
+          "Divide la distancia inicial entre la rapidez relativa: t = 360 ÷ 30 = 12 s.",
+          "Se encuentran exactamente a los 12 segundos de haber partido."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Las fechas de pago y de inscripción de la UNAC vencen el mismo día?",
+        "respuesta": "No necesariamente. En el cronograma 2026-II de la UNAC el último día de pago bancario figura un día o varios días antes del cierre del registro virtual. Completa el pago dentro de su propio plazo para poder generar tu inscripción."
+      },
+      {
+        "pregunta": "¿Dónde descargo el temario oficial de la UNAC?",
+        "respuesta": "El temario oficial se publica directamente en el portal de Admisión UNAC (admision.unac.edu.pe). En la sección de historial de esta ficha encontrarás el enlace directo verificado."
+      },
+      {
+        "pregunta": "¿Exámenes Perú gestiona inscripciones o pagos de la UNAC?",
+        "respuesta": "No. Exámenes Perú es un portal informativo independiente. Todos los pagos, registros, carnés y resultados oficiales se realizan exclusivamente en los canales de la Universidad Nacional del Callao."
+      }
+    ],
+    "simulacro_slug": "unac-2026-ii",
+    "relacionadas": ["san-marcos", "uni", "pucp"]
+  },
+  {
+    "id": "unsaac",
+    "slug": "unsaac",
+    "nombre_corto": "UNSAAC",
+    "titulo_h1": "Admisión UNSAAC Cusco: fechas, Primera Oportunidad y ordinario",
+    "titulo_busqueda": "Admisión UNSAAC Cusco | Fechas, Primera Oportunidad y temario",
+    "descripcion": "Consulta las fechas verificadas de la Universidad Nacional de San Antonio Abad del Cusco (UNSAAC): Primera Oportunidad, examen ordinario, requisitos, documentos y ejercicios.",
+    "bajada": "Reúne los plazos de registro, pago y validación de la UNSAAC en Cusco, el historial de procesos ordinarios y ejercicios propios para organizar tu repaso.",
+    "resumen_guia": "Primera Oportunidad, examen ordinario en Cusco, validación y temario oficial.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Primera Oportunidad (quinto de secundaria)",
+        "texto": "Dirigida exclusivamente a estudiantes que cursan el último año de educación secundaria. Exige una secuencia de tres pasos diferenciados: registro virtual, pago del derecho y validación de documentos dentro de la ventana publicada."
+      },
+      {
+        "titulo": "Examen Ordinario",
+        "texto": "Es el concurso regular abierto a egresados de educación básica. La UNSAAC publica su propio cronograma de inscripción virtual, validación y jornada presencial en Cusco, junto con el temario oficial por grupo."
+      },
+      {
+        "titulo": "Validación documental y fotografía",
+        "texto": "Una característica clave de la UNSAAC es la revisión obligatoria de constancias, DNI ampliado y fotografía digital con dimensiones específicas (en Primera Oportunidad 2026 se indicó 704 × 480 píxeles). Revisar el estado de validación evita quedar fuera del padrón."
+      },
+      {
+        "titulo": "Consulta de resultados y temarios",
+        "texto": "La Comisión Permanente de Admisión centraliza los resultados por proceso y el temario oficial en admision.unsaac.edu.pe. Comprueba siempre el ciclo vigente antes de preparar el expediente."
+      }
+    ],
+    "checklist": [
+      "Verifica con anticipación el formato exacto de tu fotografía digital y la vigencia de tu constancia de estudios o certificado.",
+      "No des por terminada tu inscripción al llenar el formulario: confirma que el portal muestre tu ficha y documentos como validados.",
+      "Descarga el temario oficial de la UNSAAC y clasifica los cursos según el grupo de tu carrera.",
+      "Llega con holgura al local asignado en Cusco llevando únicamente los documentos exigidos en el reglamento vigente."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Álgebra · Planteo de ecuaciones con edades",
+        "enunciado": "La suma de las edades actuales de dos hermanos es 35 años. Hace 4 años, el mayor tenía exactamente el doble de la edad del menor. ¿Cuál es la edad actual del hermano mayor?",
+        "pasos": [
+          "Sea M la edad actual del mayor y m la del menor. Sabemos que M + m = 35.",
+          "Hace 4 años se cumplía M − 4 = 2(m − 4), de donde M = 2m − 4.",
+          "Sustituye en la primera ecuación: (2m − 4) + m = 35 → 3m = 39 → m = 13 años.",
+          "Por tanto, la edad actual del mayor es M = 35 − 13 = 22 años (hace 4 años tenían 18 y 9 años)."
+        ]
+      },
+      {
+        "tema": "Comprensión lectora · Inferencia textual",
+        "enunciado": "«Los sistemas de andenería construidos en los Andes regulan la humedad del suelo y amortiguan las heladas nocturnas gracias al calor retenido por los muros de piedra. Sin embargo, su mantenimiento exige organización comunal constante». ¿Qué se puede concluir del texto?",
+        "pasos": [
+          "Identifica los dos hechos centrales: los andenes ofrecen beneficios climáticos e hídricos, pero requieren trabajo comunitario continuo.",
+          "El conector «sin embargo» introduce una condición indispensable que matiza sus ventajas técnicas.",
+          "Conclusión respaldada: la conservación efectiva de los andenes depende tanto de su diseño físico como de la organización social que los mantiene."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Qué diferencia hay entre el registro y la validación en la UNSAAC?",
+        "respuesta": "El registro virtual ingresa tus datos y documentos al sistema, mientras que la validación confirma que el pago y los archivos cumplen los requisitos oficiales. En Primera Oportunidad los plazos suelen diferir por uno o más días."
+      },
+      {
+        "pregunta": "¿Dónde consulto los resultados oficiales de la UNSAAC?",
+        "respuesta": "En la sección de resultados por proceso de admision.unsaac.edu.pe, enlazada en el bloque de historial de esta misma página."
+      },
+      {
+        "pregunta": "¿Puedo postular a Primera Oportunidad si ya terminé el colegio?",
+        "respuesta": "No. La modalidad Primera Oportunidad está reservada para escolares que cursan quinto de secundaria. Los egresados postulan por la modalidad Ordinario u otras vías contempladas en el reglamento."
+      }
+    ],
+    "simulacro_slug": null,
+    "relacionadas": ["san-marcos", "unsa", "uncp"]
+  },
+  {
+    "id": "unitru",
+    "slug": "unt",
+    "nombre_corto": "UNT",
+    "titulo_h1": "Admisión UNT Trujillo: áreas por jornada, fechas y preparación",
+    "titulo_busqueda": "Admisión UNT Trujillo 2027-II | Fechas por área y cronograma",
+    "descripcion": "Consulta las fechas oficiales de la Universidad Nacional de Trujillo (UNT): examen ordinario 2027-II por áreas (A, B, C y D), modalidad extraordinaria, acreditación y ejercicios.",
+    "bajada": "Comprueba qué día rinde tu área en Trujillo, compara los plazos de inscripción ordinaria y extraordinaria, y practica con ejercicios resueltos paso a paso.",
+    "resumen_guia": "Examen ordinario por áreas en Trujillo, extraordinario y acreditación.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Examen Ordinario dividido en dos días",
+        "texto": "En el proceso 2027-II, la UNT programa el examen ordinario presencial en Trujillo en dos jornadas consecutivas según área académica: Áreas A y C rinden el primer día, y Áreas B y D el segundo día."
+      },
+      {
+        "titulo": "Modalidad Extraordinaria",
+        "texto": "Incluye vías como premios de excelencia, personas con discapacidad, deportistas destacados y víctimas de violencia. Aunque comparte la fecha de apertura de inscripciones con el ordinario, cierra antes y rinde en una jornada propia."
+      },
+      {
+        "titulo": "Opción para no ingresantes de excelencia",
+        "texto": "El cronograma 2027-II contempla un tramo posterior específico para que quienes no alcanzaron vacante por premios de excelencia puedan inscribirse al examen ordinario dentro del plazo oficial."
+      },
+      {
+        "titulo": "Acreditación tras obtener vacante",
+        "texto": "Una vez publicados los resultados, la UNT habilita fechas diferenciadas de acreditación para ingresantes extraordinarios y ordinarios. Cumplir este trámite dentro del plazo es indispensable para conservar la vacante."
+      }
+    ],
+    "checklist": [
+      "Confirma primero a qué área (A, B, C o D) pertenece tu carrera en el portal de Admisión UNT para saber tu día exacto de examen.",
+      "Verifica si calificas para la modalidad extraordinaria y revisa su fecha límite de inscripción, que cierra semanas antes que la ordinaria.",
+      "Si viajas desde otra provincia o región hacia Trujillo, organiza alojamiento y traslado en función de tu jornada específica.",
+      "Reserva documentos de acreditación para presentarlos en la ventana oficial inmediata a la publicación de resultados."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Geometría · Perímetro y área de un rectángulo",
+        "enunciado": "Un terreno rectangular tiene un perímetro de 56 m y su largo mide 4 m más que su ancho. ¿Cuál es el área del terreno?",
+        "pasos": [
+          "Sea a el ancho; entonces el largo es a + 4. El perímetro cumple 2(a + a + 4) = 56.",
+          "Simplifica: 2a + 4 = 28 → 2a = 24 → a = 12 m.",
+          "El largo mide 12 + 4 = 16 m. El área es 12 × 16 = 192 m²."
+        ]
+      },
+      {
+        "tema": "Química · Concentración en porcentaje en masa",
+        "enunciado": "En un laboratorio se disuelven 20 g de cloruro de sodio en 180 g de agua destilada. ¿Cuál es la concentración porcentual en masa (% m/m) de la disolución resultante?",
+        "pasos": [
+          "Calcula la masa total de la solución sumando soluto y solvente: 20 g + 180 g = 200 g.",
+          "Aplica la fórmula % m/m = (masa de soluto ÷ masa de solución) × 100.",
+          "Resulta (20 ÷ 200) × 100 = 10 %. Un error frecuente es dividir entre 180 g en vez de la masa total."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Qué áreas rinden cada día en el examen ordinario UNT 2027-II?",
+        "respuesta": "Según el cronograma publicado por la UNT, las áreas A y C rinden el sábado 6 de marzo de 2027, mientras que las áreas B y D rinden el domingo 7 de marzo de 2027 en Trujillo."
+      },
+      {
+        "pregunta": "¿Cuándo abren las inscripciones para UNT 2027-II?",
+        "respuesta": "El cronograma oficial fija la apertura de inscripciones el 14 de diciembre de 2026, con cierre el 6 de febrero de 2027 para la modalidad extraordinaria y el 20 de febrero de 2027 para el examen ordinario."
+      },
+      {
+        "pregunta": "¿Dónde verifico las vacantes, costos y carreras por área de la UNT?",
+        "respuesta": "Directamente en el portal oficial de la Dirección de Admisión UNT (admisionunt.info), donde figuran la clasificación de carreras, temario, tarifario y requisitos actualizados."
+      }
+    ],
+    "simulacro_slug": null,
+    "relacionadas": ["san-marcos", "unc", "unsa"]
+  },
+  {
+    "id": "unsa",
+    "slug": "unsa",
+    "nombre_corto": "UNSA",
+    "titulo_h1": "Admisión UNSA Arequipa: cronograma, fases y matriz de evaluación",
+    "titulo_busqueda": "Admisión UNSA Arequipa 2027 | Fechas, temario y evaluación",
+    "descripcion": "Consulta el calendario oficial de la Universidad Nacional de San Agustín de Arequipa (UNSA), evaluación previa de Arquitectura y Artes, matriz de evaluación y ejercicios resueltos.",
+    "bajada": "Revisa las fechas verificadas del proceso Ordinario II Fase 2027 de la UNSA, accede a los documentos oficiales de transparencia y entrena con ejercicios guiados.",
+    "resumen_guia": "Ordinario II Fase en Arequipa, evaluación previa y matriz de evaluación oficial.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Proceso Ordinario por fases",
+        "texto": "La UNSA organiza la admisión ordinaria en fases diferenciadas durante el año académico. Para la II Fase 2027, la Resolución RCU-0024-2026 establece una ventana específica de inscripción virtual en febrero y la evaluación de conocimientos en marzo."
+      },
+      {
+        "titulo": "Evaluación previa de perfil vocacional",
+        "texto": "Carreras como Arquitectura y Artes exigen rendir una evaluación previa en una fecha anterior a la prueba general de conocimientos. Omitir esa primera jornada impide continuar el proceso en dichas escuelas."
+      },
+      {
+        "titulo": "Temario y matriz de evaluación pública",
+        "texto": "En el repositorio oficial de transparencia de la UNSA se publican la matriz de evaluación, el temario y el cuadro de vacantes. Revisar la matriz permite priorizar los cursos con mayor peso en tu área."
+      },
+      {
+        "titulo": "Seguimiento de modificaciones oficiales",
+        "texto": "Los cronogramas pueden recibir ajustes mediante resoluciones del Consejo Universitario. Antes de pagar o viajar a Arequipa, contrasta siempre el enlace de transparencia y la Dirección de Admisión."
+      }
+    ],
+    "checklist": [
+      "Comprueba si tu carrera requiere evaluación previa (como Arquitectura o Artes) y anota esa fecha antes del examen general.",
+      "Descarga la matriz de evaluación oficial desde el portal de transparencia de la UNSA para organizar tus horas de estudio por curso.",
+      "Verifica el cuadro de vacantes correspondiente a tu fase y modalidad exacta.",
+      "Practica resolución lógica y progresiones con control de tiempo antes de febrero."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Razonamiento lógico · Condicional y contrapositiva",
+        "enunciado": "Considere la regla: «Si un postulante aprueba la evaluación previa de Arquitectura, entonces queda habilitado para rendir la prueba de conocimientos». Si se sabe que Diego no quedó habilitado para la prueba de conocimientos, ¿qué se deduce con certeza?",
+        "pasos": [
+          "Formaliza la proposición como P → Q, donde P es aprobar la evaluación previa y Q es quedar habilitado.",
+          "La información dada indica ¬Q (Diego no quedó habilitado).",
+          "Por la equivalencia contrapositiva (¬Q → ¬P), se deduce necesariamente que Diego no aprobó la evaluación previa de Arquitectura."
+        ]
+      },
+      {
+        "tema": "Matemática · Suma de una progresión aritmética",
+        "enunciado": "En un plan de estudio para la UNSA, una estudiante lee 15 páginas el primer día y cada día aumenta su lectura en 3 páginas respecto al día anterior. ¿Cuántas páginas lee en total en los primeros 6 días?",
+        "pasos": [
+          "Identifica la progresión aritmética: a₁ = 15, razón d = 3 y número de términos n = 6.",
+          "Calcula el sexto día: a₆ = 15 + (6 − 1) × 3 = 30 páginas.",
+          "Aplica la suma S₆ = 6 × (15 + 30) ÷ 2 = 3 × 45 = 135 páginas en total."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Cuándo es el examen Ordinario II Fase 2027 de la UNSA?",
+        "respuesta": "Según la Resolución RCU-0024-2026, la evaluación de conocimientos figura para el 14 de marzo de 2027, con inscripciones del 1 al 26 de febrero de 2027. La evaluación previa de Arquitectura y Artes está fijada para el 7 de marzo de 2027."
+      },
+      {
+        "pregunta": "¿Dónde consigo el temario y cuadro de vacantes oficiales de la UNSA?",
+        "respuesta": "La UNSA publica sus documentos aprobados en su repositorio de transparencia institucional (transparencia.unsa.edu.pe), cuyos enlaces verificados figuran en la sección de historial de esta guía."
+      },
+      {
+        "pregunta": "¿Sirve el mismo plan de estudio para todas las áreas de la UNSA?",
+        "respuesta": "La base de razonamiento es común, pero el peso de cada curso varía por área (Biomédicas, Ingenierías y Sociales). Consulta la matriz de evaluación vigente para distribuir tu tiempo."
+      }
+    ],
+    "simulacro_slug": null,
+    "relacionadas": ["san-marcos", "unsaac", "unt"]
+  },
+  {
+    "id": "uncp",
+    "slug": "uncp",
+    "nombre_corto": "UNCP",
+    "titulo_h1": "Admisión UNCP Huancayo: áreas, jornadas, vacantes y preparación",
+    "titulo_busqueda": "Admisión UNCP Huancayo | Primera Selección, áreas y archivo",
+    "descripcion": "Consulta cómo organiza la Universidad Nacional del Centro del Perú (UNCP) sus áreas I a V, sedes de Huancayo, Tarma y Satipo, vacantes por modalidad y ejercicios resueltos.",
+    "bajada": "Revisa la estructura por áreas de la UNCP en Junín, el archivo de Primera Selección 2027 y procesos anteriores, y entrena el ritmo de 80 preguntas en 3 horas.",
+    "resumen_guia": "Áreas I a V en Huancayo, Tarma y Satipo, vacantes y ritmo de examen.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Distribución por cinco áreas y filiales",
+        "texto": "La UNCP agrupa sus carreras en Áreas I, II, III, IV y V, además de atender postulantes en sus filiales de Tarma y Satipo. En Primera Selección 2027 las jornadas se dividieron en dos días: Áreas I y IV el primer día, y Áreas II, III, V y filiales el segundo."
+      },
+      {
+        "titulo": "Vacantes separadas por vía de ingreso",
+        "texto": "Al revisar comunicados de vacantes conviene separar el total global de la oferta de tu vía específica. En Primera Selección 2027, de las 378 vacantes totales anunciadas, 222 correspondieron al examen ordinario, 120 a CEPRE y 36 a personas con discapacidad."
+      },
+      {
+        "titulo": "Ritmo de prueba: 80 preguntas en 3 horas",
+        "texto": "Con 180 minutos para 80 preguntas, el promedio bruto es de 2 minutos y 15 segundos por ítem. Reservar un bloque fijo al final para revisar la tarjeta óptica evita errores de marcado bajo presión."
+      },
+      {
+        "titulo": "Portales diferenciados de avisos y resultados",
+        "texto": "La UNCP diferencia los resultados del examen ordinario de los del CEPRE y del consultor de aulas. Verifica siempre el título exacto del ciclo y sede al consultar listas oficiales."
+      }
+    ],
+    "checklist": [
+      "Identifica tu área académica (I a V) y si postulas a la sede principal de Huancayo o a las filiales de Tarma o Satipo.",
+      "Al evaluar tus probabilidades, consulta únicamente la columna de vacantes de tu modalidad (ordinario, Primera Selección o CEPRE).",
+      "Realiza prácticas cronometradas controlando el ritmo de ~2 minutos por pregunta para dejar tiempo de revisión óptica.",
+      "Verifica documentos, reglamento y avisos vigentes directamente en uncpadmision.edu.pe."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Gestión de tiempo · Proporcionalidad aplicada al examen UNCP",
+        "enunciado": "En un examen de 80 preguntas con duración de 180 minutos, un postulante resuelve 20 preguntas de aptitud en 1,5 minutos cada una y reserva 15 minutos finales para revisar su hoja de respuestas. ¿Cuántos segundos promedio dispone para cada una de las 60 preguntas restantes?",
+        "pasos": [
+          "Calcula el tiempo usado en aptitud y revisión: (20 × 1,5) + 15 = 30 + 15 = 45 minutos.",
+          "Resta del tiempo total: 180 − 45 = 135 minutos disponibles para las 60 preguntas restantes.",
+          "Convierte a segundos y divide: (135 × 60) ÷ 60 = 135 segundos, equivalentes a 2 minutos y 15 segundos por pregunta."
+        ]
+      },
+      {
+        "tema": "Álgebra · Evaluación de función lineal compuesta",
+        "enunciado": "Dada la función lineal f(x) = 3x − 4, ¿qué valor debe tomar x para que se cumpla f(2x + 1) = 17?",
+        "pasos": [
+          "Sustituye x por (2x + 1) en la regla de correspondencia: f(2x + 1) = 3(2x + 1) − 4 = 6x − 1.",
+          "Iguala a 17 y despeja: 6x − 1 = 17 → 6x = 18 → x = 3.",
+          "Comprobación: 2(3) + 1 = 7 y f(7) = 3(7) − 4 = 17."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Cuántas preguntas y duración tuvo Primera Selección UNCP 2027?",
+        "respuesta": "De acuerdo con el comunicado oficial de la UNCP, el examen constó de 80 preguntas con una duración de tres horas, distribuidas en dos jornadas según área y filial."
+      },
+      {
+        "pregunta": "¿Qué filiales incluye la admisión de la UNCP?",
+        "respuesta": "Además de la ciudad universitaria en Huancayo, los procesos de la UNCP consideran evaluación para sus filiales de Tarma y Satipo según la oferta académica de cada convocatoria."
+      },
+      {
+        "pregunta": "¿Dónde consulto los reglamentos y resultados históricos de la UNCP?",
+        "respuesta": "En el portal de la Dirección de Admisión (uncpadmision.edu.pe), enlazado en la sección de historial oficial de esta ficha."
+      }
+    ],
+    "simulacro_slug": null,
+    "relacionadas": ["san-marcos", "unsaac", "unac"]
+  },
+  {
+    "id": "unc",
+    "slug": "unc",
+    "nombre_corto": "UNC",
+    "titulo_h1": "Admisión UNC Cajamarca: balotario, filiales, archivo y simulacro",
+    "titulo_busqueda": "Admisión UNC Cajamarca | Balotario, fechas y simulacro gratis",
+    "descripcion": "Guía de admisión de la Universidad Nacional de Cajamarca (UNC): acceso al reglamento y balotario oficial, filiales, ejercicios resueltos y simulacro gratuito en línea.",
+    "bajada": "Consulta el archivo verificado de la UNC para Cajamarca y filiales, ubica el reglamento y el balotario oficial, y resuelve nuestro simulacro gratuito.",
+    "resumen_guia": "Cajamarca y filiales, balotario oficial y simulacro original de 12 preguntas.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Sede Cajamarca y filiales provinciales",
+        "texto": "La Universidad Nacional de Cajamarca organiza su oferta de admisión tanto en su sede central de Cajamarca como en sus filiales provinciales. Antes de inscribirte, confirma en qué sede se dicta la carrera elegida."
+      },
+      {
+        "titulo": "Balotario y reglamento oficial",
+        "texto": "La UNC concentra el cronograma, el reglamento y el balotario de conocimientos en la página de cada proceso dentro de unc.edu.pe. Estudiar directamente con el balotario evita dispersarse en temas no evaluados."
+      },
+      {
+        "titulo": "Equilibrio entre aptitud académica y conocimientos",
+        "texto": "Los exámenes de la UNC combinan razonamiento verbal y matemático con cursos de ciencias y letras. Asegurar precisión en aptitud académica brinda una base sólida antes de abordar los cursos de especialidad."
+      },
+      {
+        "titulo": "Práctica continua con simulacro propio",
+        "texto": "En Exámenes Perú dispones de un simulacro original de 12 preguntas diseñado para practicar comprensión lectora, razonamiento matemático y conocimientos con corrección automática."
+      }
+    ],
+    "checklist": [
+      "Revisa la página del proceso vigente en unc.edu.pe para descargar el reglamento y el balotario oficial.",
+      "Confirma si tu carrera corresponde a la sede Cajamarca o a una filial provincial antes de completar tu inscripción.",
+      "Resuelve el simulacro gratuito de la UNC y clasifica tus errores entre comprensión, cálculo y teoría.",
+      "Guarda tus constancias y confirma con anticipación la puerta y hora de ingreso publicadas por la universidad."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Aritmética · Promedio ponderado",
+        "enunciado": "En un simulacro de preparación, un grupo de 20 estudiantes obtiene un promedio de 14 puntos y otro grupo de 30 estudiantes obtiene un promedio de 16 puntos. ¿Cuál es el promedio general de los 50 estudiantes?",
+        "pasos": [
+          "Calcula la suma de puntajes de cada grupo: 20 × 14 = 280 y 30 × 16 = 480.",
+          "Suma ambos totales: 280 + 480 = 760 puntos entre 50 estudiantes.",
+          "Divide para hallar el promedio ponderado: 760 ÷ 50 = 15,2 puntos (no 15, porque el segundo grupo tiene más estudiantes)."
+        ]
+      },
+      {
+        "tema": "Biología · Metabolismo celular",
+        "enunciado": "¿En qué organela celular eucariota ocurre principalmente la fosforilación oxidativa encargada de producir la mayor parte del ATP durante la respiración aeróbica?",
+        "pasos": [
+          "La glucólisis sucede en el citosol y genera un rendimiento neto bajo de ATP.",
+          "El ciclo de Krebs y la cadena transportadora de electrones con fosforilación oxidativa ocurren dentro de la mitocondria (matriz y crestas mitocondriales).",
+          "Respuesta correcta: la mitocondria."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Dónde descargo el balotario oficial de la UNC?",
+        "respuesta": "La Universidad Nacional de Cajamarca publica el cronograma, el reglamento y el balotario oficial en la página dedicada a cada convocatoria dentro de unc.edu.pe."
+      },
+      {
+        "pregunta": "¿Hay un simulacro gratuito para practicar para la UNC?",
+        "respuesta": "Sí. En Exámenes Perú puedes resolver el simulacro original de admisión UNC con 12 preguntas de razonamiento verbal, razonamiento matemático y conocimientos, con corrección automática y explicaciones."
+      },
+      {
+        "pregunta": "¿La UNC tiene filiales fuera de la ciudad de Cajamarca?",
+        "respuesta": "Sí, sus convocatorias contemplan vacantes para la sede central y sus filiales. Verifica en el cuadro de vacantes del proceso vigente en qué localidad se ofrece tu especialidad."
+      }
+    ],
+    "simulacro_slug": "unc",
+    "relacionadas": ["unt", "san-marcos", "unap"]
+  },
+  {
+    "id": "pucp",
+    "slug": "pucp",
+    "nombre_corto": "PUCP",
+    "titulo_h1": "Admisión PUCP: Evaluación del Talento, Primera Opción y guía",
+    "titulo_busqueda": "Admisión PUCP 2027-1 | Evaluación del Talento y guía del postulante",
+    "descripcion": "Consulta las fechas verificadas de la Pontificia Universidad Católica del Perú (PUCP): Evaluación del Talento 2027-1, La Primera Opción, portal oficial y ejercicios tipo lectura crítica y matemática.",
+    "bajada": "Revisa el calendario verificado de admisión PUCP 2027-1, las diferencias entre modalidades para escolares y egresados, y practica con ejercicios resueltos.",
+    "resumen_guia": "Evaluación del Talento, Primera Opción, guía oficial y ejercicios de preparación.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Evaluación del Talento",
+        "texto": "Es la modalidad regular dirigida a quienes ya concluyeron la educación secundaria. Para el proceso 2027-1, la guía del postulante fija la Evaluación del Talento el 21 de febrero de 2027."
+      },
+      {
+        "titulo": "La Primera Opción y Rendimiento Superior",
+        "texto": "Son vías tempranas orientadas a estudiantes que cursan el último año de colegio o acreditan desempeño escolar sobresaliente según los criterios vigentes de la PUCP."
+      },
+      {
+        "titulo": "Énfasis en lectura crítica, redacción y matemática",
+        "texto": "A diferencia de evaluaciones basadas en memorización extensa, las pruebas de admisión de la PUCP priorizan la comprensión lectora rigurosa, la precisión lingüística y el razonamiento matemático aplicado."
+      },
+      {
+        "titulo": "Guía del postulante y requisitos vigentes",
+        "texto": "Todas las instrucciones sobre inscripción, categorías, becas, documentación y fechas de publicación de resultados se centralizan en admision.pucp.edu.pe."
+      }
+    ],
+    "checklist": [
+      "Revisa la Guía del Postulante oficial en admision.pucp.edu.pe para confirmar la modalidad que corresponde a tu perfil escolar o egresado.",
+      "Entrena lectura comprensiva de textos argumentativos e informativos identificando tesis, argumentos y supuestos implícitos.",
+      "Refuerza resolución de problemas con razones, proporciones, porcentajes, funciones y geometría elemental.",
+      "Confirma plazos de inscripción, pruebas complementarias según facultad y requisitos de matrícula directamente en el portal PUCP."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Números y operaciones · Razones y cambio proporcional",
+        "enunciado": "En un taller universitario, la razón entre estudiantes de primer y segundo ciclo es de 5 a 3. Si 12 estudiantes de primer ciclo salen a una práctica de campo, la nueva razón entre presentes de primer y segundo ciclo pasa a ser de 4 a 3. ¿Cuántos estudiantes había inicialmente en segundo ciclo?",
+        "pasos": [
+          "Representa las cantidades iniciales como 5k (primer ciclo) y 3k (segundo ciclo).",
+          "Tras salir 12 del primer ciclo, se cumple (5k − 12) ÷ (3k) = 4 ÷ 3.",
+          "Como los denominadores coinciden, 5k − 12 = 4k → k = 12.",
+          "El número de estudiantes en segundo ciclo es 3k = 3 × 12 = 36 estudiantes."
+        ]
+      },
+      {
+        "tema": "Lectura crítica · Evaluación de argumentos",
+        "enunciado": "«Durante el último semestre, las consultas a la biblioteca digital subieron 40 % y el préstamo de libros impresos bajó 15 %. Por lo tanto, los estudiantes leen menos libros completos que antes». ¿Qué debilidad principal presenta esta conclusión?",
+        "pasos": [
+          "Observa las premisas: aumentan las consultas digitales y disminuyen los préstamos físicos.",
+          "La conclusión asume sin prueba que las consultas digitales no corresponden a lectura de libros completos.",
+          "Debilidad central: confunde una reducción en el soporte impreso con una reducción en la lectura total, omitiendo el volumen leído en formato digital."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Cuándo es la Evaluación del Talento PUCP 2027-1?",
+        "respuesta": "De acuerdo con la Guía del Postulante de la PUCP, la Evaluación del Talento de Admisión 2027-1 está programada para el 21 de febrero de 2027."
+      },
+      {
+        "pregunta": "¿Qué competencias conviene priorizar al prepararse para la PUCP?",
+        "respuesta": "Lectura comprensiva y crítica, redacción y normativa del español, y resolución de problemas matemáticos en aritmética, álgebra, geometría y estadística básica."
+      },
+      {
+        "pregunta": "¿Dónde consulto escalas, becas e inscripciones de la PUCP?",
+        "respuesta": "Exclusivamente en el portal oficial de Admisión PUCP (admision.pucp.edu.pe), enlazado en la cabecera de esta guía."
+      }
+    ],
+    "simulacro_slug": null,
+    "relacionadas": ["san-marcos", "uni", "unac"]
+  },
+  {
+    "id": "unap",
+    "slug": "unap",
+    "nombre_corto": "UNAP",
+    "titulo_h1": "Admisión UNAP Iquitos: primera y segunda fase, filiales y fechas",
+    "titulo_busqueda": "Admisión UNAP Iquitos 2027 | Fechas, filiales y resolución oficial",
+    "descripcion": "Consulta todas las fechas verificadas de la Universidad Nacional de la Amazonía Peruana (UNAP) según RR-1256-2026-UNAP: examen general en Iquitos, filiales en Loreto y rezagados.",
+    "bajada": "Compara las fases de Admisión 2027 de la UNAP en Iquitos y filiales de Loreto, revisa los plazos de inscripción ordinaria y rezagados, y practica con ejercicios resueltos.",
+    "resumen_guia": "Primera y segunda fase en Iquitos y filiales de Loreto, rezagados y RR-1256-2026.",
+    "enfoque_modalidades": [
+      {
+        "titulo": "Primera y Segunda Fase en Iquitos",
+        "texto": "La Resolución Rectoral N.° 1256-2026-UNAP estructura Admisión 2027 en dos fases con fechas claramente separadas: primera fase en noviembre y diciembre de 2026, y segunda fase en febrero y marzo de 2027."
+      },
+      {
+        "titulo": "Cronograma específico para filiales en Loreto",
+        "texto": "El examen general en filiales cuenta con su propia fecha de evaluación (13 de febrero de 2027) e inscripciones diferenciadas respecto del examen general en Iquitos (7 de marzo de 2027)."
+      },
+      {
+        "titulo": "Ventanas de inscripción extemporánea y rezagados",
+        "texto": "Cada etapa incluye dos días adicionales de inscripción extemporánea o para rezagados tras el cierre regular. Sin embargo, completar el trámite en el plazo regular evita recargos y congestión."
+      },
+      {
+        "titulo": "Modalidades especiales y publicación de resultados",
+        "texto": "Exonerados y modalidades especiales rinden en fechas separadas del examen general, y la UNAP publica los resultados oficiales directamente en su portal institucional en formato PDF."
+      }
+    ],
+    "checklist": [
+      "Verifica en la Resolución RR-1256-2026-UNAP si tu carrera y sede corresponden a Iquitos o a una filial en Loreto.",
+      "Apunta tanto la fecha límite regular de inscripción como el tramo de extemporáneos para no perder tu fase.",
+      "Si postulas por modalidad especial o exonerado, confirma su calendario propio antes de pagar.",
+      "Prepara con anticipación tu traslado fluvial o terrestre si rindes en una sede distinta a tu distrito."
+    ],
+    "ejercicios": [
+      {
+        "tema": "Aritmética · Porcentajes y suma acumulada",
+        "enunciado": "Un programa de reforestación en Loreto siembra 240 plantones en enero y en febrero incrementa su siembra en 15 % respecto a enero. ¿Cuántos plantones sembró en total durante ambos meses?",
+        "pasos": [
+          "Calcula el 15 % de 240: 10 % es 24 y 5 % es 12, así que el incremento es 36 plantones.",
+          "En febrero se siembran 240 + 36 = 276 plantones.",
+          "El total acumulado en ambos meses es 240 + 276 = 516 plantones."
+        ]
+      },
+      {
+        "tema": "Geometría · Teorema de Pitágoras aplicado a distancias",
+        "enunciado": "Una embarcación navega 9 km en línea recta hacia el este y luego gira para recorrer 12 km hacia el norte. ¿Cuál es la distancia en línea recta entre el punto de partida y el punto de llegada?",
+        "pasos": [
+          "Los dos tramos forman los catetos perpendiculares de un triángulo rectángulo (9 km y 12 km).",
+          "Aplica el teorema de Pitágoras: d = √(9² + 12²) = √(81 + 144) = √225.",
+          "La distancia directa es exactamente 15 km (triángulo notable 3-4-5 multiplicado por 3)."
+        ]
+      }
+    ],
+    "preguntas_frecuentes": [
+      {
+        "pregunta": "¿Qué documento oficial respalda las fechas 2027 de la UNAP?",
+        "respuesta": "El calendario de primera y segunda fase, tanto en Iquitos como en filiales de Loreto, proviene de la Resolución Rectoral N.° 1256-2026-UNAP, enlazada en las tarjetas de fechas de esta página."
+      },
+      {
+        "pregunta": "¿Las filiales de la UNAP rinden el mismo día que Iquitos?",
+        "respuesta": "No. En la segunda fase 2027, el examen general en filiales figura para el 13 de febrero de 2027, mientras que el examen general en Iquitos está programado para el 7 de marzo de 2027."
+      },
+      {
+        "pregunta": "¿Qué pasa si no llego a inscribirme en el plazo regular de la UNAP?",
+        "respuesta": "El cronograma oficial contempla fechas de inscripción extemporánea o de rezagados de dos días después de cada cierre ordinario. Confirma las condiciones en admision.unapiquitos.edu.pe."
+      }
+    ],
+    "simulacro_slug": null,
+    "relacionadas": ["san-marcos", "uni", "unc"]
+  }
+]

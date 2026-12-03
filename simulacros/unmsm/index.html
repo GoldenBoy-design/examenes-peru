@@ -4,41 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro de admisión UNMSM | Preguntas resueltas</title>
-    <meta name="description" content="Universidad Nacional Mayor de San Marcos · Práctica original con corrección y soluciones explicadas.">
+    <meta name="description" content="Universidad Nacional Mayor de San Marcos · Práctica original con corrección automática y soluciones explicadas.">
     <link rel="canonical" href="https://examenesperu.netlify.app/simulacros/unmsm/">
-    <link rel="icon" type="image/png" href="/logos/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://examenesperu.netlify.app/simulacros/unmsm/">
+    <meta property="og:title" content="Simulacro de admisión UNMSM | Preguntas resueltas">
+    <meta property="og:description" content="Universidad Nacional Mayor de San Marcos · Práctica original con corrección automática y soluciones explicadas.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+    <meta property="og:site_name" content="Exámenes Perú">
+    <meta property="og:locale" content="es_PE">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4574160139184005" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVM0FBT909"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XVM0FBT909');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/editorial.css">
     <link rel="stylesheet" href="/practica-admision/practica.css">
+    <link rel="stylesheet" href="/auth/auth.css">
+    <script src="/auth/supabase-config.js" defer></script>
+    <script src="/auth/db.js" defer></script>
+    <script src="/site.js" defer></script>
     <script src="/practica-admision/practica.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenido">Ir al contenido</a>
-    <header class="editorial-masthead">
-        <div class="editorial-shell">
-            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EP</span> Exámenes Perú</a>
-            <nav class="editorial-nav" aria-label="Navegación principal">
+    <header class="site-header">
+        <div class="shell masthead">
+            <a class="brand" href="/">
+                <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40">
+                <span class="brand-text">
+                    <span class="brand-name">Exámenes Perú</span>
+                    <span class="brand-tagline">Admisión Universitaria</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span>Menú</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
                 <a href="/#calendario">Calendario</a>
                 <a href="/#directorio">Universidades</a>
+                <a href="/noticias/">Noticias</a>
                 <a href="/historial/">Historial</a>
-                <a href="/simulacros/">Simulacros</a>
+                <a href="/guia-preparacion-examen-admision-peru/">Guía</a>
+                <a href="/contacto/">Contacto</a>
+                <a href="/simulacros/" class="nav-cta" aria-current="page">Simulacros</a>
+                <a href="/acceso/" class="nav-auth" data-auth-nav>Ingresar</a>
             </nav>
         </div>
     </header>
     <header class="editorial-hero">
         <div class="editorial-shell">
             <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/simulacros/">Simulacros</a> / UNMSM</nav>
+            <p class="eyebrow">Práctica original · Corrección automática</p>
             <h1>Simulacro de admisión UNMSM</h1>
-            <p class="lead">Universidad Nacional Mayor de San Marcos · Práctica original con corrección y soluciones explicadas.</p>
+            <p class="lead">Universidad Nacional Mayor de San Marcos · Práctica original con corrección automática y soluciones explicadas.</p>
         </div>
     </header>
     <div class="editorial-shell">
-        <main class="editorial-main" id="contenido" tabindex="-1">
+        <main class="editorial-main" id="contenido" tabindex="-1" data-minutos="20">
 
             <section aria-labelledby="instrucciones">
                 <h2 id="instrucciones">Área C · Ingenierías</h2>
 
                 <p><strong>Práctica original.</strong> 12 ejercicios y soluciones de Exámenes Perú. Tiempo sugerido de 20 minutos.</p>
-                <p>Marca una alternativa por pregunta. Al terminar, compara tus aciertos por bloque y abre las soluciones para repasar el procedimiento.</p>
+                <p>Marca una alternativa por pregunta. Usa el cronómetro opcional si deseas entrenar con presión de tiempo y pulsa <strong>Corregir simulacro</strong> para revisar tus resultados por tema.</p>
                 <nav class="simulacro-secciones" aria-label="Secciones del simulacro">
                     <a href="#bloque-1">Habilidad verbal</a> <a href="#bloque-2">Habilidad lógico-matemática</a> <a href="#bloque-3">Conocimientos</a> <a href="#revision">Revisar respuestas</a>
                 </nav>
@@ -261,18 +302,70 @@
                 </div>
 
                 <p><a class="official-link" href="https://www.unmsm.edu.pe/formacion-academica/admision" aria-label="Portal de referencia para el proceso de admisión de UNMSM">Portal de referencia para el proceso de admisión</a></p>
-                <p><a href="/simulacros/">Ver los simulacros de otras universidades</a></p>
+                <p><a href="/simulacros/">Ver los simulacros de otras universidades</a> · <a href="/san-marcos/">Ver guía completa de UNMSM</a></p>
             </section>
         </main>
     </div>
-    <footer class="editorial-footer">
-        <div class="editorial-shell">
-            <nav aria-label="Información del sitio">
-                <a href="/practica-admision/">Práctica general</a>
-                <a href="/acerca-de/">Fuentes y metodología</a>
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/">
+                    <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40" loading="lazy">
+                    <span class="brand-text">
+                        <span class="brand-name">Exámenes Perú</span>
+                        <span class="brand-tagline">Portal independiente · PSY Team</span>
+                    </span>
+                </a>
+                <p>Calendario verificado de admisión universitaria en el Perú, puntajes históricos, guías detalladas por universidad y simulacros gratuitos con soluciones explicadas.</p>
+                <a class="footer-contact-pill" href="mailto:alfredbazan6@gmail.com">✉ alfredbazan6@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="/#calendario">Calendario de convocatorias</a></li>
+                    <li><a href="/calendario/diciembre-2026/">Agenda de diciembre 2026</a></li>
+                    <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
+                    <li><a href="/historial/">Historial de admisión</a></li>
+                    <li><a href="/noticias/">Noticias de admisión</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Guías por universidad</h3>
+                <ul>
+                    <li><a href="/san-marcos/">UNMSM · San Marcos</a></li>
+                    <li><a href="/uni/">UNI · Ingeniería</a></li>
+                    <li><a href="/unac/">UNAC · Callao</a></li>
+                    <li><a href="/unsaac/">UNSAAC · Cusco</a></li>
+                    <li><a href="/unt/">UNT · Trujillo</a></li>
+                    <li><a href="/unsa/">UNSA · Arequipa</a></li>
+                    <li><a href="/uncp/">UNCP · Huancayo</a></li>
+                    <li><a href="/unc/">UNC · Cajamarca</a></li>
+                    <li><a href="/pucp/">PUCP · Católica</a></li>
+                    <li><a href="/unap/">UNAP · Iquitos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Preparación y sitio</h3>
+                <ul>
+                    <li><a href="/acceso/">Crear cuenta / Ingresar</a></li>
+                    <li><a href="/mi-cuenta/#mapa">Mapa de universidades y carreras</a></li>
+                    <li><a href="/simulacros/">Simulacros por universidad</a></li>
+                    <li><a href="/practica-admision/">Prueba diagnóstica (10 preguntas)</a></li>
+                    <li><a href="/guia-preparacion-examen-admision-peru/">Guía y plan de 6 semanas</a></li>
+                    <li><a href="/acerca-de/">Fuentes y metodología</a></li>
+                    <li><a href="/contacto/">Contacto y correcciones</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="shell footer-bottom">
+            <p>© 2026 Exámenes Perú · PSY Team. Proyecto informativo independiente; no gestionamos inscripciones ni pagos universitarios.</p>
+            <div class="footer-legal">
+                <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a>
+                <a href="/acerca-de/">Metodología</a>
                 <a href="/privacidad/">Privacidad</a>
-            </nav>
-            <p>Exámenes Perú · PSY Team</p>
+                <a href="/contacto/">Contacto</a>
+            </div>
         </div>
     </footer>
 </body>

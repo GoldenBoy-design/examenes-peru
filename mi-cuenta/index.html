@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+    <title>Mi panel de postulante | Exámenes Perú</title>
+    <meta name="description" content="Panel exclusivo para miembros de Exámenes Perú: historial de simulacros, mapa interactivo de universidades del Perú por carrera, universidades favoritas y recordatorios.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://examenesperu.netlify.app/mi-cuenta/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/leaflet.css">
+    <link rel="stylesheet" href="/chrome.css">
+    <link rel="stylesheet" href="/editorial.css">
+    <link rel="stylesheet" href="/auth/auth.css">
+    <script src="/vendor/leaflet.js" defer></script>
+    <script src="/auth/supabase-config.js" defer></script>
+    <script src="/auth/db.js" defer></script>
+    <script src="/site.js" defer></script>
+    <script src="/auth/cuenta.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+        <div class="shell masthead">
+            <a class="brand" href="/">
+                <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40">
+                <span class="brand-text">
+                    <span class="brand-name">Exámenes Perú</span>
+                    <span class="brand-tagline">Admisión Universitaria</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span>Menú</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+                <a href="/#calendario">Calendario</a>
+                <a href="/#directorio">Universidades</a>
+                <a href="/noticias/">Noticias</a>
+                <a href="/historial/">Historial</a>
+                <a href="/guia-preparacion-examen-admision-peru/">Guía</a>
+                <a href="/contacto/">Contacto</a>
+                <a href="/simulacros/" class="nav-cta">Simulacros</a>
+                <a href="/mi-cuenta/" class="nav-auth" data-auth-nav aria-current="page">Mi panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+        <!-- VISTA PARA VISITANTES NO AUTENTICADOS -->
+        <section class="shell auth-stage" id="dash-guest" hidden>
+            <div class="auth-benefits" style="max-width:780px;margin-inline:auto;">
+                <p class="eyebrow">Área exclusiva para miembros</p>
+                <h1>Inicia sesión para abrir tu panel de postulante</h1>
+                <p>Únete gratis con tu Gmail o con Google para acceder al mapa interactivo de universidades del Perú por carrera, guardar tu historial de simulacros, seguir tus universidades favoritas y programar recordatorios de inscripción y examen.</p>
+                <div class="hero-actions" style="margin-top:22px;">
+                    <a class="hero-btn" href="/acceso/#registro">Crear cuenta gratis →</a>
+                    <a class="hero-btn hero-btn--ghost" href="/acceso/">Ya tengo cuenta · Iniciar sesión</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL COMPLETO PARA USUARIOS AUTENTICADOS -->
+        <div id="dash-app" hidden>
+            <header class="dash-hero">
+                <div class="shell dash-hero-top">
+                    <div class="dash-user-meta">
+                        <div class="dash-avatar" id="dash-avatar" aria-hidden="true">EP</div>
+                        <div>
+                            <p class="eyebrow" id="dash-mode-pill" style="margin-bottom:4px;">Panel del postulante</p>
+                            <h1 id="dash-greeting">Hola, postulante</h1>
+                            <p class="dash-sub" id="dash-sub"></p>
+                        </div>
+                    </div>
+                    <div class="dash-actions">
+                        <a class="hero-btn" href="/simulacros/">Rendir simulacro →</a>
+                        <button type="button" class="dash-logout-btn" id="btn-logout">Cerrar sesión</button>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="dash-tabs-bar" aria-label="Secciones de mi cuenta">
+                <div class="shell dash-tabs" role="tablist">
+                    <button type="button" class="dash-tab" role="tab" aria-selected="true" data-dash-tab="resumen">📊 Resumen y simulacros</button>
+                    <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dash-tab="mapa">🗺️ Mapa de carreras</button>
+                    <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dash-tab="favoritas">⭐ Mis universidades</button>
+                    <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dash-tab="recordatorios">🔔 Recordatorios</button>
+                    <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dash-tab="perfil">👤 Mi perfil</button>
+                </div>
+            </nav>
+
+            <div class="shell dash-body">
+                <!-- KPIs globales -->
+                <dl class="dash-kpis" aria-label="Resumen de tu avance">
+                    <div class="dash-kpi dash-kpi--accent"><dt>Simulacros rendidos</dt><dd id="kpi-attempts">0<small>Se guardan automáticamente</small></dd></div>
+                    <div class="dash-kpi"><dt>Promedio de acierto</dt><dd id="kpi-avg">—<small>Sobre tus intentos guardados</small></dd></div>
+                    <div class="dash-kpi"><dt>Universidades de interés</dt><dd id="kpi-favs">0<small>Con seguimiento de fechas</small></dd></div>
+                    <div class="dash-kpi"><dt>Recordatorios pendientes</dt><dd id="kpi-reminders">0<small>Pagos, cierres y exámenes</small></dd></div>
+                </dl>
+
+                <!-- TAB 1: RESUMEN Y SIMULACROS -->
+                <section class="dash-panel" data-dash-panel="resumen">
+                    <article class="dash-card">
+                        <h2>Simulacros con guardado automático</h2>
+                        <p>Como usuario registrado, cada vez que corrijas cualquiera de estas prácticas tu puntaje y desglose por área se registrarán automáticamente en tu historial.</p>
+                        <div class="quick-sim-grid">
+                            <a class="quick-sim" href="/simulacros/unmsm/"><strong>UNMSM · Ingenierías (Área C)</strong><span>12 preguntas · 20 min sugeridos</span><em>Practicar ahora →</em></a>
+                            <a class="quick-sim" href="/simulacros/san-marcos-medicina-2027-i/"><strong>UNMSM · Medicina (Área A)</strong><span>9 preguntas · Biología, Química y datos</span><em>Practicar ahora →</em></a>
+                            <a class="quick-sim" href="/simulacros/uni/"><strong>UNI · Admisión General</strong><span>12 preguntas · 30 min sugeridos</span><em>Practicar ahora →</em></a>
+                            <a class="quick-sim" href="/simulacros/cepre-uni-2027-1/"><strong>CEPRE-UNI · Práctica 2027-1</strong><span>9 preguntas · Aritmética, Álgebra, Física</span><em>Practicar ahora →</em></a>
+                            <a class="quick-sim" href="/simulacros/unac-2026-ii/"><strong>UNAC · Callao 2026-II</strong><span>9 preguntas · Razonamiento, Mate, Lectura</span><em>Practicar ahora →</em></a>
+                            <a class="quick-sim" href="/simulacros/unc/"><strong>UNC · Cajamarca</strong><span>12 preguntas · Aptitud y conocimientos</span><em>Practicar ahora →</em></a>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <h2>Mi historial de simulacros</h2>
+                        <p>Revisa tu evolución de aciertos en cada práctica completada.</p>
+                        <div class="attempt-list" id="attempts-list"></div>
+                    </article>
+                </section>
+
+                <!-- TAB 2: MAPA INTERACTIVO DE UNIVERSIDADES POR CARRERA -->
+                <section class="dash-panel" data-dash-panel="mapa" hidden>
+                    <article class="dash-card">
+                        <h2>Mapa interactivo de universidades del Perú por carrera</h2>
+                        <p>Selecciona la carrera que te interesa o filtra por región para ver dónde puedes estudiarla entre las 53 universidades licenciadas. Haz clic en cualquier marcador del mapa para ver detalles o guardarla como favorita.</p>
+
+                        <div class="career-chips" id="career-chips" role="group" aria-label="Carreras frecuentes"></div>
+
+                        <div class="map-filters">
+                            <div class="field">
+                                <label for="map-career">Carrera o universidad</label>
+                                <input type="search" id="map-career" placeholder="Ej. Medicina Humana, Sistemas, Derecho, Civil…">
+                            </div>
+                            <div class="field">
+                                <label for="map-region">Departamento</label>
+                                <select id="map-region">
+                                    <option value="">Todo el Perú</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="map-type">Tipo</label>
+                                <select id="map-type">
+                                    <option value="">Todas</option>
+                                    <option value="publica">Solo nacionales</option>
+                                    <option value="privada">Solo privadas</option>
+                                </select>
+                            </div>
+                            <label class="calendar-controls" style="min-height:44px;">
+                                <input type="checkbox" id="map-fav-only"> Solo favoritas
+                            </label>
+                        </div>
+
+                        <div class="map-canvas" id="peru-map" role="region" aria-label="Mapa interactivo de universidades del Perú"></div>
+
+                        <div class="map-stats-bar">
+                            <span id="map-count">Cargando universidades…</span>
+                            <span>● Carmesí: guía completa · ● Azul: padrón SUNEDU · ★ Dorado: en tus favoritas</span>
+                        </div>
+
+                        <div class="map-results-grid" id="map-results"></div>
+                    </article>
+                </section>
+
+                <!-- TAB 3: MIS UNIVERSIDADES DE INTERÉS -->
+                <section class="dash-panel" data-dash-panel="favoritas" hidden>
+                    <article class="dash-card">
+                        <h2>Mis universidades de interés</h2>
+                        <p>Agrega las universidades a las que planeas postular para ver sus próximas fechas verificadas y crear recordatorios en un clic.</p>
+
+                        <div class="form-row" style="margin-bottom:18px;align-items:end;">
+                            <div class="field">
+                                <label for="fav-picker">Agregar universidad del padrón SUNEDU</label>
+                                <select id="fav-picker">
+                                    <option value="">Selecciona una universidad…</option>
+                                </select>
+                            </div>
+                            <button type="button" class="auth-submit" id="btn-add-fav" style="margin:0;">+ Guardar en mis universidades</button>
+                        </div>
+
+                        <div class="fav-grid" id="fav-list"></div>
+                    </article>
+                </section>
+
+                <!-- TAB 4: RECORDATORIOS Y ALERTAS -->
+                <section class="dash-panel" data-dash-panel="recordatorios" hidden>
+                    <article class="dash-card">
+                        <h2>Mis recordatorios de admisión</h2>
+                        <p>Registra fechas límite de pago, cierre de inscripción o día del examen. Puedes exportarlos directamente a Google Calendar, descargar un archivo .ics o activar alertas en tu navegador.</p>
+
+                        <div style="margin-bottom:16px;">
+                            <button type="button" class="mini-btn mini-btn--gold" id="btn-notify-perm">🔔 Activar notificaciones del navegador</button>
+                            <span id="notify-status" style="margin-left:10px;font-size:0.82rem;color:var(--muted);"></span>
+                        </div>
+
+                        <form class="reminder-form" id="form-reminder">
+                            <div class="field">
+                                <label for="rem-title">¿Qué quieres recordar?</label>
+                                <input type="text" id="rem-title" placeholder="Ej. Pagar derecho de examen UNAC en Scotiabank" required>
+                            </div>
+                            <div class="field">
+                                <label for="rem-date">Fecha</label>
+                                <input type="date" id="rem-date" required>
+                            </div>
+                            <div class="field">
+                                <label for="rem-type">Tipo</label>
+                                <select id="rem-type">
+                                    <option value="examen">Examen</option>
+                                    <option value="inscripcion">Cierre de inscripción</option>
+                                    <option value="pago">Pago bancario</option>
+                                    <option value="estudio">Simulacro / Repaso</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="auth-submit" style="margin:0;padding-inline:18px;">+ Agregar</button>
+                        </form>
+
+                        <div class="reminder-list" id="reminder-list"></div>
+                    </article>
+                </section>
+
+                <!-- TAB 5: MI PERFIL -->
+                <section class="dash-panel" data-dash-panel="perfil" hidden>
+                    <article class="dash-card" style="max-width:680px;">
+                        <h2>Datos personales de mi cuenta</h2>
+                        <p>Actualiza tu carrera objetivo o datos de contacto. Tu correo Gmail funciona como tu identificador único de usuario.</p>
+                        <div id="profile-alert" class="auth-alert" hidden></div>
+                        <form class="auth-form" id="form-profile">
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="prof-nombre">Nombre</label>
+                                    <input type="text" id="prof-nombre" required>
+                                </div>
+                                <div class="field">
+                                    <label for="prof-apellido">Apellido</label>
+                                    <input type="text" id="prof-apellido">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="prof-edad">Edad</label>
+                                    <input type="number" id="prof-edad" min="12" max="90">
+                                </div>
+                                <div class="field">
+                                    <label for="prof-telefono">Teléfono / Celular</label>
+                                    <input type="tel" id="prof-telefono">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="prof-email">Usuario (Correo Gmail)</label>
+                                <input type="email" id="prof-email" disabled>
+                            </div>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="prof-carrera">Carrera que te interesa</label>
+                                    <input type="text" id="prof-carrera" placeholder="Ej. Medicina Humana, Ingeniería de Sistemas…">
+                                </div>
+                                <div class="field">
+                                    <label for="prof-depto">Departamento</label>
+                                    <input type="text" id="prof-depto" placeholder="Ej. Lima, Cusco, Arequipa, La Libertad…">
+                                </div>
+                            </div>
+                            <button type="submit" class="auth-submit">Guardar cambios</button>
+                        </form>
+                    </article>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/">
+                    <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40" loading="lazy">
+                    <span class="brand-text">
+                        <span class="brand-name">Exámenes Perú</span>
+                        <span class="brand-tagline">Portal independiente · PSY Team</span>
+                    </span>
+                </a>
+                <p>Calendario verificado de admisión universitaria en el Perú, puntajes históricos, guías detalladas por universidad y simulacros gratuitos con soluciones explicadas.</p>
+                <a class="footer-contact-pill" href="mailto:alfredbazan6@gmail.com">✉ alfredbazan6@gmail.com</a>
+            </div>
+            <div class="footer-col">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="/#calendario">Calendario de convocatorias</a></li>
+                    <li><a href="/calendario/diciembre-2026/">Agenda de diciembre 2026</a></li>
+                    <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
+                    <li><a href="/historial/">Historial de admisión</a></li>
+                    <li><a href="/noticias/">Noticias de admisión</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Guías por universidad</h3>
+                <ul>
+                    <li><a href="/san-marcos/">UNMSM · San Marcos</a></li>
+                    <li><a href="/uni/">UNI · Ingeniería</a></li>
+                    <li><a href="/unac/">UNAC · Callao</a></li>
+                    <li><a href="/unsaac/">UNSAAC · Cusco</a></li>
+                    <li><a href="/unt/">UNT · Trujillo</a></li>
+                    <li><a href="/unsa/">UNSA · Arequipa</a></li>
+                    <li><a href="/uncp/">UNCP · Huancayo</a></li>
+                    <li><a href="/unc/">UNC · Cajamarca</a></li>
+                    <li><a href="/pucp/">PUCP · Católica</a></li>
+                    <li><a href="/unap/">UNAP · Iquitos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Preparación y sitio</h3>
+                <ul>
+                    <li><a href="/mi-cuenta/">Mi panel de postulante</a></li>
+                    <li><a href="/simulacros/">Simulacros por universidad</a></li>
+                    <li><a href="/practica-admision/">Prueba diagnóstica (10 preguntas)</a></li>
+                    <li><a href="/guia-preparacion-examen-admision-peru/">Guía y plan de 6 semanas</a></li>
+                    <li><a href="/acerca-de/">Fuentes y metodología</a></li>
+                    <li><a href="/contacto/">Contacto y correcciones</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="shell footer-bottom">
+            <p>© 2026 Exámenes Perú · PSY Team. Proyecto informativo independiente; no gestionamos inscripciones ni pagos universitarios.</p>
+            <div class="footer-legal">
+                <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a>
+                <a href="/acerca-de/">Metodología</a>
+                <a href="/privacidad/">Privacidad</a>
+                <a href="/contacto/">Contacto</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

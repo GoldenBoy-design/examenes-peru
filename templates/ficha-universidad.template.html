@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITULO_BUSQUEDA}}</title>
+    <meta name="description" content="{{DESCRIPCION}}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{CANONICAL}}">
+    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{CANONICAL}}">
+    <meta property="og:title" content="{{TITULO_BUSQUEDA}}">
+    <meta property="og:description" content="{{DESCRIPCION}}">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+    <meta property="og:site_name" content="Exámenes Perú">
+    <meta property="og:locale" content="es_PE">
+    {{ADSENSE}}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVM0FBT909"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XVM0FBT909');
+    </script>
+    {{JSON_LD}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/chrome.css">
+    <link rel="stylesheet" href="/editorial.css">
+    <link rel="stylesheet" href="/archivo.css">
+    <script src="/site.js" defer></script>
+</head>
+<body>
+{{HEADER}}
+    <main id="contenido" tabindex="-1">
+        <header class="editorial-hero editorial-hero--with-logo">
+            <div class="editorial-shell">
+                <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/historial/">Universidades</a> / {{SIGLAS}}</nav>
+                <p class="eyebrow">{{NOMBRE_COMPLETO}} · {{SEDE}}</p>
+                <img class="hero-logo" src="/logos/{{ID}}.png" alt="Escudo de {{SIGLAS}}" width="132" height="132">
+                <h1>{{TITULO_H1}}</h1>
+                <p class="lead">{{BAJADA}}</p>
+                <div class="hero-actions">
+                    <a class="hero-btn" href="{{PORTAL_OFICIAL}}" target="_blank" rel="noopener noreferrer">{{ETIQUETA_PORTAL}} <span aria-hidden="true">↗</span></a>
+                    <a class="hero-btn hero-btn--ghost" href="{{LICENCIA_SUNEDU}}" target="_blank" rel="noopener noreferrer">Licencia SUNEDU <span aria-hidden="true">↗</span></a>
+{{BOTON_SIMULACRO_HERO}}
+                </div>
+            </div>
+        </header>
+        <div class="editorial-shell">
+            <dl class="kpi-strip" aria-label="Datos clave de {{SIGLAS}}">
+                <div class="kpi-card"><dt>Sede principal</dt><dd>{{SEDE}}<small>{{DEPARTAMENTO}}</small></dd></div>
+                <div class="kpi-card"><dt>Gestión</dt><dd>{{TIPO}}<small>Licenciada por SUNEDU</small></dd></div>
+                <div class="kpi-card"><dt>Próxima fecha</dt><dd>{{PROXIMA_FECHA}}<small>{{PROXIMA_NOTA}}</small></dd></div>
+                <div class="kpi-card"><dt>Práctica y archivo</dt><dd>{{KPI_RECURSOS}}<small>{{KPI_RECURSOS_SUB}}</small></dd></div>
+            </dl>
+        </div>
+        <div class="editorial-shell reading-layout">
+            <nav class="editorial-toc" aria-label="En esta guía">
+                <span class="toc-label">En esta guía</span>
+                <a href="#fechas">Fechas y cronograma</a>
+{{TOC_HISTORIAL}}
+                <a href="#modalidades">Claves del proceso</a>
+                <a href="#practica">Práctica resuelta</a>
+                <a href="#checklist">Lista de verificación</a>
+                <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+            </nav>
+            <div class="editorial-main">
+                <section id="fechas" aria-labelledby="fechas-title">
+                    <h2 id="fechas-title">Fechas de admisión verificadas</h2>
+                    <p>Calendario cotejado con publicaciones oficiales de {{NOMBRE_COMPLETO}}. Revisa siempre el enlace institucional antes de efectuar pagos o registros.</p>
+{{BLOQUE_FECHAS}}
+                </section>
+{{SECCION_HISTORIAL}}
+                <section id="modalidades" aria-labelledby="modalidades-title">
+                    <h2 id="modalidades-title">Claves del proceso de admisión {{SIGLAS}}</h2>
+                    <p>Aspectos prácticos que conviene confirmar al preparar tu postulación a {{NOMBRE_COMPLETO}}:</p>
+                    <div class="info-cards">
+{{TARJETAS_MODALIDADES}}
+                    </div>
+                </section>
+                <section id="practica" aria-labelledby="practica-title">
+                    <h2 id="practica-title">Práctica guiada: ejercicios resueltos</h2>
+                    <p>Intenta resolver cada problema antes de abrir el procedimiento. Usa tus aciertos y dudas para orientar el repaso semanal.</p>
+{{EJERCICIOS}}
+{{BLOQUE_SIMULACRO}}
+                </section>
+                <section id="checklist" aria-labelledby="checklist-title">
+                    <h2 id="checklist-title">Lista de verificación antes del examen</h2>
+                    <ol>
+{{CHECKLIST}}
+                    </ol>
+                    <p class="notice"><strong>Aviso importante:</strong> Exámenes Perú no gestiona inscripciones, pagos ni emisión de carnés. Si detectas una modificación oficial en el cronograma de {{SIGLAS}}, escríbenos a <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a> con el enlace oficial para actualizar la ficha.</p>
+                </section>
+{{SECCION_NOTICIAS}}
+                <section id="preguntas-frecuentes" aria-labelledby="faq-title">
+                    <h2 id="faq-title">Preguntas frecuentes sobre {{SIGLAS}}</h2>
+                    <div class="faq-list">
+{{FAQS}}
+                    </div>
+                </section>
+                <section id="otras-universidades" aria-labelledby="relacionadas-title">
+                    <h2 id="relacionadas-title">Explora otras guías universitarias</h2>
+                    <p>Compara calendarios, modalidades y ejercicios resueltos de otras universidades del Perú:</p>
+                    <ul class="related-unis">
+{{RELACIONADAS}}
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+{{FOOTER}}
+</body>
+</html>

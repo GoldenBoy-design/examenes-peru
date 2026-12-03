@@ -2,8 +2,10 @@ name: Actualizar cronogramas
 
 on:
   workflow_dispatch: {}
-  schedule:
-    - cron: '17 5 * * *' # 00:17 en Lima
+  # Cron diario desactivado para evitar deploys automáticos diarios en Netlify.
+  # Para ejecutarlo manualmente: GitHub -> Actions -> Actualizar cronogramas -> Run workflow.
+  # schedule:
+  #   - cron: '17 5 * * *' # 00:17 en Lima
 
 concurrency:
   group: publicar-cronogramas-${{ github.ref }}

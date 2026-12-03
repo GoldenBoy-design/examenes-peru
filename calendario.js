@@ -5,7 +5,12 @@ const pastEvents = document.getElementById('calendar-past-events');
 const publicToggle = document.getElementById('public-only');
 const openToggle = document.getElementById('open-only');
 const dateOrder = document.getElementById('date-order');
+const calendarSearch = document.getElementById('calendar-search');
 const events = [...calendarEvents.children, ...pastEvents.children];
+
+function searchable(text) {
+    return text.toLocaleLowerCase('es-PE').normalize('NFD').replace(/\p{M}/gu, '');
+}
 
 function orderCalendar(today) {
     const direction = dateOrder.value === 'desc' ? -1 : 1;
@@ -28,17 +33,39 @@ function peruDateTime() {
     return { date: [parts.year, parts.month, parts.day].join('-'), time: `${parts.hour}:${parts.minute}` };
 }
 
+function daysBetween(isoStart, isoEnd) {
+    const msPerDay = 86400000;
+    const start = Date.parse(`${isoStart}T00:00:00Z`);
+    const end = Date.parse(`${isoEnd}T00:00:00Z`);
+    return Math.round((end - start) / msPerDay);
+}
+
 function updateCalendar() {
     const { date: today, time: now } = peruDateTime();
+    const query = calendarSearch ? searchable(calendarSearch.value.trim()) : '';
     orderCalendar(today);
 
     for (const event of events) {
         const past = event.dataset.fecha < today;
-        const sameDay = event.dataset.fecha === today;
+        const diff = daysBetween(today, event.dataset.fecha);
         const state = event.querySelector('.event-state');
-        state.textContent = past ? 'Fecha pasada' : 'Hoy';
-        state.hidden = !(past || sameDay);
+
+        let stateText = '';
+        if (past) {
+            stateText = 'Fecha pasada';
+        } else if (diff === 0) {
+            stateText = 'Hoy';
+        } else if (diff === 1) {
+            stateText = 'Mañana';
+        } else if (diff > 1 && diff <= 30) {
+            stateText = `En ${diff} días`;
+        }
+
+        state.textContent = stateText;
+        state.hidden = !stateText;
         state.classList.toggle('is-past', past);
+        state.classList.toggle('is-soon', !past && diff >= 0 && diff <= 14);
+
         const { apertura, cierre, horaCierre, tipo } = event.dataset;
         const expired = cierre && (cierre < today || (cierre === today && horaCierre && horaCierre <= now));
         const open = Boolean(apertura && cierre && apertura <= today && !expired && !past);
@@ -48,7 +75,10 @@ function updateCalendar() {
             apertura && apertura > today ? 'Inscripción próxima' : '';
         registration.hidden = !registration.textContent;
         registration.classList.toggle('is-open', open);
-        event.hidden = (publicToggle.checked && tipo !== 'publica') ||
+
+        const matchesQuery = !query || searchable(event.textContent).includes(query);
+        event.hidden = !matchesQuery ||
+            (publicToggle.checked && tipo !== 'publica') ||
             (openToggle.checked && !open);
     }
 
@@ -59,6 +89,7 @@ function updateCalendar() {
 }
 
 controls.addEventListener('change', updateCalendar);
+if (calendarSearch) calendarSearch.addEventListener('input', updateCalendar);
 controls.hidden = false;
 updateCalendar();
 
@@ -67,10 +98,6 @@ const region = document.getElementById('directory-region');
 const count = document.getElementById('directory-count');
 const directory = Array.from(document.getElementById('directory-list').children);
 const noResults = document.getElementById('directory-empty');
-
-function searchable(text) {
-    return text.toLocaleLowerCase('es-PE').normalize('NFD').replace(/\p{M}/gu, '');
-}
 
 function updateDirectory() {
     const query = searchable(search.value.trim());

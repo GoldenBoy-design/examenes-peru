@@ -3,53 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Historial de admisión por universidad | Exámenes Perú</title>
-    <meta name="description" content="Consulta fechas de exámenes pasados, reglamentos, resoluciones y archivos de resultados de universidades nacionales del Perú.">
+    <title>Historial de admisión y guías por universidad | Exámenes Perú</title>
+    <meta name="description" content="Consulta guías detalladas de 10 universidades peruanas y el archivo de fechas pasadas, reglamentos, resoluciones y resultados de universidades nacionales.">
     <link rel="canonical" href="https://examenesperu.netlify.app/historial/">
-    <link rel="icon" type="image/png" href="/logos/favicon.png">
+{{FAVICONS}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://examenesperu.netlify.app/historial/">
+    <meta property="og:title" content="Historial de admisión y guías por universidad | Exámenes Perú">
+    <meta property="og:description" content="Consulta guías detalladas y archivos verificados de exámenes pasados, reglamentos y resultados en Perú.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+    <meta property="og:site_name" content="Exámenes Perú">
+    <meta property="og:locale" content="es_PE">
+    {{ADSENSE}}
+{{ANALYTICS}}
+{{FONTS}}
+    <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/editorial.css">
     <link rel="stylesheet" href="/archivo.css">
+    <script src="/site.js" defer></script>
     <script src="/archivo.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#contenido">Ir al contenido</a>
-    <header class="editorial-masthead">
-        <div class="editorial-shell">
-            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EP</span> Exámenes Perú</a>
-            <nav class="editorial-nav" aria-label="Navegación principal">
-                <a href="/#calendario">Calendario</a>
-                <a href="/#directorio">Universidades</a>
-                <a href="/historial/" aria-current="page">Historial</a>
-                <a href="/practica-admision/">Practicar</a>
-            </nav>
-        </div>
-    </header>
+{{HEADER}}
     <main id="contenido" tabindex="-1">
         <header class="editorial-hero archive-hero">
             <div class="editorial-shell">
-                <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / Historial</nav>
-                <h1>Historial de admisión</h1>
-                <p class="lead">Fechas de exámenes pasados y documentos para revisar cómo se organizó cada convocatoria. Consulta reglamentos, temarios y resultados según la disponibilidad de cada universidad.</p>
+                <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / Historial y guías</nav>
+                <p class="eyebrow">Archivo verificado · Universidades del Perú</p>
+                <h1>Historial de admisión y guías universitarias</h1>
+                <p class="lead">Explora nuestras diez guías detalladas por universidad y el archivo histórico de fechas pasadas, reglamentos, temarios y resultados oficiales.</p>
             </div>
         </header>
         <div class="editorial-shell archive-content">
-            <div class="archive-featured">
-                <a class="archive-feature archive-feature--marcos" href="/san-marcos/">
-                    <img src="/logos/unmsm.png" alt="" width="60" height="60">
-                    <div><h2>San Marcos</h2><p>Puntajes por carrera y sede, fechas de examen y solucionarios.</p></div>
-                    <span aria-hidden="true">→</span>
-                </a>
-                <a class="archive-feature" href="/uni/">
-                    <img src="/logos/uni.png" alt="" width="60" height="60">
-                    <div><h2>UNI</h2><p>Convocatorias anteriores y guía para organizar las tres pruebas.</p></div>
-                    <span aria-hidden="true">→</span>
-                </a>
-            </div>
+            <section aria-labelledby="destacadas-title">
+                <div class="archive-featured-head">
+                    <h2 id="destacadas-title">Guías completas por universidad</h2>
+                    <p>Fichas detalladas con cronogramas vigentes, historial de ciclos, claves de modalidad, ejercicios resueltos y preguntas frecuentes.</p>
+                </div>
+                <div class="archive-featured">
+{{GUIAS_DESTACADAS}}
+                </div>
+            </section>
             <section class="archive-directory" aria-labelledby="universidades-title">
-                <h2 id="universidades-title">Archivos por universidad</h2>
+                <h2 id="universidades-title">Más archivos históricos por universidad</h2>
                 <div class="archive-tools" id="archive-filter" hidden>
                     <label for="archive-search">Buscar por nombre, sigla o departamento
-                        <input type="search" id="archive-search" aria-controls="archive-universities" placeholder="Ej. Cusco o UNAC">
+                        <input type="search" id="archive-search" aria-controls="archive-universities" placeholder="Ej. Huamanga, UNH o UNJFSC">
                     </label>
                     <p id="archive-count" role="status">{{CANTIDAD_ARCHIVOS}} archivos de universidades</p>
                 </div>
@@ -60,15 +59,6 @@
             </section>
         </div>
     </main>
-    <footer class="editorial-footer">
-        <div class="editorial-shell">
-            <nav aria-label="Información del sitio">
-                <a href="/#directorio">Directorio</a>
-                <a href="/acerca-de/">Fuentes y metodología</a>
-                <a href="/privacidad/">Privacidad</a>
-            </nav>
-            <p>Exámenes Perú · PSY Team</p>
-        </div>
-    </footer>
+{{FOOTER}}
 </body>
 </html>

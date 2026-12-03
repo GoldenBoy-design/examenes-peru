@@ -4,7 +4,13 @@
     <loc>https://examenesperu.netlify.app/</loc>
   </url>
   <url>
+    <loc>https://examenesperu.netlify.app/acceso/</loc>
+  </url>
+  <url>
     <loc>https://examenesperu.netlify.app/acerca-de/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/contacto/</loc>
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/calendario/diciembre-2026/</loc>
@@ -26,6 +32,30 @@
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/uni/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/unac/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/unsaac/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/unt/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/unsa/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/uncp/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/unc/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/pucp/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/unap/</loc>
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/simulacros/</loc>

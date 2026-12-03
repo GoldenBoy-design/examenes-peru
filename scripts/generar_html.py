@@ -13,16 +13,16 @@ from pathlib import Path
 from unicodedata import combining, normalize
 from urllib.parse import urlsplit
 
-RAIZ = Path(__file__).resolve().parents[1]
-ADSENSE = (
-    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
-    '?client=ca-pub-4574160139184005" crossorigin="anonymous"></script>'
+from componentes import (
+    ADSENSE, ANALYTICS, FAVICONS_HTML, FONTS_HTML, GUIAS_DESTACADAS,
+    HISTORIALES_PROPIOS, render_footer, render_header,
 )
+
+RAIZ = Path(__file__).resolve().parents[1]
 MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ]
-HISTORIALES_PROPIOS = {"uni": "/uni/", "unmsm": "/san-marcos/"}
 
 
 def ahora_lima():
@@ -104,6 +104,23 @@ def enlace_oficial(url: str, texto: str, contexto: str) -> str:
     return f'<a class="official-link" href="{escape(url)}" aria-label="{etiqueta}">{escape(texto)}</a>'
 
 
+def guias_destacadas_html() -> str:
+    tarjetas = []
+    for guia in GUIAS_DESTACADAS:
+        tarjetas.append(f"""                    <a class="guide-card" href="{escape(guia['ruta'])}">
+                        <div class="guide-card-top">
+                            <span class="guide-card-logo"><img src="/logos/{escape(guia['id'])}.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+                            <div>
+                                <span class="guide-card-siglas">{escape(guia['siglas'])}</span>
+                                <span class="guide-card-city">{escape(guia['ciudad'])}</span>
+                            </div>
+                        </div>
+                        <p class="guide-card-desc">{escape(guia['resumen'])}</p>
+                        <span class="guide-card-cta">Ver guía completa <span aria-hidden="true">→</span></span>
+                    </a>""")
+    return "\n".join(tarjetas)
+
+
 def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: datetime) -> str:
     institucion = instituciones[evento["institucion"]]
     siglas = institucion["siglas"]
@@ -175,26 +192,38 @@ def ficha_directorio(institucion: dict, historial: dict, simulacros: set) -> str
     sede = escape(institucion["sede"])
     region = escape(institucion["departamento"])
     tipo = "Nacional" if institucion["tipo"] == "publica" else "Privada"
+    tiene_guia = institucion_id in HISTORIALES_PROPIOS
     archivo = ruta_historial(institucion_id, historial)
     enlace = escape(archivo or institucion["portal"])
-    etiqueta = "Historial de admisión" if archivo else institucion["etiqueta"]
+    if tiene_guia:
+        etiqueta = "Ver guía completa"
+        clase_primaria = "directory-primary directory-primary--guide"
+    elif archivo:
+        etiqueta = "Historial de admisión"
+        clase_primaria = "directory-primary"
+    else:
+        etiqueta = institucion["etiqueta"]
+        clase_primaria = "directory-primary"
+
+    insignia_guia = ' <span class="guide-pill">Guía detallada</span>' if tiene_guia else ""
+    clase_item = "directory-item has-guide" if tiene_guia else "directory-item"
     portal = f'\n                    {enlace_oficial(institucion["portal"], institucion["etiqueta"], institucion["siglas"])}' if archivo else ""
     licencia = enlace_oficial(institucion["licencia"], "Licencia SUNEDU", institucion["siglas"])
     practica = ""
     if institucion_id in simulacros:
         practica = f'\n                    <a class="directory-primary" href="/simulacros/#institucion-{institucion_id}" aria-label="Simulacros de {siglas}">Simulacros</a>'
     return f"""
-            <li class="directory-item" id="universidad-{institucion_id}" data-region="{region}">
+            <li class="{clase_item}" id="universidad-{institucion_id}" data-region="{region}">
                 <div class="directory-heading">
                     {logo_html(institucion)}
                     <div>
-                        <p class="directory-code">{siglas} <span>{tipo}</span></p>
+                        <p class="directory-code">{siglas} <span>{tipo}</span>{insignia_guia}</p>
                         <p class="directory-location">{sede}</p>
                     </div>
                 </div>
                 <h3 class="directory-name"><a href="{enlace}">{nombre}</a></h3>
                 <div class="directory-actions">
-                    <a class="directory-primary" href="{enlace}" aria-label="{escape(etiqueta)} de {siglas}">{escape(etiqueta)}</a>{portal}
+                    <a class="{clase_primaria}" href="{enlace}" aria-label="{escape(etiqueta)} de {siglas}">{escape(etiqueta)}</a>{portal}
                     {licencia}{practica}
                 </div>
             </li>"""
@@ -258,7 +287,10 @@ def main(ahora=None):
         return institucion["tipo"] != "publica", institucion["siglas"]
 
     eventos = sorted(datos["eventos"], key=lambda evento: (evento["fecha"], orden_institucion(instituciones[evento["institucion"]])))
-    directorio = sorted(instituciones.values(), key=lambda u: (u["id"] != "unmsm", orden_institucion(u)))
+    directorio = sorted(
+        instituciones.values(),
+        key=lambda u: (u["id"] != "unmsm", u["id"] not in HISTORIALES_PROPIOS, orden_institucion(u)),
+    )
     regiones = sorted(
         {u["departamento"] for u in directorio},
         key=lambda region: "".join(letra for letra in normalize("NFD", region) if not combining(letra)),
@@ -271,9 +303,17 @@ def main(ahora=None):
     for evento in eventos:
         destino = proximos if evento["fecha"] >= hoy else archivo
         destino.append(ficha_evento(evento, instituciones, historial, ahora))
+
     html = (
         plantilla
         .replace("{{ADSENSE}}", ADSENSE)
+        .replace("{{ANALYTICS}}", ANALYTICS)
+        .replace("{{FAVICONS}}", FAVICONS_HTML)
+        .replace("{{FONTS}}", FONTS_HTML)
+        .replace("{{HEADER}}", render_header(activa="inicio", skip_target="#portada"))
+        .replace("{{FOOTER}}", render_footer())
+        .replace("{{GUIAS_UNIVERSIDADES}}", guias_destacadas_html())
+        .replace("{{PROXIMOS_COUNT}}", str(len(proximos)))
         .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
         .replace("{{NOTICIAS}}", noticias)
         .replace("{{INDICE_NOTICIAS}}", indice_noticias)

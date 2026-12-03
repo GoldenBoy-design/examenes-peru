@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="/logos/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logos/favicon.png">
+    <link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4574160139184005" crossorigin="anonymous"></script>
     <title>Cómo prepararte para un examen de admisión en Perú: plan de estudio</title>
-    <meta name="description" content="Organiza tu preparación para un examen de admisión: revisa el temario oficial, detecta vacíos, practica con tiempo y lleva un registro de errores.">
+    <meta name="description" content="Organiza tu preparación para un examen de admisión: revisa el temario oficial, usa el planificador semanal interactivo, practica con tiempo y lleva un registro de errores.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://examenesperu.netlify.app/guia-preparacion-examen-admision-peru/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://examenesperu.netlify.app/guia-preparacion-examen-admision-peru/">
     <meta property="og:title" content="Cómo prepararte para un examen de admisión en Perú">
-    <meta property="og:description" content="Un plan práctico para organizar el temario, practicar y revisar tus errores antes del examen.">
+    <meta property="og:description" content="Un plan práctico y calculadora semanal para organizar el temario, practicar y revisar tus errores antes del examen.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cómo prepararte para un examen de admisión en Perú">
     <meta name="twitter:description" content="Un plan práctico para organizar el temario, practicar y revisar tus errores antes del examen.">
     <script type="application/ld+json">
@@ -25,7 +29,7 @@
       "name": "Cómo prepararte para un examen de admisión en Perú",
       "url": "https://examenesperu.netlify.app/guia-preparacion-examen-admision-peru/",
       "inLanguage": "es-PE",
-      "dateModified": "2026-10-21"
+      "dateModified": "2026-12-02"
     }
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVM0FBT909"></script>
@@ -35,142 +39,289 @@
       gtag('js', new Date());
       gtag('config', 'G-XVM0FBT909');
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/editorial.css">
+    <script src="/site.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#contenido">Ir al contenido</a>
-<header class="editorial-masthead">
-    <div class="editorial-shell">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EP</span> Exámenes Perú</a>
-        <nav class="editorial-nav" aria-label="Navegación principal">
-            <a href="/">Calendario</a>
-            <a href="/#directorio">Universidades</a>
-            <a href="/guia-preparacion-examen-admision-peru/" aria-current="page">Guía de estudio</a>
-            <a href="/practica-admision/">Ejercicios</a>
-        </nav>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+        <div class="shell masthead">
+            <a class="brand" href="/">
+                <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40">
+                <span class="brand-text">
+                    <span class="brand-name">Exámenes Perú</span>
+                    <span class="brand-tagline">Admisión Universitaria</span>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span>Menú</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+                <a href="/#calendario">Calendario</a>
+                <a href="/#directorio">Universidades</a>
+                <a href="/noticias/">Noticias</a>
+                <a href="/historial/">Historial</a>
+                <a href="/guia-preparacion-examen-admision-peru/" aria-current="page">Guía</a>
+                <a href="/contacto/">Contacto</a>
+                <a href="/simulacros/" class="nav-cta">Simulacros</a>
+                <a href="/acceso/" class="nav-auth" data-auth-nav>Ingresar</a>
+            </nav>
+        </div>
+    </header>
+    <div class="editorial-hero">
+        <div class="editorial-shell">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="/">Inicio</a> / Guía para prepararte
+            </nav>
+            <p class="eyebrow">Guía práctica de estudio</p>
+            <h1>Cómo prepararte para un examen de admisión</h1>
+            <p class="lead">Un método para convertir el temario de tu convocatoria en un plan, calcular tu distribución semanal de horas, practicar con propósito y llegar con los trámites revisados.</p>
+        </div>
     </div>
-</header>
-<div class="editorial-hero">
-    <div class="editorial-shell">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
-            <a href="/">Inicio</a> › Guía para prepararte
+    <div class="editorial-shell reading-layout">
+        <nav class="editorial-toc" aria-label="Contenido de esta guía">
+            <span class="toc-label">En esta guía</span>
+            <a href="#convocatoria">1. Revisa la convocatoria</a>
+            <a href="#planificador">Calculadora de estudio</a>
+            <a href="#plan">2. Plan de seis semanas</a>
+            <a href="#sesion">3. Estructura una sesión</a>
+            <a href="#errores">4. Analiza tus errores</a>
+            <a href="#examen">5. Antes del examen</a>
         </nav>
-        <p class="eyebrow">Guía práctica de estudio</p>
-        <h1>Cómo prepararte para un examen de admisión</h1>
-        <p class="lead">Un método para convertir el temario de tu convocatoria en un plan, practicar con propósito y llegar con los trámites revisados. Ajusta cada paso a la universidad, modalidad y fecha que te corresponden.</p>
-    </div>
-</div>
-<div class="editorial-shell reading-layout">
-    <nav class="editorial-toc" aria-label="Contenido de esta guía">
-        <a href="#convocatoria">Revisa la convocatoria</a>
-        <a href="#plan">Plan de seis semanas</a>
-        <a href="#sesion">Estructura una sesión</a>
-        <a href="#errores">Analiza tus errores</a>
-        <a href="#examen">Antes del examen</a>
-    </nav>
-    <main class="editorial-main" id="contenido" tabindex="-1">
-        <section id="convocatoria">
-            <h2>1. Empieza por la convocatoria correcta</h2>
-            <p>Antes de elegir libros o resolver ejercicios, identifica el proceso al que vas a postular. Una misma universidad puede tener varias modalidades, calendarios y temarios; usar el material de otra modalidad puede hacerte perder tiempo.</p>
-            <ol>
-                <li>Abre el portal de admisión oficial desde el <a href="/">cronograma de Exámenes Perú</a>.</li>
-                <li>Confirma el nombre y el año de la convocatoria, tu modalidad y la fecha del examen.</li>
-                <li>Busca el prospecto o temario oficial. Copia los cursos y temas a una lista que puedas marcar.</li>
-                <li>Revisa también el periodo de inscripción, los documentos, las tarifas y las reglas del día de la prueba.</li>
-                <li>Si usas exámenes anteriores, comprueba que la universidad los haya publicado o autorizado y que correspondan a una modalidad comparable.</li>
-            </ol>
-            <p class="callout"><strong>Regla para esta guía:</strong> el plan de abajo es una forma de organizar el estudio, no un temario oficial ni una predicción de las preguntas que vendrán.</p>
-        </section>
+        <main class="editorial-main" id="contenido" tabindex="-1">
+            <section id="convocatoria">
+                <h2>1. Empieza por la convocatoria correcta</h2>
+                <p>Antes de elegir libros o resolver ejercicios, identifica el proceso al que vas a postular. Una misma universidad puede tener varias modalidades, calendarios y temarios; usar el material de otra modalidad puede hacerte perder tiempo.</p>
+                <ol>
+                    <li>Abre el portal de admisión oficial desde el <a href="/">cronograma de Exámenes Perú</a> o revisa la guía de tu universidad (<a href="/san-marcos/">San Marcos</a>, <a href="/uni/">UNI</a>, <a href="/unac/">UNAC</a>, <a href="/unsaac/">UNSAAC</a>, <a href="/unt/">UNT</a>, <a href="/unsa/">UNSA</a>).</li>
+                    <li>Confirma el nombre y el año de la convocatoria, tu modalidad y la fecha del examen.</li>
+                    <li>Busca el prospecto o temario oficial. Copia los cursos y temas a una lista que puedas marcar.</li>
+                    <li>Revisa también el periodo de inscripción, los documentos, las tarifas y las reglas del día de la prueba.</li>
+                    <li>Si usas exámenes anteriores, comprueba que la universidad los haya publicado o autorizado y que correspondan a una modalidad comparable.</li>
+                </ol>
+                <p class="callout"><strong>Regla para esta guía:</strong> el plan de abajo es una forma de organizar el estudio, no un temario oficial ni una predicción de las preguntas que vendrán.</p>
+            </section>
 
-        <section id="plan">
-            <h2>2. Plan adaptable de seis semanas</h2>
-            <p>Cuenta hacia atrás desde la fecha confirmada en la convocatoria. Este ejemplo funciona como una secuencia: diagnóstico, estudio dirigido, práctica cronometrada y repaso. Si tienes menos tiempo, acorta los bloques; si tienes más, repite los ciclos de estudio y práctica.</p>
-            <div class="table-wrap study-plan" role="region" aria-label="Plan de estudio de seis semanas" tabindex="0">
-                <table>
-                    <thead>
-                        <tr><th>Etapa</th><th>Qué hacer</th><th>Qué guardar</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Semana 1</strong><br>Diagnóstico</td>
-                            <td>Compara tu lista de temas con el temario. Resuelve una muestra con tiempo y condiciones razonables; usa material oficial o autorizado. Clasifica cada tema como sólido, en progreso o pendiente.</td>
-                            <td>Una lista priorizada por dominio y errores, no solo por cantidad de páginas estudiadas.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Semanas 2 y 3</strong><br>Base y práctica</td>
-                            <td>Estudia un bloque pequeño, revisa un ejemplo resuelto y luego intenta problemas sin mirar la solución. Mezcla temas ya estudiados con temas nuevos.</td>
-                            <td>Procedimientos que puedes explicar y ejercicios que resuelves sin ayuda.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Semana 4</strong><br>Consolidación</td>
-                            <td>Retoma los temas débiles según tu registro de errores. Combina preguntas de distintas unidades y vuelve a resolver algunas que fallaste después de unos días.</td>
-                            <td>Una lista corta de dudas concretas para resolver antes del simulacro.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Semana 5</strong><br>Simulacro</td>
-                            <td>Haz una práctica completa cronometrada con la duración y las reglas que indique la convocatoria, si esa información está publicada. Revisa después cada error y cada pregunta que acertaste con dudas.</td>
-                            <td>Tiempo usado por bloque, preguntas sin responder y causas de error.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Semana 6</strong><br>Cierre</td>
-                            <td>Repasa el registro de errores y los temas pendientes de mayor prioridad. Reduce el material nuevo, ordena tus documentos y vuelve a confirmar hora, sede e instrucciones oficiales.</td>
-                            <td>Una lista breve de repaso y un plan logístico para el día de la prueba.</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <section id="planificador">
+                <h2>Calculadora interactiva de distribución de estudio</h2>
+                <p>Ajusta las semanas que te faltan para tu examen, tus horas disponibles al día y el enfoque de tu área para obtener un reparto equilibrado entre teoría, práctica sin clave, simulacros y revisión de errores.</p>
+                <div class="planner-box" id="study-planner">
+                    <div class="planner-controls">
+                        <label for="plan-weeks">Semanas hasta el examen
+                            <input type="number" id="plan-weeks" min="1" max="24" value="6">
+                        </label>
+                        <label for="plan-hours">Horas de estudio al día (6 días/sem)
+                            <input type="number" id="plan-hours" min="1" max="12" step="0.5" value="3">
+                        </label>
+                        <label for="plan-focus">Perfil de tu postulación
+                            <select id="plan-focus">
+                                <option value="equilibrado">Equilibrado (UNMSM, UNT, UNSAAC…)</option>
+                                <option value="ciencias">Ingenierías y Ciencias (UNI, UNAC…)</option>
+                                <option value="lectura">Lectura crítica y Letras (PUCP, Área E…)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="planner-output" id="planner-output" aria-live="polite">
+                        <p id="planner-summary"><strong>Total estimado: 108 horas</strong> distribuidas en 6 semanas (18 horas por semana).</p>
+                        <div class="planner-bars" id="planner-bars"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="plan">
+                <h2>2. Plan adaptable de seis semanas</h2>
+                <p>Cuenta hacia atrás desde la fecha confirmada en la convocatoria. Este ejemplo funciona como una secuencia: diagnóstico, estudio dirigido, práctica cronometrada y repaso. Si tienes menos tiempo, acorta los bloques; si tienes más, repite los ciclos de estudio y práctica.</p>
+                <div class="table-wrap study-plan" role="region" aria-label="Plan de estudio de seis semanas" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr><th>Etapa</th><th>Qué hacer</th><th>Qué guardar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Semana 1</strong><br>Diagnóstico</td>
+                                <td>Compara tu lista de temas con el temario. Resuelve una muestra con tiempo y condiciones razonables; usa material oficial o autorizado. Clasifica cada tema como sólido, en progreso o pendiente.</td>
+                                <td>Una lista priorizada por dominio y errores, no solo por cantidad de páginas estudiadas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semanas 2 y 3</strong><br>Base y práctica</td>
+                                <td>Estudia un bloque pequeño, revisa un ejemplo resuelto y luego intenta problemas sin mirar la solución. Mezcla temas ya estudiados con temas nuevos.</td>
+                                <td>Procedimientos que puedes explicar y ejercicios que resuelves sin ayuda.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semana 4</strong><br>Consolidación</td>
+                                <td>Retoma los temas débiles según tu registro de errores. Combina preguntas de distintas unidades y vuelve a resolver algunas que fallaste después de unos días.</td>
+                                <td>Una lista corta de dudas concretas para resolver antes del simulacro.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semana 5</strong><br>Simulacro</td>
+                                <td>Haz una práctica completa cronometrada con la duración y las reglas que indique la convocatoria, si esa información está publicada. Revisa después cada error y cada pregunta que acertaste con dudas.</td>
+                                <td>Tiempo usado por bloque, preguntas sin responder y causas de error.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semana 6</strong><br>Cierre</td>
+                                <td>Repasa el registro de errores y los temas pendientes de mayor prioridad. Reduce el material nuevo, ordena tus documentos y vuelve a confirmar hora, sede e instrucciones oficiales.</td>
+                                <td>Una lista breve de repaso y un plan logístico para el día de la prueba.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Si solo quedan una o dos semanas, conserva las partes que más información te dan: una práctica diagnóstica, bloques centrados en tus vacíos y al menos una práctica con tiempo. No intentes cubrir un temario amplio a la misma profundidad en los últimos días.</p>
+            </section>
+
+            <section id="sesion">
+                <h2>3. Estructura una sesión de estudio</h2>
+                <p>Define un objetivo que puedas comprobar, como “resolver ecuaciones de este tipo sin consultar el ejemplo”, en vez de una tarea vaga como “estudiar matemática”. Una sesión puede seguir este ciclo:</p>
+                <ol>
+                    <li><strong>Recuerda:</strong> escribe lo que ya sabes del tema antes de abrir tus apuntes.</li>
+                    <li><strong>Aprende:</strong> revisa una explicación o ejemplo y anota qué paso conecta una idea con la siguiente.</li>
+                    <li><strong>Resuelve:</strong> practica sin mirar la solución. Cuando te trabes, marca el punto exacto en que dejaste de saber cómo continuar.</li>
+                    <li><strong>Comprueba:</strong> compara tu procedimiento con la solución y registra el error o la duda para volver a ella.</li>
+                </ol>
+                <p>Para cursos con problemas, escribe los pasos y unidades; para lectura o teoría, intenta responder preguntas de memoria y luego verifica el material. Alternar el recuerdo y la comprobación ayuda a detectar lo que todavía no puedes recuperar por tu cuenta.</p>
+            </section>
+
+            <section id="errores">
+                <h2>4. Lleva un registro que te diga qué corregir</h2>
+                <p>Un puntaje por sí solo no muestra por qué fallaste. Después de cada práctica, registra unas pocas preguntas representativas y clasifica la causa. Así puedes convertir una equivocación en una tarea concreta para la próxima sesión.</p>
+                <ul class="error-grid">
+                    <li><strong>Concepto:</strong> no conocía la regla o confundí dos ideas.</li>
+                    <li><strong>Procedimiento:</strong> conocía el tema, pero omití o desordené un paso.</li>
+                    <li><strong>Lectura:</strong> pasé por alto una condición o interpreté mal la pregunta.</li>
+                    <li><strong>Tiempo:</strong> tardé demasiado, me quedé atascado o no reservé tiempo para revisar.</li>
+                </ul>
+                <p>Para cada error anota: tema, causa, explicación correcta y cuándo volverás a intentarlo. Si repites el error, cambia la tarea: busca una explicación más clara, resuelve un ejemplo guiado y luego vuelve a probar sin ayuda.</p>
+                <p>Pon a prueba este método con nuestra <a href="/practica-admision/">práctica diagnóstica de 10 preguntas</a> o en los <a href="/simulacros/">simulacros por universidad</a>.</p>
+            </section>
+
+            <section id="examen">
+                <h2>5. Confirma las reglas antes del examen</h2>
+                <p>Los documentos, objetos permitidos, horarios y sedes dependen de cada convocatoria. No asumas que las reglas de otra universidad o de un examen anterior siguen vigentes. En los días previos, entra otra vez al portal oficial y confirma:</p>
+                <ul>
+                    <li>fecha, hora de ingreso y dirección exacta de la sede;</li>
+                    <li>documento de identidad requerido y constancia o comprobante de inscripción;</li>
+                    <li>materiales permitidos y objetos que debes dejar en casa;</li>
+                    <li>canal oficial para avisos, cambios y resultados.</li>
+                </ul>
+                <p>Prepara con anticipación el traslado y deja listos los documentos. Si la universidad publica una modificación, sigue la publicación oficial y ajusta tu plan de estudio a la fecha nueva.</p>
+                <p class="callout">El cronograma de <a href="/">Exámenes Perú</a> sirve para ubicar fechas y enlaces. La convocatoria y el reglamento de la universidad son la referencia para inscribirte y rendir la prueba. Lee también <a href="/acerca-de/">cómo se presenta la información de este sitio</a>.</p>
+            </section>
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="shell footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/">
+                    <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40" loading="lazy">
+                    <span class="brand-text">
+                        <span class="brand-name">Exámenes Perú</span>
+                        <span class="brand-tagline">Portal independiente · PSY Team</span>
+                    </span>
+                </a>
+                <p>Calendario verificado de admisión universitaria en el Perú, puntajes históricos, guías detalladas por universidad y simulacros gratuitos con soluciones explicadas.</p>
+                <a class="footer-contact-pill" href="mailto:alfredbazan6@gmail.com">✉ alfredbazan6@gmail.com</a>
             </div>
-            <p>Si solo quedan una o dos semanas, conserva las partes que más información te dan: una práctica diagnóstica, bloques centrados en tus vacíos y al menos una práctica con tiempo. No intentes cubrir un temario amplio a la misma profundidad en los últimos días.</p>
-        </section>
+            <div class="footer-col">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="/#calendario">Calendario de convocatorias</a></li>
+                    <li><a href="/calendario/diciembre-2026/">Agenda de diciembre 2026</a></li>
+                    <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
+                    <li><a href="/historial/">Historial de admisión</a></li>
+                    <li><a href="/noticias/">Noticias de admisión</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Guías por universidad</h3>
+                <ul>
+                    <li><a href="/san-marcos/">UNMSM · San Marcos</a></li>
+                    <li><a href="/uni/">UNI · Ingeniería</a></li>
+                    <li><a href="/unac/">UNAC · Callao</a></li>
+                    <li><a href="/unsaac/">UNSAAC · Cusco</a></li>
+                    <li><a href="/unt/">UNT · Trujillo</a></li>
+                    <li><a href="/unsa/">UNSA · Arequipa</a></li>
+                    <li><a href="/uncp/">UNCP · Huancayo</a></li>
+                    <li><a href="/unc/">UNC · Cajamarca</a></li>
+                    <li><a href="/pucp/">PUCP · Católica</a></li>
+                    <li><a href="/unap/">UNAP · Iquitos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Preparación y sitio</h3>
+                <ul>
+                    <li><a href="/acceso/">Crear cuenta / Ingresar</a></li>
+                    <li><a href="/mi-cuenta/#mapa">Mapa de universidades y carreras</a></li>
+                    <li><a href="/simulacros/">Simulacros por universidad</a></li>
+                    <li><a href="/practica-admision/">Prueba diagnóstica (10 preguntas)</a></li>
+                    <li><a href="/guia-preparacion-examen-admision-peru/">Guía y plan de 6 semanas</a></li>
+                    <li><a href="/acerca-de/">Fuentes y metodología</a></li>
+                    <li><a href="/contacto/">Contacto y correcciones</a></li>
+                    <li><a href="/privacidad/">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="shell footer-bottom">
+            <p>© 2026 Exámenes Perú · PSY Team. Proyecto informativo independiente; no gestionamos inscripciones ni pagos universitarios.</p>
+            <div class="footer-legal">
+                <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a>
+                <a href="/acerca-de/">Metodología</a>
+                <a href="/privacidad/">Privacidad</a>
+                <a href="/contacto/">Contacto</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+    (() => {
+        const weeksInput = document.getElementById('plan-weeks');
+        const hoursInput = document.getElementById('plan-hours');
+        const focusSelect = document.getElementById('plan-focus');
+        const summary = document.getElementById('planner-summary');
+        const bars = document.getElementById('planner-bars');
+        if (!weeksInput || !hoursInput || !focusSelect) return;
 
-        <section id="sesion">
-            <h2>3. Estructura una sesión de estudio</h2>
-            <p>Define un objetivo que puedas comprobar, como “resolver ecuaciones de este tipo sin consultar el ejemplo”, en vez de una tarea vaga como “estudiar matemática”. Una sesión puede seguir este ciclo:</p>
-            <ol>
-                <li><strong>Recuerda:</strong> escribe lo que ya sabes del tema antes de abrir tus apuntes.</li>
-                <li><strong>Aprende:</strong> revisa una explicación o ejemplo y anota qué paso conecta una idea con la siguiente.</li>
-                <li><strong>Resuelve:</strong> practica sin mirar la solución. Cuando te trabes, marca el punto exacto en que dejaste de saber cómo continuar.</li>
-                <li><strong>Comprueba:</strong> compara tu procedimiento con la solución y registra el error o la duda para volver a ella.</li>
-            </ol>
-            <p>Para cursos con problemas, escribe los pasos y unidades; para lectura o teoría, intenta responder preguntas de memoria y luego verifica el material. Alternar el recuerdo y la comprobación ayuda a detectar lo que todavía no puedes recuperar por tu cuenta.</p>
-        </section>
+        const splits = {
+            equilibrado: [
+                ['Teoría dirigida y notas', 30],
+                ['Ejercicios sin ver la clave', 35],
+                ['Simulacros con tiempo', 20],
+                ['Registro y corrección de errores', 15],
+            ],
+            ciencias: [
+                ['Teoría y fórmulas clave', 25],
+                ['Resolución de problemas (Mate/Física/Quím)', 45],
+                ['Simulacros cronometrados', 15],
+                ['Revisión de fallos de procedimiento', 15],
+            ],
+            lectura: [
+                ['Lectura activa y síntesis', 30],
+                ['Comprensión, lógica y redacción', 35],
+                ['Prácticas cronometradas', 20],
+                ['Análisis de errores de lectura', 15],
+            ],
+        };
 
-        <section id="errores">
-            <h2>4. Lleva un registro que te diga qué corregir</h2>
-            <p>Un puntaje por sí solo no muestra por qué fallaste. Después de cada práctica, registra unas pocas preguntas representativas y clasifica la causa. Así puedes convertir una equivocación en una tarea concreta para la próxima sesión.</p>
-            <ul class="error-grid">
-                <li><strong>Concepto:</strong> no conocía la regla o confundí dos ideas.</li>
-                <li><strong>Procedimiento:</strong> conocía el tema, pero omití o desordené un paso.</li>
-                <li><strong>Lectura:</strong> pasé por alto una condición o interpreté mal la pregunta.</li>
-                <li><strong>Tiempo:</strong> tardé demasiado, me quedé atascado o no reservé tiempo para revisar.</li>
-            </ul>
-            <p>Para cada error anota: tema, causa, explicación correcta y cuándo volverás a intentarlo. Si repites el error, cambia la tarea: busca una explicación más clara, resuelve un ejemplo guiado y luego vuelve a probar sin ayuda.</p>
-            <p>Pon a prueba este método con un <a href="/practica-admision/">ejercicio de razonamiento de nuestra práctica de admisión</a>. Compara tu procedimiento con la solución explicada y anota qué revisar antes del siguiente intento.</p>
-        </section>
+        function render() {
+            const w = Math.max(1, Math.min(24, Number(weeksInput.value) || 6));
+            const h = Math.max(1, Math.min(12, Number(hoursInput.value) || 3));
+            const weekly = Math.round(h * 6 * 10) / 10;
+            const total = Math.round(weekly * w * 10) / 10;
+            const rows = splits[focusSelect.value] || splits.equilibrado;
+            summary.innerHTML = `<strong>Total estimado: ${total} horas</strong> en ${w} ${w === 1 ? 'semana' : 'semanas'} (${weekly} horas/semana estudiando 6 días y descansando 1).`;
+            bars.innerHTML = rows.map(([label, pct]) => {
+                const hrs = Math.round((total * pct / 100) * 10) / 10;
+                return `<div class="planner-row"><span>${label}</span><div class="planner-track"><div class="planner-fill" style="width:${pct}%"></div></div><strong>${hrs} h (${pct} %)</strong></div>`;
+            }).join('');
+        }
 
-        <section id="examen">
-            <h2>5. Confirma las reglas antes del examen</h2>
-            <p>Los documentos, objetos permitidos, horarios y sedes dependen de cada convocatoria. No asumas que las reglas de otra universidad o de un examen anterior siguen vigentes. En los días previos, entra otra vez al portal oficial y confirma:</p>
-            <ul>
-                <li>fecha, hora de ingreso y dirección exacta de la sede;</li>
-                <li>documento de identidad requerido y constancia o comprobante de inscripción;</li>
-                <li>materiales permitidos y objetos que debes dejar en casa;</li>
-                <li>canal oficial para avisos, cambios y resultados.</li>
-            </ul>
-            <p>Prepara con anticipación el traslado y deja listos los documentos. Si la universidad publica una modificación, sigue la publicación oficial y ajusta tu plan de estudio a la fecha nueva.</p>
-            <p class="callout">El cronograma de <a href="/">Exámenes Perú</a> sirve para ubicar fechas y enlaces. La convocatoria y el reglamento de la universidad son la referencia para inscribirte y rendir la prueba. Lee también <a href="/acerca-de/">cómo se presenta la información de este sitio</a>.</p>
-        </section>
-    </main>
-</div>
-<footer class="editorial-footer">
-    <div class="editorial-shell">
-        <nav aria-label="Enlaces del sitio">
-            <a href="/">Cronograma</a>
-            <a href="/practica-admision/">Práctica de admisión</a>
-            <a href="/acerca-de/">Acerca de Exámenes Perú</a>
-            <a href="/privacidad/">Privacidad</a>
-        </nav>
-        © 2026 PSY Team
-    </div>
-</footer>
+        weeksInput.addEventListener('input', render);
+        hoursInput.addEventListener('input', render);
+        focusSelect.addEventListener('change', render);
+        render();
+    })();
+    </script>
 </body>
 </html>

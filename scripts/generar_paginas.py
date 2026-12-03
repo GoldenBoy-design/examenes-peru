@@ -1,4 +1,4 @@
-"""Genera los historiales, simulacros, noticias y el sitemap público."""
+"""Genera los historiales, guías universitarias, simulacros, noticias y el sitemap público."""
 
 import json
 from collections import defaultdict
@@ -6,16 +6,22 @@ from datetime import date
 from html import escape
 from xml.etree import ElementTree as ET
 
+from componentes import (
+    ADSENSE, ANALYTICS, DOMINIO, FAVICONS_HTML, FONTS_HTML,
+    GUIAS_DESTACADAS, HISTORIALES_PROPIOS, render_footer, render_header,
+)
 from generar_html import (
-    RAIZ, ahora_lima, cargar_historial, cargar_noticias, cargar_padron, cargar_simulacros,
-    enlace_oficial, fecha_html, foto_noticia, imagen_noticia, logo_html, ruta_noticia,
+    MESES, RAIZ, ahora_lima, cargar_historial, cargar_noticias, cargar_padron,
+    cargar_simulacros, enlace_oficial, fecha_html, foto_noticia, imagen_noticia,
+    logo_html, ruta_noticia,
 )
 
-DOMINIO = "https://examenesperu.netlify.app"
 RUTA_DICIEMBRE = "/calendario/diciembre-2026/"
 RUTAS = (
     "/",
+    "/acceso/",
     "/acerca-de/",
+    "/contacto/",
     RUTA_DICIEMBRE,
     "/guia-preparacion-examen-admision-peru/",
     "/historial/",
@@ -28,7 +34,15 @@ RUTAS = (
 
 def guardar_pagina(ruta: str, plantilla: str, campos: dict):
     html = (RAIZ / "templates" / plantilla).read_text(encoding="utf-8")
-    for nombre, valor in campos.items():
+    comunes = {
+        "ADSENSE": ADSENSE,
+        "ANALYTICS": ANALYTICS,
+        "FAVICONS": FAVICONS_HTML,
+        "FONTS": FONTS_HTML,
+        "FOOTER": render_footer(),
+    }
+    combinados = {**comunes, **campos}
+    for nombre, valor in combinados.items():
         html = html.replace("{{" + nombre + "}}", str(valor))
     carpeta = RAIZ / ruta.strip("/")
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -62,6 +76,11 @@ def tarjeta_archivo(universidad: dict, ciclos: list) -> str:
         for ciclo in ciclos
     )
     portal = enlace_oficial(universidad["portal"], universidad["etiqueta"], siglas)
+    guia = HISTORIALES_PROPIOS.get(universidad["id"])
+    enlace_guia = (
+        f' · <a href="{escape(guia)}"><strong>Abrir guía completa de {escape(siglas)} →</strong></a>'
+        if guia else ""
+    )
     total = f"{len(ciclos)} ciclos" if len(ciclos) > 1 else "1 ciclo o archivo"
     return f'''
                     <details class="archive-item" id="{escape(universidad["id"])}">
@@ -73,23 +92,24 @@ def tarjeta_archivo(universidad: dict, ciclos: list) -> str:
                             <span class="archive-toggle" aria-hidden="true"></span>
                         </summary>
                         <div class="archive-panel">{periodos}
-                            <p class="archive-source">{portal}</p>
+                            <p class="archive-source">{portal}{enlace_guia}</p>
                         </div>
                     </details>'''
 
 
-def ficha_ciclo_marcos(ciclo: dict, primero: bool) -> str:
+def ficha_ciclo(ciclo: dict, siglas: str, primero: bool) -> str:
     jornadas = len(ciclo["jornadas"])
-    total = f"{jornadas} jornadas" if jornadas > 1 else "1 jornada"
+    total = f"{jornadas} jornadas" if jornadas > 1 else ("1 jornada" if jornadas == 1 else "Archivo oficial")
     abierto = " open" if primero else ""
+    slug_id = escape(ciclo["periodo"].lower().replace(" ", "-").replace("·", "").strip("-"))
     return f'''
-                        <details class="archive-item" id="ciclo-{escape(ciclo["periodo"].lower())}"{abierto}>
+                        <details class="archive-item" id="ciclo-{slug_id}"{abierto}>
                             <summary class="archive-summary">
                                 <span class="archive-identity"><strong>Admisión {escape(ciclo["periodo"])}</strong></span>
                                 <span class="archive-period-count">{total}</span>
                                 <span class="archive-toggle" aria-hidden="true"></span>
                             </summary>
-                            <div class="archive-panel">{contenido_ciclo(ciclo, "UNMSM")}
+                            <div class="archive-panel">{contenido_ciclo(ciclo, siglas)}
                             </div>
                         </details>'''
 
@@ -109,6 +129,22 @@ def fila_puntajes(escuela: dict) -> str:
     )
 
 
+def tarjetas_destacadas_historial() -> str:
+    tarjetas = []
+    for guia in GUIAS_DESTACADAS:
+        extra = ""
+        if guia["id"] == "unmsm":
+            extra = " archive-feature--marcos"
+        elif guia["id"] == "uni":
+            extra = " archive-feature--uni"
+        tarjetas.append(f'''                    <a class="archive-feature{extra}" href="{escape(guia['ruta'])}">
+                        <img src="/logos/{escape(guia['id'])}.png" alt="" width="58" height="58" loading="lazy">
+                        <div><h3>{escape(guia['siglas'])}</h3><p>{escape(guia['resumen'])}</p></div>
+                        <span aria-hidden="true">→</span>
+                    </a>''')
+    return "\n".join(tarjetas)
+
+
 def generar_historiales():
     padron = cargar_padron()
     historial = cargar_historial()
@@ -118,6 +154,8 @@ def generar_historiales():
         if universidad["id"] in historial and universidad["id"] != "unmsm"
     ]
     guardar_pagina("/historial/", "historial.template.html", {
+        "HEADER": render_header(activa="historial"),
+        "GUIAS_DESTACADAS": tarjetas_destacadas_historial(),
         "ARCHIVOS": "\n".join(tarjeta_archivo(universidad, ciclos) for universidad, ciclos in archivos),
         "CANTIDAD_ARCHIVOS": len(archivos),
     })
@@ -126,7 +164,8 @@ def generar_historiales():
     escuelas = datos["escuelas"]
     ejemplo = {escuela["escuela"]: escuela for escuela in escuelas}
     guardar_pagina("/san-marcos/", "san-marcos.template.html", {
-        "CONVOCATORIAS": "\n".join(ficha_ciclo_marcos(ciclo, i == 0) for i, ciclo in enumerate(historial["unmsm"])),
+        "HEADER": render_header(activa="universidades"),
+        "CONVOCATORIAS": "\n".join(ficha_ciclo(ciclo, "UNMSM", i == 0) for i, ciclo in enumerate(historial["unmsm"])),
         "CICLO": escape(datos["ciclo"]),
         "ESCUELAS": len(escuelas),
         "PUNTAJES": format(sum(escuela["puntajes"] for escuela in escuelas), ",").replace(",", "&nbsp;"),
@@ -140,6 +179,267 @@ def generar_historiales():
         "FUENTE_PUNTAJES": escape(datos["fuente"]),
         "REVISION_PUNTAJES": fecha_html(datos["revision"]),
     })
+
+
+def generar_fichas_universidades(hoy=None) -> tuple:
+    """Genera páginas detalladas tipo San Marcos para 8 universidades principales adicionales."""
+    hoy = hoy or ahora_lima().date().isoformat()
+    fichas = json.loads((RAIZ / "data/fichas-universidades.json").read_text(encoding="utf-8"))
+    instituciones = {u["id"]: u for u in cargar_padron()["universidades"]}
+    calendario = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
+    historial = cargar_historial()
+    noticias = cargar_noticias()
+    simulacros = cargar_simulacros()
+    mapa_guias = {g["ruta"].strip("/"): g for g in GUIAS_DESTACADAS}
+
+    rutas = []
+    for ficha in fichas:
+        uid = ficha["id"]
+        inst = instituciones[uid]
+        slug = ficha["slug"]
+        ruta = f"/{slug}/"
+        rutas.append(ruta)
+        siglas = inst["siglas"]
+        nombre = inst["nombre"]
+        tipo = "Universidad Nacional" if inst["tipo"] == "publica" else "Universidad Privada"
+
+        eventos_uni = sorted(
+            [e for e in calendario["eventos"] if e["institucion"] == uid],
+            key=lambda e: e["fecha"],
+        )
+        proximos = [e for e in eventos_uni if e["fecha"] >= hoy]
+        pasados = [e for e in eventos_uni if e["fecha"] < hoy]
+
+        if proximos:
+            f_prox = date.fromisoformat(proximos[0]["fecha"])
+            proxima_fecha = f"{f_prox.day} {MESES[f_prox.month - 1][:3]}. {f_prox.year}"
+            proxima_nota = proximos[0]["proceso"][:48] + ("…" if len(proximos[0]["proceso"]) > 48 else "")
+        elif pasados:
+            f_ult = date.fromisoformat(pasados[-1]["fecha"])
+            proxima_fecha = f"Último: {f_ult.day} {MESES[f_ult.month - 1][:3]}. {f_ult.year}"
+            proxima_nota = "Consulta nueva convocatoria oficial"
+        else:
+            proxima_fecha = "Según convocatoria"
+            proxima_nota = "Ver portal oficial de admisión"
+
+        def render_eventos_cards(lista, es_pasado=False):
+            tarjetas = []
+            for ev in lista:
+                f = date.fromisoformat(ev["fecha"])
+                mes = MESES[f.month - 1]
+                insc = ev.get("inscripcion", {})
+                ini, fin = insc.get("inicio"), insc.get("fin")
+                if ini and fin:
+                    plazo = f"Inscripción: del {fecha_html(ini)} al {fecha_html(fin)}."
+                elif fin:
+                    plazo = f"Inscripción: hasta el {fecha_html(fin)}."
+                else:
+                    plazo = "Consulta el plazo de inscripción en la convocatoria oficial."
+                estado = "Fecha pasada" if es_pasado else (
+                    "Inscripción abierta" if (fin and fin >= hoy and (not ini or ini <= hoy)) else
+                    ("Inscripción próxima" if (ini and ini > hoy) else "Programado")
+                )
+                clase_badge = "uni-event-badge is-closed" if (es_pasado or (fin and fin < hoy)) else "uni-event-badge"
+                nota = f'<p class="uni-event-meta">{escape(ev["nota"])}</p>' if ev.get("nota") else ""
+                resultados_html = (
+                    " · " + enlace_oficial(ev["resultados"], "Ver resultados", siglas)
+                    if ev.get("resultados") else ""
+                )
+                tarjetas.append(f'''                        <li class="uni-event-card">
+                            <div class="uni-event-date">
+                                <time datetime="{f.isoformat()}"><strong>{f.day}</strong><span>{mes} {f.year}</span></time>
+                            </div>
+                            <div class="uni-event-body">
+                                <h3>{escape(ev["proceso"])}</h3>
+                                <p class="uni-event-meta"><span class="{clase_badge}">{estado}</span> {plazo}</p>
+                                {nota}
+                                <p>{enlace_oficial(ev["fuente"], "Ver convocatoria oficial", siglas)}{resultados_html}</p>
+                            </div>
+                        </li>''')
+            return "\n".join(tarjetas)
+
+        bloques_fechas = []
+        if proximos:
+            bloques_fechas.append(f'                    <ul class="uni-events">\n{render_eventos_cards(proximos, False)}\n                    </ul>')
+        if pasados:
+            if proximos:
+                bloques_fechas.append(
+                    f'                    <details class="calendar-archive"><summary>Ver fechas pasadas registradas de {escape(siglas)}</summary>'
+                    f'<ul class="uni-events">\n{render_eventos_cards(list(reversed(pasados)), True)}\n</ul></details>'
+                )
+            else:
+                bloques_fechas.append(
+                    f'                    <p class="notice">No hay nuevas fechas futuras publicadas al momento de la última revisión. Estas son las jornadas más recientes verificadas de {escape(siglas)}:</p>'
+                    f'                    <ul class="uni-events">\n{render_eventos_cards(list(reversed(pasados)), True)}\n                    </ul>'
+                )
+        if not bloques_fechas:
+            bloques_fechas.append(
+                f'                    <p class="notice">Aún no se ha publicado una nueva fecha oficial para el siguiente ciclo de {escape(siglas)}. '
+                f'Revisa el historial verificado más abajo y el <a href="{escape(inst["portal"])}" target="_blank" rel="noopener noreferrer">{escape(inst["etiqueta"].lower())}</a>.</p>'
+            )
+
+        ciclos = historial.get(uid, [])
+        if ciclos:
+            toc_historial = '                <a href="#historial">Historial y documentos</a>'
+            ciclos_html = "\n".join(ficha_ciclo(c, siglas, i == 0) for i, c in enumerate(ciclos))
+            seccion_historial = f'''                <section id="historial" aria-labelledby="historial-title">
+                    <h2 id="historial-title">Historial de ciclos y documentos oficiales</h2>
+                    <p>Revisa cómo organizó {escape(siglas)} sus convocatorias anteriores junto con enlaces directos a cronogramas, reglamentos, temarios o resultados.</p>
+                    <div class="marcos-intakes">
+{ciclos_html}
+                    </div>
+                </section>'''
+        else:
+            toc_historial = ""
+            seccion_historial = ""
+
+        modalidades_html = "\n".join(
+            f'''                        <article class="info-card">
+                            <h3>{escape(item["titulo"])}</h3>
+                            <p>{escape(item["texto"])}</p>
+                        </article>'''
+            for item in ficha["enfoque_modalidades"]
+        )
+
+        ejercicios_html = "\n".join(
+            f'''                    <div class="study-note">
+                        <h3>{escape(ej["tema"])}</h3>
+                        <p>{escape(ej["enunciado"])}</p>
+                        <details>
+                            <summary>Ver solución paso a paso</summary>
+                            <ol>{"".join(f"<li>{escape(paso)}</li>" for paso in ej["pasos"])}</ol>
+                        </details>
+                    </div>'''
+            for ej in ficha["ejercicios"]
+        )
+
+        sim_slug = ficha.get("simulacro_slug")
+        if sim_slug and sim_slug in simulacros:
+            sim = simulacros[sim_slug]
+            cant = sum(len(b["preguntas"]) for b in sim["bloques"])
+            boton_sim_hero = f'                    <a class="hero-btn hero-btn--ghost" href="/simulacros/{escape(sim_slug)}/">Simulacro {escape(siglas)} ({cant} preguntas) →</a>'
+            bloque_sim = (
+                f'                    <p class="callout"><strong>Sigue practicando:</strong> resuelve el '
+                f'<a href="/simulacros/{escape(sim_slug)}/">{escape(sim.get("titulo", "Simulacro " + siglas))}</a> '
+                f'({cant} preguntas originales con cronómetro, corrección automática y explicaciones por bloque).</p>'
+            )
+            kpi_rec = f"Simulacro + {len(ficha['ejercicios'])} ejercicios"
+            kpi_rec_sub = f"{cant} preguntas con corrección"
+        else:
+            boton_sim_hero = '                    <a class="hero-btn hero-btn--ghost" href="/practica-admision/">Prueba diagnóstica gratis →</a>'
+            bloque_sim = (
+                '                    <p class="callout"><strong>Continúa entrenando:</strong> pon a prueba tu nivel en nuestra '
+                '<a href="/practica-admision/">prueba diagnóstica de 10 preguntas</a> o explora los '
+                '<a href="/simulacros/">simulacros completos por universidad</a>.</p>'
+            )
+            kpi_rec = f"{len(ficha['ejercicios'])} ejercicios + guía"
+            kpi_rec_sub = f"{len(ciclos)} ciclo(s) en archivo" if ciclos else "Práctica diagnóstica disponible"
+
+        checklist_html = "\n".join(f"                        <li>{escape(paso)}</li>" for paso in ficha["checklist"])
+
+        noticias_uni = [n for n in noticias if n["institucion"] == uid]
+        if noticias_uni:
+            items_not = "\n".join(
+                f'                        <li><strong><a href="{escape(ruta_noticia(n))}">{escape(n["titulo"])}</a></strong><br>{escape(n["resumen"])}</li>'
+                for n in noticias_uni
+            )
+            seccion_noticias = f'''                <section id="noticias" aria-labelledby="noticias-uni-title">
+                    <h2 id="noticias-uni-title">Noticias y análisis de {escape(siglas)}</h2>
+                    <ul class="links">
+{items_not}
+                    </ul>
+                </section>'''
+        else:
+            seccion_noticias = ""
+
+        faqs_html = "\n".join(
+            f'''                        <details class="faq-item">
+                            <summary>{escape(f_item["pregunta"])}</summary>
+                            <p>{escape(f_item["respuesta"])}</p>
+                        </details>'''
+            for f_item in ficha["preguntas_frecuentes"]
+        )
+
+        relacionadas_html = "\n".join(
+            f'''                        <li><a href="{escape(mapa_guias[rel]["ruta"])}"><img src="/logos/{escape(mapa_guias[rel]["id"])}.png" alt="" width="34" height="34" loading="lazy"><span>{escape(mapa_guias[rel]["siglas"])}<small>{escape(mapa_guias[rel]["ciudad"])}</small></span></a></li>'''
+            for rel in ficha["relacionadas"]
+            if rel in mapa_guias
+        )
+
+        # Structured data (WebPage + BreadcrumbList + FAQPage)
+        schema_graph = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebPage",
+                    "name": ficha["titulo_busqueda"],
+                    "description": ficha["descripcion"],
+                    "url": DOMINIO + ruta,
+                    "inLanguage": "es-PE",
+                    "publisher": {"@type": "Organization", "name": "Exámenes Perú", "url": DOMINIO + "/"},
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": DOMINIO + "/"},
+                        {"@type": "ListItem", "position": 2, "name": "Universidades", "item": DOMINIO + "/historial/"},
+                        {"@type": "ListItem", "position": 3, "name": siglas, "item": DOMINIO + ruta},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": faq["pregunta"],
+                            "acceptedAnswer": {"@type": "Answer", "text": faq["respuesta"]},
+                        }
+                        for faq in ficha["preguntas_frecuentes"]
+                    ],
+                },
+            ],
+        }
+        json_ld = (
+            '    <script type="application/ld+json">'
+            + json.dumps(schema_graph, ensure_ascii=False).replace("<", "\\u003c")
+            + "</script>"
+        )
+
+        guardar_pagina(ruta, "ficha-universidad.template.html", {
+            "HEADER": render_header(activa="universidades"),
+            "TITULO_BUSQUEDA": escape(ficha["titulo_busqueda"]),
+            "DESCRIPCION": escape(ficha["descripcion"]),
+            "CANONICAL": DOMINIO + ruta,
+            "JSON_LD": json_ld,
+            "ID": escape(uid),
+            "SIGLAS": escape(siglas),
+            "NOMBRE_COMPLETO": escape(nombre),
+            "SEDE": escape(inst["sede"]),
+            "DEPARTAMENTO": escape(inst["departamento"]),
+            "TIPO": tipo,
+            "TITULO_H1": escape(ficha["titulo_h1"]),
+            "BAJADA": escape(ficha["bajada"]),
+            "PORTAL_OFICIAL": escape(inst["portal"]),
+            "ETIQUETA_PORTAL": escape(inst["etiqueta"]),
+            "LICENCIA_SUNEDU": escape(inst["licencia"]),
+            "BOTON_SIMULACRO_HERO": boton_sim_hero,
+            "PROXIMA_FECHA": escape(proxima_fecha),
+            "PROXIMA_NOTA": escape(proxima_nota),
+            "KPI_RECURSOS": escape(kpi_rec),
+            "KPI_RECURSOS_SUB": escape(kpi_rec_sub),
+            "TOC_HISTORIAL": toc_historial,
+            "BLOQUE_FECHAS": "\n".join(bloques_fechas),
+            "SECCION_HISTORIAL": seccion_historial,
+            "TARJETAS_MODALIDADES": modalidades_html,
+            "EJERCICIOS": ejercicios_html,
+            "BLOQUE_SIMULACRO": bloque_sim,
+            "CHECKLIST": checklist_html,
+            "SECCION_NOTICIAS": seccion_noticias,
+            "FAQS": faqs_html,
+            "RELACIONADAS": relacionadas_html,
+        })
+    print(f"Generadas {len(rutas)} guías universitarias detalladas.")
+    return tuple(rutas)
 
 
 def material_pregunta(pregunta: dict) -> str:
@@ -203,7 +503,7 @@ def preguntas_para_revision(preguntas: list) -> str:
                 </details>'''
 
 
-def contenido_simulacro(simulacro: dict, siglas: str) -> str:
+def contenido_simulacro(simulacro: dict, siglas: str, institucion_id: str) -> str:
     numero = 1
     secciones = []
     resultados = []
@@ -235,11 +535,13 @@ def contenido_simulacro(simulacro: dict, siglas: str) -> str:
         instrucciones = f'''
                 <p><strong>Práctica original.</strong> {numero - 1} ejercicios y soluciones de Exámenes Perú. Tiempo sugerido de {simulacro["minutos"]} minutos.</p>'''
     fuente = enlace_oficial(simulacro["fuente"], "Portal de referencia para el proceso de admisión", siglas)
+    guia = HISTORIALES_PROPIOS.get(institucion_id)
+    enlace_guia = f' · <a href="{escape(guia)}">Ver guía completa de {escape(siglas)}</a>' if guia else ""
     return f'''
             <section aria-labelledby="instrucciones">
                 <h2 id="instrucciones">{escape(simulacro["enfoque"])}</h2>
 {instrucciones}
-                <p>Marca una alternativa por pregunta. Al terminar, compara tus aciertos por bloque y abre las soluciones para repasar el procedimiento.</p>
+                <p>Marca una alternativa por pregunta. Usa el cronómetro opcional si deseas entrenar con presión de tiempo y pulsa <strong>Corregir simulacro</strong> para revisar tus resultados por tema.</p>
                 <nav class="simulacro-secciones" aria-label="Secciones del simulacro">
                     {" ".join(enlaces_secciones)} <a href="#revision">Revisar respuestas</a>
                 </nav>
@@ -255,7 +557,7 @@ def contenido_simulacro(simulacro: dict, siglas: str) -> str:
                 </div>
 {preguntas_para_revision(simulacro.get("revision", []))}
                 <p>{fuente}</p>
-                <p><a href="/simulacros/">Ver los simulacros de otras universidades</a></p>
+                <p><a href="/simulacros/">Ver los simulacros de otras universidades</a>{enlace_guia}</p>
             </section>'''
 
 
@@ -265,40 +567,87 @@ def generar_simulacros() -> tuple:
     tarjetas = {}
     simulacros = cargar_simulacros()
     for codigo, simulacro in sorted(simulacros.items(), key=lambda entrada: entrada[1].get("institucion", entrada[0])):
-        institucion = instituciones[simulacro.get("institucion", codigo)]
+        inst_id = simulacro.get("institucion", codigo)
+        institucion = instituciones[inst_id]
         ruta = f"/simulacros/{codigo}/"
         rutas.append(ruta)
         titulo = simulacro.get("titulo", f'Simulacro de admisión {institucion["siglas"]}')
         enfoque = escape(simulacro["enfoque"])
         nombre = escape(institucion["nombre"])
+        minutos = simulacro.get("minutos", 20)
         if simulacro.get("formato") == "cuadernillo":
             descripcion = f"{nombre} · Cuadernillo digitalizado con alternativas, corrección y soluciones explicadas."
         else:
-            descripcion = f"{nombre} · Práctica original con corrección y soluciones explicadas."
+            descripcion = f"{nombre} · Práctica original con corrección automática y soluciones explicadas."
         tipo = "Selección histórica" if simulacro.get("formato") == "cuadernillo" else "Práctica original"
         cantidad = sum(len(bloque["preguntas"]) for bloque in simulacro["bloques"])
-        tarjeta = f'<li><strong><a href="{ruta}">{escape(titulo)}</a></strong><br>{tipo} · {cantidad} preguntas<br>{enfoque}</li>'
+        tarjeta = f'''                        <li class="sim-item">
+                            <a href="{ruta}">{escape(titulo)}</a>
+                            <div class="sim-item-meta">
+                                <span class="sim-pill">{cantidad} preguntas</span>
+                                <span>{minutos} min sugeridos</span>
+                                <span>{tipo}</span>
+                            </div>
+                            <p class="sim-item-enfoque">{enfoque}</p>
+                        </li>'''
         tarjetas.setdefault(institucion["id"], []).append(tarjeta)
         guardar_pagina(ruta, "simulacros.template.html", {
+            "HEADER": render_header(activa="simulacros"),
             "TITULO": escape(titulo),
             "TITULO_BUSQUEDA": escape(titulo + " | Preguntas resueltas"),
             "CANONICAL": DOMINIO + ruta,
             "DESCRIPCION": descripcion,
             "SCRIPT": '    <script src="/practica-admision/practica.js" defer></script>',
+            "MAIN_CLASE": "",
+            "DATA_MINUTOS": f' data-minutos="{minutos}"',
             "MIGAS": f'<a href="/">Inicio</a> / <a href="/simulacros/">Simulacros</a> / {escape(institucion["siglas"])}',
-            "CONTENIDO": contenido_simulacro(simulacro, institucion["siglas"]),
+            "CONTENIDO": contenido_simulacro(simulacro, institucion["siglas"], inst_id),
         })
-    catalogo = "\n".join(
-        f'            <section id="institucion-{codigo}"><h2>{escape(instituciones[codigo]["nombre"])}</h2>'
-        f'<ul class="links">{"".join(fichas)}</ul></section>'
-        for codigo, fichas in tarjetas.items()
-    )
+
+    tarjetas_uni = []
+    for codigo, fichas in tarjetas.items():
+        inst = instituciones[codigo]
+        guia = HISTORIALES_PROPIOS.get(codigo)
+        extra = " sim-uni-card--featured" if codigo in ("unmsm", "uni") else ""
+        pie = (
+            f'<div class="sim-uni-footer"><a href="{escape(guia)}">Ver guía completa de {escape(inst["siglas"])} →</a></div>'
+            if guia else ""
+        )
+        tarjetas_uni.append(f'''                <article class="sim-uni-card{extra}" id="institucion-{codigo}">
+                    <div class="sim-uni-head">
+                        <img src="/logos/{escape(codigo)}.png" alt="" width="52" height="52" loading="lazy">
+                        <div>
+                            <h2>{escape(inst["nombre"])}</h2>
+                            <p>{escape(inst["siglas"])} · {escape(inst["sede"])}</p>
+                        </div>
+                    </div>
+                    <ul class="sim-list">
+{"".join(fichas)}
+                    </ul>
+                    {pie}
+                </article>''')
+
+    catalogo = f'''            <section aria-labelledby="catalogo-title">
+                <h2 id="catalogo-title">Elige tu universidad y empieza a practicar</h2>
+                <p>Todas las prácticas son gratuitas, incluyen cronómetro opcional, corrección inmediata por área y explicaciones paso a paso elaboradas por Exámenes Perú.</p>
+                <div class="sim-catalog-grid">
+{"".join(tarjetas_uni)}
+                </div>
+            </section>
+            <section aria-labelledby="diagnostico-title">
+                <h2 id="diagnostico-title">¿Aún no eliges universidad?</h2>
+                <p>Empieza con nuestra <a href="/practica-admision/">prueba diagnóstica general de 10 preguntas</a> (razonamiento matemático, lógica y comprensión lectora) y organiza tu repaso con la <a href="/guia-preparacion-examen-admision-peru/">guía de estudio de 6 semanas</a>.</p>
+            </section>'''
+
     guardar_pagina(rutas[0], "simulacros.template.html", {
+        "HEADER": render_header(activa="simulacros"),
         "TITULO": "Simulacros de admisión por universidad",
-        "TITULO_BUSQUEDA": "Simulacros de admisión resueltos | UNI, San Marcos y más",
+        "TITULO_BUSQUEDA": "Simulacros de admisión resueltos | UNI, San Marcos, UNAC y UNC",
         "CANONICAL": DOMINIO + rutas[0],
-        "DESCRIPCION": "Practica para la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios de Exámenes Perú y revisa tus resultados por tema.",
+        "DESCRIPCION": "Practica para la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios de Exámenes Perú con cronómetro y revisa tus resultados por tema.",
         "SCRIPT": "",
+        "MAIN_CLASE": " editorial-main--wide",
+        "DATA_MINUTOS": "",
         "MIGAS": '<a href="/">Inicio</a> / Simulacros',
         "CONTENIDO": catalogo,
     })
@@ -330,7 +679,8 @@ def generar_noticias(hoy=None) -> tuple:
     rutas, proximas, anteriores = [ruta_indice], [], []
     noticias.sort(key=lambda item: (item["fecha_examen"] < hoy, item.get("primera_jornada", item["fecha_examen"])))
     for noticia in noticias:
-        institucion = instituciones[noticia["institucion"]]
+        inst_id = noticia["institucion"]
+        institucion = instituciones[inst_id]
         siglas = escape(institucion["siglas"])
         ruta = ruta_noticia(noticia)
         rutas.append(ruta)
@@ -380,6 +730,11 @@ def generar_noticias(hoy=None) -> tuple:
         guia = ""
         if noticia["fecha_examen"].startswith("2026-12-"):
             guia = f'                    <p><a href="{RUTA_DICIEMBRE}">Comparar los exámenes de diciembre de 2026</a></p>'
+        ruta_uni = HISTORIALES_PROPIOS.get(inst_id)
+        cta_uni = (
+            f'                    <a class="news-uni-callout" href="{escape(ruta_uni)}">Ver guía completa de {siglas} →</a>'
+            if ruta_uni else ""
+        )
         relacionados = "\n".join(
             f"""                <li>
                     <a href="{escape(ruta_noticia(otra))}">
@@ -400,7 +755,7 @@ def generar_noticias(hoy=None) -> tuple:
                 <h1>{titulo}</h1>
                 <p class="news-article-lead">{resumen}</p>
                 <div class="news-byline">
-                    <span class="brand-mark" aria-hidden="true">EP</span>
+                    <img class="brand-badge" src="/logos/logo.svg" alt="" width="38" height="38">
                     <div><p><strong>Redacción de Exámenes Perú</strong></p><p>Publicado el {publicado}</p>{revision}</div>
                 </div>
             </header>
@@ -416,6 +771,7 @@ def generar_noticias(hoy=None) -> tuple:
 {fechas}
                     </dl>
 {guia}
+{cta_uni}
                     <nav class="news-topics" aria-label="Temas de la noticia"><ul>{indice_temas}</ul></nav>
                 </aside>
                 <div class="news-article-text">
@@ -437,8 +793,9 @@ def generar_noticias(hoy=None) -> tuple:
             </ul>
         </section>"""
         guardar_pagina(ruta, "noticias.template.html", {
+            "HEADER": render_header(activa="noticias"),
             "TITULO_BUSQUEDA": titulo_busqueda, "DESCRIPCION": descripcion, "CANONICAL": f"{DOMINIO}{ruta}",
-            "TIPO": "article", "NAV_ACTIVA": "", "CONTENIDO": contenido,
+            "TIPO": "article", "CONTENIDO": contenido,
             "ESTRUCTURADOS": f'    <script type="application/ld+json">{datos_articulo}</script>',
             "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}{escape(imagen_noticia(noticia))}">',
             "MIGAS": '<a href="/">Inicio</a> / <a href="/noticias/">Noticias</a>',
@@ -466,9 +823,11 @@ def generar_noticias(hoy=None) -> tuple:
         </header>
         {''.join(grupos)}"""
     guardar_pagina(ruta_indice, "noticias.template.html", {
+        "HEADER": render_header(activa="noticias"),
         "TITULO_BUSQUEDA": titulo_indice + " | Exámenes Perú", "DESCRIPCION": bajada_indice, "CANONICAL": f"{DOMINIO}{ruta_indice}",
-        "TIPO": "website", "NAV_ACTIVA": ' aria-current="page"', "CONTENIDO": contenido_indice,
-        "OG_IMAGEN": "", "ESTRUCTURADOS": "",
+        "TIPO": "website", "CONTENIDO": contenido_indice,
+        "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
+        "ESTRUCTURADOS": "",
         "MIGAS": '<a href="/">Inicio</a> / <span aria-current="page">Noticias</span>',
     })
     return tuple(rutas)
@@ -488,13 +847,18 @@ def generar_agenda_diciembre():
         saltos.append(f'<a href="#dia-{numero}">{numero} dic.</a>')
         filas = []
         for evento in sorted(eventos, key=lambda e: universidades[e["institucion"]]["siglas"]):
-            universidad = universidades[evento["institucion"]]
+            uid = evento["institucion"]
+            universidad = universidades[uid]
             cierre = evento.get("inscripcion", {}).get("fin")
             plazo = f"Cierre de inscripción el {fecha_html(cierre)}." if cierre else "Consulta el plazo de inscripción en la convocatoria."
             ubicacion = escape(evento.get("ubicacion", universidad["sede"]))
             fuente = enlace_oficial(evento["fuente"], "Convocatoria oficial", universidad["siglas"])
+            guia = HISTORIALES_PROPIOS.get(uid)
+            titulo_uni = f'{escape(universidad["siglas"])} · {escape(universidad["nombre"])}'
+            if guia:
+                titulo_uni = f'<a href="{escape(guia)}">{titulo_uni}</a>'
             filas.append(f"""                <li>{logo_html(universidad)}<div>
-                    <h3>{escape(universidad["siglas"])} · {escape(universidad["nombre"])}</h3>
+                    <h3>{titulo_uni}</h3>
                     <p>{escape(evento["proceso"])}</p><p class="month-place">{ubicacion}</p>
                     <p>{plazo} {fuente}</p></div></li>""")
         lista = "\n".join(filas)
@@ -523,13 +887,16 @@ def generar_agenda_diciembre():
                 <p>El 13 de diciembre coinciden el examen escolar de la UNI y la evaluación del Centro Pre y otras modalidades de la UNAC. Si piensas presentarte a ambos, comprueba la sede y la hora de ingreso antes de pagar.</p>
                 <p>Para el examen general de la UNAC, el 20 de diciembre, el pago cierra el 16 y la inscripción el 17. Guarda ambos plazos.</p>
                 <h2>Guías por universidad</h2><ul>{lecturas}</ul>
-                <a href="/#calendario">Consultar otros meses</a>
+                <p><a href="/#calendario">Consultar otros meses →</a></p>
             </aside>
         </div>"""
     guardar_pagina(RUTA_DICIEMBRE, "noticias.template.html", {
+        "HEADER": render_header(activa="calendario"),
         "TITULO_BUSQUEDA": "Exámenes de admisión en diciembre 2026 | Perú",
         "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + RUTA_DICIEMBRE,
-        "TIPO": "website", "NAV_ACTIVA": "", "OG_IMAGEN": "", "ESTRUCTURADOS": "",
+        "TIPO": "website",
+        "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
+        "ESTRUCTURADOS": "",
         "CONTENIDO": contenido, "MIGAS": '<a href="/">Inicio</a> / Calendario de diciembre',
     })
 
@@ -551,5 +918,6 @@ def generar_sitemap(rutas):
 
 if __name__ == "__main__":
     generar_historiales()
+    rutas_guias = generar_fichas_universidades()
     generar_agenda_diciembre()
-    generar_sitemap(RUTAS + generar_simulacros() + generar_noticias())
+    generar_sitemap(RUTAS + rutas_guias + generar_simulacros() + generar_noticias())

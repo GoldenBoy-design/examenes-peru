@@ -6,40 +6,56 @@
     <title>Puntajes San Marcos 2027-I por carrera | UNMSM</title>
     <meta name="description" content="Consulta los puntajes mínimos y máximos de San Marcos 2027-I por carrera y sede. Revisa los exámenes por área, los solucionarios y el temario de la OCA.">
     <link rel="canonical" href="https://examenesperu.netlify.app/san-marcos/">
-    <link rel="icon" type="image/png" href="/logos/favicon.png">
+{{FAVICONS}}
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://examenesperu.netlify.app/san-marcos/">
+    <meta property="og:title" content="Puntajes San Marcos 2027-I por carrera | UNMSM">
+    <meta property="og:description" content="Compara los puntajes mínimos y máximos de San Marcos 2027-I en 95 carreras y sedes, historial de ciclos y solucionarios PDF.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+    <meta property="og:site_name" content="Exámenes Perú">
+    <meta property="og:locale" content="es_PE">
+    {{ADSENSE}}
+{{ANALYTICS}}
+{{FONTS}}
+    <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/editorial.css">
     <link rel="stylesheet" href="/archivo.css">
+    <script src="/site.js" defer></script>
     <script src="/archivo.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#contenido">Ir al contenido</a>
-    <header class="editorial-masthead">
-        <div class="editorial-shell">
-            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">EP</span> Exámenes Perú</a>
-            <nav class="editorial-nav" aria-label="Navegación principal">
-                <a href="/#calendario">Calendario</a>
-                <a href="/#directorio">Universidades</a>
-                <a href="/historial/">Historial</a>
-                <a href="/simulacros/#institucion-unmsm">Simulacros de San Marcos</a>
-            </nav>
-        </div>
-    </header>
+{{HEADER}}
     <main id="contenido" tabindex="-1">
         <header class="editorial-hero editorial-hero--with-logo archive-hero">
             <div class="editorial-shell">
-                <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/historial/">Historial</a> / San Marcos</nav>
-                <p class="eyebrow">Universidad Nacional Mayor de San Marcos</p>
-                <img class="hero-logo" src="/logos/unmsm.png" alt="" width="124" height="124">
+                <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/historial/">Universidades</a> / San Marcos</nav>
+                <p class="eyebrow">Universidad Nacional Mayor de San Marcos · Lima</p>
+                <img class="hero-logo" src="/logos/unmsm.png" alt="Escudo de la UNMSM" width="132" height="132">
                 <h1>Admisión San Marcos: puntajes, exámenes y temarios</h1>
-                <p class="lead">Revisa qué día rindió cada área, busca el puntaje mínimo observado de tu carrera y encuentra el temario y los solucionarios de cada ciclo.</p>
-                <a class="hero-source" href="https://admision.unmsm.edu.pe/portal/">Portal oficial de admisión <span aria-hidden="true">↗</span></a>
+                <p class="lead">Revisa qué día rindió cada área, busca el puntaje mínimo observado de tu carrera por sede y encuentra el temario y los solucionarios de cada ciclo.</p>
+                <div class="hero-actions">
+                    <a class="hero-btn" href="https://admision.unmsm.edu.pe/portal/" target="_blank" rel="noopener noreferrer">Portal oficial OCA <span aria-hidden="true">↗</span></a>
+                    <a class="hero-btn hero-btn--ghost" href="#puntajes">Explorar {{ESCUELAS}} puntajes ↓</a>
+                    <a class="hero-btn hero-btn--ghost" href="/simulacros/#institucion-unmsm">Simulacros San Marcos →</a>
+                </div>
             </div>
         </header>
+        <div class="editorial-shell">
+            <dl class="kpi-strip" aria-label="Resumen de datos verificados de San Marcos">
+                <div class="kpi-card"><dt>Carreras y sedes</dt><dd>{{ESCUELAS}}<small>Ciclo {{CICLO}} · EBR y EBA</small></dd></div>
+                <div class="kpi-card"><dt>Puntajes con vacante</dt><dd>{{PUNTAJES}}<small>Cotejados con actas OCA</small></dd></div>
+                <div class="kpi-card"><dt>Historial verificado</dt><dd>6 ciclos<small>Del 2024-II al 2027-I</small></dd></div>
+                <div class="kpi-card"><dt>Práctica y solucionarios</dt><dd>2 simulacros + 12 PDF<small>Ingenierías y Medicina</small></dd></div>
+            </dl>
+        </div>
         <div class="editorial-shell reading-layout marcos-layout">
             <nav class="editorial-toc" aria-label="En esta página">
+                <span class="toc-label">En esta guía</span>
                 <a href="#convocatorias">Convocatorias y actas</a>
                 <a href="#puntajes">Puntajes por carrera</a>
+                <a href="#comparar-sedes">Comparar sedes</a>
                 <a href="#materiales">Temarios y solucionarios</a>
+                <a href="#otras-universidades">Otras universidades</a>
             </nav>
             <div class="editorial-main marcos-main">
                 <section id="convocatorias" aria-labelledby="convocatorias-title">
@@ -69,9 +85,19 @@
                         </div>
                         <p>Las dos filas corresponden al examen general EBR y EBA de 2027-I. Al comparar el mínimo, fíjate también en cuántas personas obtuvieron vacante. En S. J. L. el rango describe a un grupo más pequeño. Úsalo como referencia para tu preparación y revisa las vacantes y reglas del siguiente proceso para tu sede.</p>
                     </div>
+                    <div class="score-chips" id="score-chips" role="group" aria-label="Filtros rápidos por área o sede" hidden>
+                        <button type="button" class="score-chip" data-score-chip="todas" aria-pressed="true">Todas ({{ESCUELAS}})</button>
+                        <button type="button" class="score-chip" data-score-chip="salud" aria-pressed="false">Ciencias de la Salud</button>
+                        <button type="button" class="score-chip" data-score-chip="ingenieria" aria-pressed="false">Ingenierías y Ciencias</button>
+                        <button type="button" class="score-chip" data-score-chip="gestion" aria-pressed="false">Gestión, Derecho y Letras</button>
+                        <button type="button" class="score-chip" data-score-chip="sedes" aria-pressed="false">Sedes regionales / S.J.L.</button>
+                    </div>
                     <div class="archive-tools score-tools" id="score-filter" hidden>
                         <label for="score-search">Buscar carrera o sede
-                            <input type="search" id="score-search" aria-controls="score-table" placeholder="Ej. Medicina o Huaral">
+                            <input type="search" id="score-search" aria-controls="score-table" placeholder="Ej. Medicina, Sistemas o Huaral">
+                        </label>
+                        <label for="score-target">Tu puntaje de práctica (opcional)
+                            <input type="number" id="score-target" min="0" max="2000" step="10" aria-controls="score-table" placeholder="Ej. 1100">
                         </label>
                         <label for="score-order">Ordenar por
                             <select id="score-order" aria-controls="score-table">
@@ -90,7 +116,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <p id="score-empty" hidden>No hay coincidencias. Prueba con el nombre de la carrera o la localidad.</p>
+                    <p id="score-empty" hidden>No hay coincidencias. Prueba con otro nombre, limpia tu puntaje de práctica o cambia el filtro rápido.</p>
                     <p class="archive-source">Consulta el <a href="{{FUENTE_PUNTAJES}}">listado de resultados en la OCA</a>. Cotejo del {{REVISION_PUNTAJES}}.</p>
                 </section>
                 <section id="materiales" aria-labelledby="materiales-title">
@@ -124,18 +150,20 @@
                     </ol>
                     <p>También puedes hacer la <a href="/practica-admision/">prueba de práctica de Exámenes Perú</a> o armar un <a href="/guia-preparacion-examen-admision-peru/">plan de estudio por semanas</a>.</p>
                 </section>
+                <section id="otras-universidades" aria-labelledby="otras-uni-title">
+                    <h2 id="otras-uni-title">Explora otras guías universitarias</h2>
+                    <ul class="related-unis">
+                        <li><a href="/uni/"><img src="/logos/uni.png" alt="" width="34" height="34"><span>UNI<small>Lima y 16 regiones</small></span></a></li>
+                        <li><a href="/unac/"><img src="/logos/unac.png" alt="" width="34" height="34"><span>UNAC<small>Callao</small></span></a></li>
+                        <li><a href="/pucp/"><img src="/logos/pucp.png" alt="" width="34" height="34"><span>PUCP<small>Lima</small></span></a></li>
+                        <li><a href="/unsaac/"><img src="/logos/unsaac.png" alt="" width="34" height="34"><span>UNSAAC<small>Cusco</small></span></a></li>
+                        <li><a href="/unt/"><img src="/logos/unitru.png" alt="" width="34" height="34"><span>UNT<small>Trujillo</small></span></a></li>
+                        <li><a href="/unsa/"><img src="/logos/unsa.png" alt="" width="34" height="34"><span>UNSA<small>Arequipa</small></span></a></li>
+                    </ul>
+                </section>
             </div>
         </div>
     </main>
-    <footer class="editorial-footer">
-        <div class="editorial-shell">
-            <nav aria-label="Información del sitio">
-                <a href="/historial/">Historial de universidades</a>
-                <a href="/acerca-de/">Fuentes y metodología</a>
-                <a href="/privacidad/">Privacidad</a>
-            </nav>
-            <p>Exámenes Perú · PSY Team</p>
-        </div>
-    </footer>
+{{FOOTER}}
 </body>
 </html>
