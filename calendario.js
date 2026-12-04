@@ -6,6 +6,7 @@ const publicToggle = document.getElementById('public-only');
 const openToggle = document.getElementById('open-only');
 const dateOrder = document.getElementById('date-order');
 const calendarSearch = document.getElementById('calendar-search');
+const calendarCount = document.getElementById('calendar-count');
 const events = [...calendarEvents.children, ...pastEvents.children];
 
 function searchable(text) {
@@ -76,16 +77,18 @@ function updateCalendar() {
         registration.hidden = !registration.textContent;
         registration.classList.toggle('is-open', open);
 
-        const matchesQuery = !query || searchable(event.textContent).includes(query);
+        const terms = searchable(`${event.dataset.nombre} ${event.dataset.region} ${event.textContent}`);
+        const matchesQuery = query.split(/\s+/).every(word => terms.includes(word));
         event.hidden = !matchesQuery ||
             (publicToggle.checked && tipo !== 'publica') ||
             (openToggle.checked && !open);
     }
 
-    const empty = [...calendarEvents.children].every(event => event.hidden);
-    calendarEvents.hidden = empty;
+    const visible = [...calendarEvents.children].filter(event => !event.hidden).length;
+    calendarCount.textContent = visible === 1 ? '1 fecha próxima' : `${visible} fechas próximas`;
+    calendarEvents.hidden = !visible;
     calendarArchive.hidden = [...pastEvents.children].every(event => event.hidden);
-    document.getElementById('calendar-empty').hidden = !empty;
+    document.getElementById('calendar-empty').hidden = Boolean(visible);
 }
 
 controls.addEventListener('change', updateCalendar);

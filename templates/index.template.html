@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exámenes de admisión en Perú | Fechas, guías y simulacros</title>
-    <meta name="description" content="Consulta fechas verificadas de examen, plazos de inscripción, guías detalladas por universidad, puntajes de San Marcos y simulacros gratuitos en Perú.">
+    <title>Calendario de exámenes de admisión en Perú | Fechas e inscripciones</title>
+    <meta name="description" content="Consulta las próximas fechas de exámenes de admisión, filtra las inscripciones abiertas y encuentra universidades, institutos públicos y admisión SENATI.">
     <link rel="canonical" href="https://examenesperu.netlify.app/">
 {{FAVICONS}}
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://examenesperu.netlify.app/">
-    <meta property="og:title" content="Exámenes de admisión en Perú | Fechas, guías y simulacros">
-    <meta property="og:description" content="Consulta fechas verificadas de examen, plazos de inscripción, guías detalladas por universidad y simulacros gratuitos.">
+    <meta property="og:title" content="Calendario de exámenes de admisión en Perú">
+    <meta property="og:description" content="Revisa las próximas fechas de examen, los cierres de inscripción y la admisión por institución.">
     <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
@@ -32,24 +32,45 @@
 <body>
 {{HEADER}}
     <main id="portada">
-        <div class="shell front-page">
-            <header class="front-masthead">
-                <div>
-                    <p class="front-eyebrow">Calendario verificado · Perú</p>
-                    <h1>Exámenes de admisión en Perú</h1>
-                    <p class="front-intro">Fechas de examen, plazos de inscripción, guías detalladas por universidad y simulacros gratuitos cotejados con fuentes oficiales.</p>
-                    <div class="front-shortcuts">
-                        <a href="#calendario">Ver calendario ↓</a>
-                        <a href="/simulacros/">Practicar un simulacro</a>
-                        <a href="/acceso/#registro">Crear cuenta · Mapa de carreras</a>
+        <div class="shell primary-grid">
+            <section class="calendar" id="calendario" aria-labelledby="calendar-title">
+                <header class="calendar-heading">
+                    <h1 id="calendar-title">Calendario de exámenes de admisión</h1>
+                    <p class="review-date">Perú · Actualizado el {{FECHA_REVISION}}</p>
+                    <nav class="calendar-links" aria-label="Oferta educativa">
+                        <a href="#directorio">Universidades</a>
+                        <a href="/institutos/">Institutos públicos</a>
+                        <a href="/institutos/#senati">Admisión SENATI</a>
+                    </nav>
+                </header>
+                <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
+                    <div class="calendar-search-wrap">
+                        <label class="sr-only" for="calendar-search">Buscar fechas por institución, ciudad o modalidad</label>
+                        <input type="search" id="calendar-search" placeholder="Busca por institución o ciudad">
                     </div>
-                    <div class="front-stats" aria-label="Resumen del portal">
-                        <span><strong>{{TOTAL_DIRECTORIO}}</strong> universidades SUNEDU</span>
-                        <span><strong>10</strong> guías universitarias</span>
-                        <span><strong>{{PROXIMOS_COUNT}}</strong> exámenes próximos</span>
-                        <span><strong>6</strong> simulacros gratuitos</span>
-                    </div>
+                    <label class="calendar-controls calendar-order" for="date-order">Orden
+                        <select id="date-order" aria-controls="calendar-events">
+                            <option value="asc">Más próxima primero</option>
+                            <option value="desc">Más lejana primero</option>
+                        </select>
+                    </label>
+                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
+                    <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
                 </div>
+                <p id="calendar-count" class="calendar-count" role="status">{{PROXIMOS_COUNT}} fechas próximas</p>
+                <p id="calendar-empty" class="calendar-empty"{{OCULTAR_SIN_EVENTOS}}>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a> o el <a href="/institutos/">directorio de institutos</a>.</p>
+                <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
+{{EVENTOS}}
+                </ul>
+                <details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
+                    <summary>Consultar fechas pasadas</summary>
+                    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
+{{EVENTOS_PASADOS}}
+                    </ul>
+                </details>
+            </section>
+
+            <aside class="prep" aria-labelledby="prep-heading">
                 <div class="university-finder">
                     <div id="finder-enhanced" hidden>
                         <label for="finder-input">Encuentra tu universidad</label>
@@ -58,8 +79,39 @@
                     </div>
                     <a class="finder-directory" href="#directorio">Explorar el directorio completo <span aria-hidden="true">↓</span></a>
                 </div>
-            </header>
+                <div class="prep-panel">
+                    <h2 id="prep-heading">Prepara tu postulación</h2>
+                    <div class="prep-links">
+                        <div>
+                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
+                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
+                        </div>
+                        <div>
+                            <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
+                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
+                        </div>
+                        <div>
+                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
+                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
+                        </div>
+                        <div>
+                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
+                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="checklist">
+                    <h3>Antes de elegir una fecha</h3>
+                    <ol class="steps">
+                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
+                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
+                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
+                    </ol>
+                </div>
+            </aside>
+        </div>
 
+        <div class="shell front-page">
             <section class="guides-section" aria-labelledby="guides-title">
                 <div class="guides-heading">
                     <div>
@@ -128,79 +180,13 @@
             </section>
         </div>
 
-        <div class="shell primary-grid">
-            <section class="calendar" id="calendario">
-                <div class="section-heading">
-                    <div>
-                        <h2>Calendario de convocatorias</h2>
-                        <p class="review-date">Calendario actualizado el {{FECHA_REVISION}}. Horario de Perú (GMT-5).</p>
-                    </div>
-                </div>
-                <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
-                    <div class="calendar-search-wrap">
-                        <label class="sr-only" for="calendar-search">Filtrar calendario por universidad o ciudad</label>
-                        <input type="search" id="calendar-search" placeholder="Filtrar por sigla, ciudad o modalidad…">
-                    </div>
-                    <label class="calendar-controls calendar-order" for="date-order">Orden
-                        <select id="date-order" aria-controls="calendar-events">
-                            <option value="asc">Más próxima primero</option>
-                            <option value="desc">Más lejana primero</option>
-                        </select>
-                    </label>
-                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
-                    <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
-                </div>
-                <p id="calendar-empty" class="calendar-empty" role="status"{{OCULTAR_SIN_EVENTOS}}>No hay próximas convocatorias con esta selección. Consulta el <a href="#directorio">directorio de admisión</a> o las fechas pasadas.</p>
-                <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
-{{EVENTOS}}
-                </ul>
-                <details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
-                    <summary>Consultar fechas pasadas</summary>
-                    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
-{{EVENTOS_PASADOS}}
-                    </ul>
-                </details>
-            </section>
-
-            <aside class="prep" aria-labelledby="prep-heading">
-                <div class="prep-panel">
-                    <h2 id="prep-heading">Prepara tu postulación</h2>
-                    <div class="prep-links">
-                        <div>
-                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
-                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
-                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
-                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
-                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="checklist">
-                    <h3>Antes de elegir una fecha</h3>
-                    <ol class="steps">
-                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
-                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
-                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
-                    </ol>
-                </div>
-            </aside>
-        </div>
-
         <section class="directory" id="directorio">
             <div class="shell">
                 <div class="section-heading">
                     <div>
                         <h2>Directorio de universidades</h2>
                         <p class="section-copy">Busca por nombre, sigla o departamento entre las {{NACIONALES}} universidades nacionales licenciadas y la PUCP. Cada ficha incluye su portal y resolución de licenciamiento. <a href="{{FUENTE_SUNEDU}}">Consulta el padrón de SUNEDU</a>.</p>
+                        <p class="section-copy">Para carreras técnicas o formación docente, consulta los <a href="/institutos/">institutos públicos y SENATI</a>.</p>
                     </div>
                 </div>
                 <div class="directory-tools" id="directory-filter" hidden>

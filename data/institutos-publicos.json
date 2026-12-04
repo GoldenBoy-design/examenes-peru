@@ -1,0 +1,4560 @@
+{
+  "fuente": "https://escale.minedu.gob.pe/listadosrie/",
+  "corte": "2026-11-25",
+  "institutos": [
+    {
+      "codigo": "0745034",
+      "nombre": "Bagua",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Bagua",
+      "distrito": "Bagua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0708164",
+      "nombre": "Cesar Abraham Vallejo Mendoza",
+      "formacion": "Pedagógica",
+      "departamento": "Amazonas",
+      "provincia": "Bagua",
+      "distrito": "Bagua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733062",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Amazonas",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Utcubamba",
+      "distrito": "Bagua Grande",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0768630",
+      "nombre": "Escuela Superior De Formacion Artistica",
+      "formacion": "Artística",
+      "departamento": "Amazonas",
+      "provincia": "Bagua",
+      "distrito": "Bagua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0766766",
+      "nombre": "Gustavo Eduardo Lanatta Lujan",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Chachapoyas",
+      "distrito": "Leimebamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0926840",
+      "nombre": "Jose Santos Chocano",
+      "formacion": "Pedagógica",
+      "departamento": "Amazonas",
+      "provincia": "Utcubamba",
+      "distrito": "Bagua Grande",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0767467",
+      "nombre": "Lonya Grande",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Utcubamba",
+      "distrito": "Lonya Grande",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0568154",
+      "nombre": "Peru - Japon",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Chachapoyas",
+      "distrito": "Chachapoyas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814913",
+      "nombre": "Rodriguez De Mendoza",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Rodriguez De Mendoza",
+      "distrito": "San Nicolas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1389972",
+      "nombre": "Santa Maria De Nieva - Fe Y Alegria 74",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Condorcanqui",
+      "distrito": "Nieva",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1060425",
+      "nombre": "Señor De Gualamita",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Luya",
+      "distrito": "Lamud",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0262311",
+      "nombre": "Toribio Rodriguez De Mendoza",
+      "formacion": "Pedagógica",
+      "departamento": "Amazonas",
+      "provincia": "Chachapoyas",
+      "distrito": "Chachapoyas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0918136",
+      "nombre": "Tsamajain",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Bagua",
+      "distrito": "Imaza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0741744",
+      "nombre": "Utcubamba",
+      "formacion": "Tecnológica",
+      "departamento": "Amazonas",
+      "provincia": "Utcubamba",
+      "distrito": "Bagua Grande",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0753962",
+      "nombre": "Abancay",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Abancay",
+      "distrito": "Abancay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1327253",
+      "nombre": "Alfredo Sarmiento Palomino",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Andahuaylas",
+      "distrito": "Huancarama",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1637859",
+      "nombre": "Chabuca Granda",
+      "formacion": "Artística",
+      "departamento": "Apurímac",
+      "provincia": "Abancay",
+      "distrito": "Abancay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1328970",
+      "nombre": "Chalhuahuacho",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Cotabambas",
+      "distrito": "Challhuahuacho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0930024",
+      "nombre": "Chalhuanca",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Aymaraes",
+      "distrito": "Chalhuanca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0932392",
+      "nombre": "Coyllurqui",
+      "formacion": "Pedagógica",
+      "departamento": "Apurímac",
+      "provincia": "Cotabambas",
+      "distrito": "Coyllurqui",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815217",
+      "nombre": "Curahuasi",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Abancay",
+      "distrito": "Curahuasi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1331503",
+      "nombre": "De Chincheros",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Chincheros",
+      "distrito": "Chincheros",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1380351",
+      "nombre": "De Progreso",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Grau",
+      "distrito": "Progreso",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733096",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Andahuaylas",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Andahuaylas",
+      "distrito": "Pacucha",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0575308",
+      "nombre": "Gregorio Mendel",
+      "formacion": "Pedagógica",
+      "departamento": "Apurímac",
+      "provincia": "Grau",
+      "distrito": "Chuquibambilla",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "1328988",
+      "nombre": "Haquira",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Cotabambas",
+      "distrito": "Haquira",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0930230",
+      "nombre": "Hermenegildo Miranda Segovia",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Antabamba",
+      "distrito": "Antabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1331628",
+      "nombre": "Huaccana",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Chincheros",
+      "distrito": "Huaccana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0932368",
+      "nombre": "Jose Carlos Mariategui",
+      "formacion": "Pedagógica",
+      "departamento": "Apurímac",
+      "provincia": "Cotabambas",
+      "distrito": "Tambobamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0575126",
+      "nombre": "Jose Maria Arguedas",
+      "formacion": "Pedagógica",
+      "departamento": "Apurímac",
+      "provincia": "Andahuaylas",
+      "distrito": "San Jeronimo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0930057",
+      "nombre": "Jose Maria Arguedas",
+      "formacion": "Pedagógica",
+      "departamento": "Apurímac",
+      "provincia": "Aymaraes",
+      "distrito": "Chalhuanca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0207613",
+      "nombre": "La Salle",
+      "formacion": "Pedagógica",
+      "departamento": "Apurímac",
+      "provincia": "Abancay",
+      "distrito": "Abancay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1384486",
+      "nombre": "Todas Las Artes",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Andahuaylas",
+      "distrito": "Talavera",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0929497",
+      "nombre": "Vilcabamba",
+      "formacion": "Tecnológica",
+      "departamento": "Apurímac",
+      "provincia": "Grau",
+      "distrito": "Vilcabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0695452",
+      "nombre": "Arequipa",
+      "formacion": "Pedagógica",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Cayma",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0891804",
+      "nombre": "Castilla",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Castilla",
+      "distrito": "Aplao",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1203520",
+      "nombre": "Chala",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Caraveli",
+      "distrito": "Chala",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0891838",
+      "nombre": "Chivay",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Caylloma",
+      "distrito": "Chivay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815068",
+      "nombre": "Chuquibamba",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Condesuyos",
+      "distrito": "Chuquibamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0695536",
+      "nombre": "Conservatorio Regional De Musica Luis Duncker Lavalle",
+      "formacion": "Artística",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Jose Luis Bustamante Y Rivero",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1032440",
+      "nombre": "De La Joya",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "La Joya",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733104",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Arequipa",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Cayma",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0695528",
+      "nombre": "Escuela Nacional De Arte Carlos Baca Flor De Arequipa",
+      "formacion": "Artística",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Arequipa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815050",
+      "nombre": "Faustino B. Franco",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Camana",
+      "distrito": "Samuel Pastor",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0695429",
+      "nombre": "Honorio Delgado Espinoza",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Cayma",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1116136",
+      "nombre": "Jorge Basadre",
+      "formacion": "Pedagógica",
+      "departamento": "Arequipa",
+      "provincia": "Islay",
+      "distrito": "Mollendo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1116177",
+      "nombre": "Jorge Basadre",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Islay",
+      "distrito": "Mollendo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0891770",
+      "nombre": "La Inmaculada",
+      "formacion": "Pedagógica",
+      "departamento": "Arequipa",
+      "provincia": "Camana",
+      "distrito": "Samuel Pastor",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0745687",
+      "nombre": "La Recoleta",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Arequipa",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0797126",
+      "nombre": "Monseñor Julio Gonzales Ruiz",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "La Union",
+      "distrito": "Cotahuasi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0481085",
+      "nombre": "Pedro P. Diaz",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Arequipa",
+      "distrito": "Jose Luis Bustamante Y Rivero",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1274364",
+      "nombre": "Peruano Español",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Caraveli",
+      "distrito": "Bella Union",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1345115",
+      "nombre": "Valle De Tambo",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Islay",
+      "distrito": "Cocachacra",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1345073",
+      "nombre": "Yanque",
+      "formacion": "Tecnológica",
+      "departamento": "Arequipa",
+      "provincia": "Caylloma",
+      "distrito": "Yanque",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0757229",
+      "nombre": "Aucara",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Lucanas",
+      "distrito": "Aucara",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0721951",
+      "nombre": "Benigno Ayala Esquivel",
+      "formacion": "Pedagógica",
+      "departamento": "Ayacucho",
+      "provincia": "Cangallo",
+      "distrito": "Cangallo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0697979",
+      "nombre": "Cesar Augusto Guardia Mayorga",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Parinacochas",
+      "distrito": "Coracora",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0757211",
+      "nombre": "Chipao",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Lucanas",
+      "distrito": "Chipao",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733112",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Ayacucho",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Huamanga",
+      "distrito": "Carmen Alto",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0419960",
+      "nombre": "Escuela Superior De Musica Condorcunca",
+      "formacion": "Artística",
+      "departamento": "Ayacucho",
+      "provincia": "Huamanga",
+      "distrito": "Ayacucho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1187830",
+      "nombre": "Federico Gonzales Cabezudo",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Huanca Sancos",
+      "distrito": "Sancos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0419978",
+      "nombre": "Felipe Guaman Poma De Ayala",
+      "formacion": "Artística",
+      "departamento": "Ayacucho",
+      "provincia": "Huamanga",
+      "distrito": "Ayacucho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0637116",
+      "nombre": "Filiberto Garcia Cuellar",
+      "formacion": "Pedagógica",
+      "departamento": "Ayacucho",
+      "provincia": "Parinacochas",
+      "distrito": "Coracora",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1142108",
+      "nombre": "Hatun Soras",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Sucre",
+      "distrito": "Soras",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0671107",
+      "nombre": "Huanta",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Huanta",
+      "distrito": "Huanta",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1145713",
+      "nombre": "Jose Maria Arguedas",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Lucanas",
+      "distrito": "Puquio",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0604371",
+      "nombre": "Jose Salvador Cavero Ovalle",
+      "formacion": "Pedagógica",
+      "departamento": "Ayacucho",
+      "provincia": "Huanta",
+      "distrito": "Huanta",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1530971",
+      "nombre": "Los Morochucos",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Cangallo",
+      "distrito": "Los Morochucos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1198217",
+      "nombre": "Manuel Antonio Hierro Pozo",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Huamanga",
+      "distrito": "Ayacucho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0419937",
+      "nombre": "Nuestra Señora De Lourdes",
+      "formacion": "Pedagógica",
+      "departamento": "Ayacucho",
+      "provincia": "Huamanga",
+      "distrito": "Ayacucho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1145002",
+      "nombre": "Paucar Del Sarasara",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Paucar Del Sara Sara",
+      "distrito": "Pausa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0671115",
+      "nombre": "Peru Corea Del Sur",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Victor Fajardo",
+      "distrito": "Huancapi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0591859",
+      "nombre": "Puquio",
+      "formacion": "Pedagógica",
+      "departamento": "Ayacucho",
+      "provincia": "Lucanas",
+      "distrito": "Puquio",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1350982",
+      "nombre": "San Juan",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Vilcas Huaman",
+      "distrito": "Vilcas Huaman",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1732577",
+      "nombre": "San Miguel",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "La Mar",
+      "distrito": "San Miguel",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1349943",
+      "nombre": "Santo Domingo De Guzman",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Sucre",
+      "distrito": "Querobamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0508473",
+      "nombre": "Victor Alvarez Huapaya",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Huamanga",
+      "distrito": "San Juan Bautista",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0757112",
+      "nombre": "Virgen Del Rosario",
+      "formacion": "Tecnológica",
+      "departamento": "Ayacucho",
+      "provincia": "Lucanas",
+      "distrito": "Laramate",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0653592",
+      "nombre": "13 De Julio De 1882",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "San Pablo",
+      "distrito": "San Pablo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0591941",
+      "nombre": "4 De Junio De 1821",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Jaen",
+      "distrito": "Jaen",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0696385",
+      "nombre": "Alfonso Barrantes Lingan",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "San Miguel",
+      "distrito": "San Miguel",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815118",
+      "nombre": "Alfredo Jose Maria Rocha Zegarra",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Celendin",
+      "distrito": "Sucre",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1369842",
+      "nombre": "Andabamba",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Santa Cruz",
+      "distrito": "Andabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0642090",
+      "nombre": "Antenor Orrego",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Cajabamba",
+      "distrito": "Cajabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0391169",
+      "nombre": "Aristides Merino Merino",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Celendin",
+      "distrito": "Celendin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0678433",
+      "nombre": "Bambamarca",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Hualgayoc",
+      "distrito": "Bambamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0714725",
+      "nombre": "Bambamarca",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Hualgayoc",
+      "distrito": "Bambamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0606541",
+      "nombre": "Cajamarca",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Cajamarca",
+      "distrito": "Cajamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815092",
+      "nombre": "Carlos Malpica Rivarola",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Contumaza",
+      "distrito": "Yonan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1385095",
+      "nombre": "Cefop Cajamarca",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Cajamarca",
+      "distrito": "Los Baños Del Inca",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "1365865",
+      "nombre": "Chalamarca",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Chota",
+      "distrito": "Chalamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1367127",
+      "nombre": "Chirinos",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "San Ignacio",
+      "distrito": "Chirinos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0678425",
+      "nombre": "Chota",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Chota",
+      "distrito": "Chota",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0691691",
+      "nombre": "Cutervo",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Cutervo",
+      "distrito": "Cutervo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1704170",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Cajamarca",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Cajamarca",
+      "distrito": "Cajamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0696047",
+      "nombre": "Felipe Alva Y Alva",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Contumaza",
+      "distrito": "Contumaza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0653584",
+      "nombre": "Fidel Zarate Plasencia",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Contumaza",
+      "distrito": "Contumaza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0391151",
+      "nombre": "Hno. Victorino Elorz Goicoechea",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Cajamarca",
+      "distrito": "Cajamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0696039",
+      "nombre": "Jose Arnaldo Sabogal Dieguez",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Cajabamba",
+      "distrito": "Cajabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0696005",
+      "nombre": "Mario Urteaga Alvarado",
+      "formacion": "Artística",
+      "departamento": "Cajamarca",
+      "provincia": "Cajamarca",
+      "distrito": "Cajamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0453787",
+      "nombre": "Nuestra Señora De Chota",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Chota",
+      "distrito": "Chota",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "1113182",
+      "nombre": "Nuestra Señora De Las Mercedes",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Santa Cruz",
+      "distrito": "Ninabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0611525",
+      "nombre": "Octavio Matta Contreras",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Cutervo",
+      "distrito": "Cutervo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0606475",
+      "nombre": "Pedro Ortiz Montoya",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Celendin",
+      "distrito": "Celendin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1351527",
+      "nombre": "Querocoto",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Chota",
+      "distrito": "Querocoto",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0926865",
+      "nombre": "Rafael Hoyos Rubio",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "San Ignacio",
+      "distrito": "San Ignacio",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815134",
+      "nombre": "San Agustin",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Jaen",
+      "distrito": "Jaen",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1364678",
+      "nombre": "San Antonio De Padua",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Chota",
+      "distrito": "Lajas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0680769",
+      "nombre": "San Ignacio",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "San Ignacio",
+      "distrito": "San Ignacio",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0653493",
+      "nombre": "San Marcos",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "San Marcos",
+      "distrito": "Pedro Galvez",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0815084",
+      "nombre": "San Marcos",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "San Marcos",
+      "distrito": "Pedro Galvez",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0759217",
+      "nombre": "Santa Cruz",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Santa Cruz",
+      "distrito": "Santa Cruz",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1369792",
+      "nombre": "Santos Villalobos Huaman",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Santa Cruz",
+      "distrito": "Yauyucan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1109396",
+      "nombre": "Tembladera",
+      "formacion": "Tecnológica",
+      "departamento": "Cajamarca",
+      "provincia": "Contumaza",
+      "distrito": "Yonan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0642348",
+      "nombre": "Victor Andres Belaunde",
+      "formacion": "Pedagógica",
+      "departamento": "Cajamarca",
+      "provincia": "Jaen",
+      "distrito": "Jaen",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "1192830",
+      "nombre": "Maria Madre",
+      "formacion": "Pedagógica",
+      "departamento": "Callao",
+      "provincia": "Callao",
+      "distrito": "Callao",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1669324",
+      "nombre": "Naval - Citen",
+      "formacion": "Tecnológica",
+      "departamento": "Callao",
+      "provincia": "Callao",
+      "distrito": "Callao",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0597237",
+      "nombre": "Simon Bolivar",
+      "formacion": "Tecnológica",
+      "departamento": "Callao",
+      "provincia": "Callao",
+      "distrito": "Bellavista",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0932475",
+      "nombre": "Acomayo",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Acomayo",
+      "distrito": "Acomayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1699214",
+      "nombre": "Alferez Pnp Mariano Santos Mateos",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Quispicanchi",
+      "distrito": "Huaro",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0931022",
+      "nombre": "Anta",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Anta",
+      "distrito": "Zurite",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0932384",
+      "nombre": "Clorinda Matto De Turner",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Calca",
+      "distrito": "Calca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0932665",
+      "nombre": "Divino Jesus",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Chumbivilcas",
+      "distrito": "Santo Tomas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1351543",
+      "nombre": "El Descanso",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Canas",
+      "distrito": "Kunturkanki",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1390608",
+      "nombre": "Enrique Pablo Mejia Tupayachi",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Canchis",
+      "distrito": "Marangani",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0783282",
+      "nombre": "Espinar",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Espinar",
+      "distrito": "Espinar",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0783399",
+      "nombre": "Gregoria Santos",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Canchis",
+      "distrito": "Sicuani",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0933788",
+      "nombre": "Horacio Zeballos Gamez",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Quispicanchi",
+      "distrito": "Quiquijana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1359033",
+      "nombre": "Kimbiri",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "La Convencion",
+      "distrito": "Kimbiri",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0520197",
+      "nombre": "La Salle",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Urubamba",
+      "distrito": "Urubamba",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0591909",
+      "nombre": "La Salle",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Urubamba",
+      "distrito": "Urubamba",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0285973",
+      "nombre": "Leandro Alviña",
+      "formacion": "Artística",
+      "departamento": "Cusco",
+      "provincia": "Cusco",
+      "distrito": "Cusco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1061498",
+      "nombre": "Pomacanchi",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Acomayo",
+      "distrito": "Pomacanchi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0933218",
+      "nombre": "Quillabamba",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "La Convencion",
+      "distrito": "Santa Ana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0732792",
+      "nombre": "Sangarara",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Acomayo",
+      "distrito": "Sangarara",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0207597",
+      "nombre": "Santa Rosa",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Cusco",
+      "distrito": "Cusco",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0481127",
+      "nombre": "Tupac Amaru",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Cusco",
+      "distrito": "San Sebastian",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0586669",
+      "nombre": "Tupac Amaru",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Canchis",
+      "distrito": "Tinta",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1327295",
+      "nombre": "Velille",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Chumbivilcas",
+      "distrito": "Velille",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0679779",
+      "nombre": "Vilcanota",
+      "formacion": "Tecnológica",
+      "departamento": "Cusco",
+      "provincia": "Canchis",
+      "distrito": "Sicuani",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1396217",
+      "nombre": "Virgen De La Natividad",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Paruro",
+      "distrito": "Paruro",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0931014",
+      "nombre": "Virgen Del Carmen",
+      "formacion": "Pedagógica",
+      "departamento": "Cusco",
+      "provincia": "Paucartambo",
+      "distrito": "Challabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1058742",
+      "nombre": "Aurahua",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Castrovirreyna",
+      "distrito": "Aurahua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1058155",
+      "nombre": "Castrovirreyna",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Castrovirreyna",
+      "distrito": "Castrovirreyna",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0803908",
+      "nombre": "Churcampa",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Churcampa",
+      "distrito": "Churcampa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1389956",
+      "nombre": "Colcabamba",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Tayacaja",
+      "distrito": "Colcabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0688069",
+      "nombre": "Educacion Fisica",
+      "formacion": "Pedagógica",
+      "departamento": "Huancavelica",
+      "provincia": "Huancavelica",
+      "distrito": "Huancavelica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0421412",
+      "nombre": "Huancavelica",
+      "formacion": "Pedagógica",
+      "departamento": "Huancavelica",
+      "provincia": "Huancavelica",
+      "distrito": "Huancavelica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0688051",
+      "nombre": "Huancavelica",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Huancavelica",
+      "distrito": "Ascension",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1280668",
+      "nombre": "La Cantuta",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Angaraes",
+      "distrito": "Secclla",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1403559",
+      "nombre": "Lircay",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Angaraes",
+      "distrito": "Lircay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1060110",
+      "nombre": "Manuel Scorza Torre",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Acobamba",
+      "distrito": "Acobamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1348697",
+      "nombre": "Nuevo Occoro",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Huancavelica",
+      "distrito": "Nuevo Occoro",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0743336",
+      "nombre": "Pampas - Tayacaja",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Tayacaja",
+      "distrito": "Pampas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1716323",
+      "nombre": "Paucara",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Acobamba",
+      "distrito": "Paucara",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1389949",
+      "nombre": "Pazos",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Tayacaja",
+      "distrito": "Pazos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1389980",
+      "nombre": "San Jose",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Tayacaja",
+      "distrito": "Tintay Puncu",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1059245",
+      "nombre": "San Juan Bautista",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Huaytara",
+      "distrito": "Huaytara",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1350404",
+      "nombre": "San Pedro",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Churcampa",
+      "distrito": "San Pedro De Coris",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1058650",
+      "nombre": "Ticrapo",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Castrovirreyna",
+      "distrito": "Ticrapo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1403575",
+      "nombre": "Virgen De Cocharcas",
+      "formacion": "Tecnológica",
+      "departamento": "Huancavelica",
+      "provincia": "Angaraes",
+      "distrito": "Julcamarca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0586628",
+      "nombre": "Aparicio Pomares",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Huanuco",
+      "distrito": "Amarilis",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733146",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Huanuco",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Huanuco",
+      "distrito": "Santa Maria Del Valle",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0698167",
+      "nombre": "Felipe Huaman Poma De Ayala",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Dos De Mayo",
+      "distrito": "La Union",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1177336",
+      "nombre": "Glicerio Gomez Igarza",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Huamalies",
+      "distrito": "Llata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0610519",
+      "nombre": "Hermilio Valdizan",
+      "formacion": "Pedagógica",
+      "departamento": "Huánuco",
+      "provincia": "Dos De Mayo",
+      "distrito": "Ripan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1175223",
+      "nombre": "Javier Pulgar Vidal",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Pachitea",
+      "distrito": "Panao",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0751800",
+      "nombre": "Jose Crespo Y Castllo",
+      "formacion": "Pedagógica",
+      "departamento": "Huánuco",
+      "provincia": "Leoncio Prado",
+      "distrito": "Jose Crespo Y Castillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0713099",
+      "nombre": "Juana Moreno",
+      "formacion": "Pedagógica",
+      "departamento": "Huánuco",
+      "provincia": "Huamalies",
+      "distrito": "Llata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0290924",
+      "nombre": "Marcos Duran Martel",
+      "formacion": "Pedagógica",
+      "departamento": "Huánuco",
+      "provincia": "Huanuco",
+      "distrito": "Amarilis",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1417203",
+      "nombre": "Mariano Bonin",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Huamalies",
+      "distrito": "Monzon",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0713305",
+      "nombre": "Max Planck",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Ambo",
+      "distrito": "Ambo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0713339",
+      "nombre": "Naranjillo",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Leoncio Prado",
+      "distrito": "Luyando",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1175454",
+      "nombre": "Puerto Inca",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Puerto Inca",
+      "distrito": "Puerto Inca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1175371",
+      "nombre": "Ricardo Salinas Vara",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Lauricocha",
+      "distrito": "Jesus",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1175413",
+      "nombre": "Tinyash",
+      "formacion": "Tecnológica",
+      "departamento": "Huánuco",
+      "provincia": "Huacaybamba",
+      "distrito": "Huacaybamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1093152",
+      "nombre": "Agustin Bocanegra Y Prada",
+      "formacion": "Pedagógica",
+      "departamento": "Ica",
+      "provincia": "Nasca",
+      "distrito": "Nasca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1141795",
+      "nombre": "Carlos Medrano Vasquez",
+      "formacion": "Pedagógica",
+      "departamento": "Ica",
+      "provincia": "Pisco",
+      "distrito": "San Clemente",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0563619",
+      "nombre": "Catalina Buendia De Pecho",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Ica",
+      "distrito": "Ica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0517664",
+      "nombre": "Chincha",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Chincha",
+      "distrito": "Pueblo Nuevo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733153",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Ica",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Ica",
+      "distrito": "Santiago",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1219146",
+      "nombre": "Federico Uranga",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Pisco",
+      "distrito": "Independencia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0886499",
+      "nombre": "Fernando Leon De Vivero",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Ica",
+      "distrito": "La Tinguiña",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0886549",
+      "nombre": "Francisco Perez Anampa (Erm)",
+      "formacion": "Artística",
+      "departamento": "Ica",
+      "provincia": "Ica",
+      "distrito": "Ica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0276188",
+      "nombre": "Juan Xxiii",
+      "formacion": "Pedagógica",
+      "departamento": "Ica",
+      "provincia": "Ica",
+      "distrito": "Ica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0752469",
+      "nombre": "Luis Felipe De Las Casas Grieve",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Nasca",
+      "distrito": "Marcona",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1116557",
+      "nombre": "Nasca",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Nasca",
+      "distrito": "Nasca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0714451",
+      "nombre": "Palpa",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Palpa",
+      "distrito": "Rio Grande",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0563460",
+      "nombre": "Pisco",
+      "formacion": "Tecnológica",
+      "departamento": "Ica",
+      "provincia": "Pisco",
+      "distrito": "Pisco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0608299",
+      "nombre": "San Francisco De Asis",
+      "formacion": "Pedagógica",
+      "departamento": "Ica",
+      "provincia": "Chincha",
+      "distrito": "Chincha Alta",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0679746",
+      "nombre": "Servulo Gutierrez Alarcon",
+      "formacion": "Artística",
+      "departamento": "Ica",
+      "provincia": "Ica",
+      "distrito": "Ica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1102763",
+      "nombre": "9 De Mayo",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Concepcion",
+      "distrito": "San Jose De Quero",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0921015",
+      "nombre": "Acolla",
+      "formacion": "Artística",
+      "departamento": "Junín",
+      "provincia": "Jauja",
+      "distrito": "Acolla",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0567313",
+      "nombre": "Adolfo Vienrich",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Tarma",
+      "distrito": "Tarma",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0697268",
+      "nombre": "Andres Avelino Caceres Dorregaray",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Huancayo",
+      "distrito": "San Agustin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1314061",
+      "nombre": "Ashaninka",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Satipo",
+      "distrito": "Rio Tambo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0736256",
+      "nombre": "Canipaco",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Huancayo",
+      "distrito": "Chacapampa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0920736",
+      "nombre": "De Concepcion",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Concepcion",
+      "distrito": "Nueve De Julio",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733179",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Huancayo",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Huancayo",
+      "distrito": "Pilcomayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733161",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Mazamari",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Satipo",
+      "distrito": "Mazamari",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0925057",
+      "nombre": "Formacion Artistica",
+      "formacion": "Artística",
+      "departamento": "Junín",
+      "provincia": "Tarma",
+      "distrito": "San Pedro De Cajas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0609370",
+      "nombre": "Gustavo Allende Llaveria",
+      "formacion": "Pedagógica",
+      "departamento": "Junín",
+      "provincia": "Tarma",
+      "distrito": "Tarma",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1214147",
+      "nombre": "Heroes De Sierra Lumi",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Concepcion",
+      "distrito": "Comas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0936856",
+      "nombre": "Humberto Yauri Martinez",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Junin",
+      "distrito": "Junin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1102722",
+      "nombre": "Jaime Cerron Palomino",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Chupaca",
+      "distrito": "Chongos Bajo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0920116",
+      "nombre": "Jose Maria Arguedas",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Huancayo",
+      "distrito": "Sicaya",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814723",
+      "nombre": "La Merced",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Chanchamayo",
+      "distrito": "Chanchamayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0798090",
+      "nombre": "La Oroya",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Yauli",
+      "distrito": "Santa Rosa De Sacco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814749",
+      "nombre": "Marco",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Jauja",
+      "distrito": "Marco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0920769",
+      "nombre": "Mario Gutierrez Lopez",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Concepcion",
+      "distrito": "Orcotuna",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0936708",
+      "nombre": "Meseta De Bombon",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Junin",
+      "distrito": "Carhuamayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1227982",
+      "nombre": "Pedro Monge Cordova",
+      "formacion": "Pedagógica",
+      "departamento": "Junín",
+      "provincia": "Jauja",
+      "distrito": "Jauja",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0937417",
+      "nombre": "Pichanaki",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Chanchamayo",
+      "distrito": "Pichanaqui",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1249796",
+      "nombre": "Puerto Libre",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Chanchamayo",
+      "distrito": "Perene",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0697276",
+      "nombre": "San Ignacio De Loyola",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Junin",
+      "distrito": "Junin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0937656",
+      "nombre": "San Martin De Pangoa",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Satipo",
+      "distrito": "Pangoa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0479048",
+      "nombre": "Santiago Antunez De Mayolo",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Huancayo",
+      "distrito": "Huancayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0795914",
+      "nombre": "Sausa",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Jauja",
+      "distrito": "Sausa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0697235",
+      "nombre": "Teodoro Peñaloza",
+      "formacion": "Pedagógica",
+      "departamento": "Junín",
+      "provincia": "Chupaca",
+      "distrito": "Chupaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0936096",
+      "nombre": "Teodoro Rivera Taipe",
+      "formacion": "Tecnológica",
+      "departamento": "Junín",
+      "provincia": "Satipo",
+      "distrito": "Satipo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1167220",
+      "nombre": "Ascope",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Ascope",
+      "distrito": "Ascope",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0702829",
+      "nombre": "Bellas Artes Macedonio De La Torre",
+      "formacion": "Artística",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Trujillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0724500",
+      "nombre": "Bolivar",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Bolivar",
+      "distrito": "Bolivar",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0811489",
+      "nombre": "Cachicadan",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Santiago De Chuco",
+      "distrito": "Cachicadan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0394098",
+      "nombre": "Carlos Valderrama",
+      "formacion": "Artística",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Trujillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1385079",
+      "nombre": "Cefop La Libertad",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Trujillo",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "1412212",
+      "nombre": "Chillia",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pataz",
+      "distrito": "Chillia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0723841",
+      "nombre": "Chocope",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Ascope",
+      "distrito": "Chocope",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1450899",
+      "nombre": "Ciro Alegria Bazan",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Chepen",
+      "distrito": "Chepen",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0690388",
+      "nombre": "David Sanchez Infante",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Pacasmayo",
+      "distrito": "San Pedro De Lloc",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0724492",
+      "nombre": "Erasmo Arellano Guillen",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pataz",
+      "distrito": "Pataz",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733187",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Trujillo",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Moche",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0758094",
+      "nombre": "Florencia De Mora",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Florencia De Mora",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0690966",
+      "nombre": "Guadalupe",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pacasmayo",
+      "distrito": "Guadalupe",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1165349",
+      "nombre": "Hector Vasquez Jimenez",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Santiago De Chuco",
+      "distrito": "Cachicadan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0734731",
+      "nombre": "Huamachuco",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Sanchez Carrion",
+      "distrito": "Huamachuco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1166057",
+      "nombre": "Huancaspata",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pataz",
+      "distrito": "Huancaspata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0634659",
+      "nombre": "Indoamerica",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Trujillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0803072",
+      "nombre": "Jorge Desmaison Seminario",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pacasmayo",
+      "distrito": "Pacasmayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0622969",
+      "nombre": "Jose Faustino Sanchez Carrion",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Sanchez Carrion",
+      "distrito": "Huamachuco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1172436",
+      "nombre": "Laredo",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Laredo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814798",
+      "nombre": "Libertad",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pataz",
+      "distrito": "Santiago De Challas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1167923",
+      "nombre": "Mache",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Otuzco",
+      "distrito": "Mache",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0660936",
+      "nombre": "Manuel Gonzales Prada",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "El Porvenir",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1155860",
+      "nombre": "Manuel Jesus Diaz Murrugarra",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Gran Chimu",
+      "distrito": "Cascas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0622936",
+      "nombre": "Nuestra Señora De La Asuncion",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Otuzco",
+      "distrito": "Otuzco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0622365",
+      "nombre": "Nueva Esperanza",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "La Esperanza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1166560",
+      "nombre": "Otuzco",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Otuzco",
+      "distrito": "Otuzco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0724708",
+      "nombre": "Paijan",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Ascope",
+      "distrito": "Paijan",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1249192",
+      "nombre": "Simon Sanchez Reyes",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Santiago De Chuco",
+      "distrito": "Mollebamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814848",
+      "nombre": "Taurija",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Pataz",
+      "distrito": "Taurija",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0623025",
+      "nombre": "Tayabamba",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Pataz",
+      "distrito": "Tayabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0588012",
+      "nombre": "Trujillo",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Trujillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0690545",
+      "nombre": "Victor Andres Belaunde",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Santiago De Chuco",
+      "distrito": "Santiago De Chuco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0757880",
+      "nombre": "Victor Raul Haya De La Torre",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Moche",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1165265",
+      "nombre": "Victor Raul Haya De La Torre",
+      "formacion": "Pedagógica",
+      "departamento": "La Libertad",
+      "provincia": "Santiago De Chuco",
+      "distrito": "Santiago De Chuco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0394106",
+      "nombre": "Virgilio Rodriguez Nache",
+      "formacion": "Artística",
+      "departamento": "La Libertad",
+      "provincia": "Trujillo",
+      "distrito": "Trujillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1193135",
+      "nombre": "Viru",
+      "formacion": "Tecnológica",
+      "departamento": "La Libertad",
+      "provincia": "Viru",
+      "distrito": "Viru",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814871",
+      "nombre": "Chongoyape",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Chongoyape",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1158385",
+      "nombre": "Ciudad Eten",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Eten",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1158922",
+      "nombre": "Edilberto Rivas Vasquez",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Cayalti",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1158914",
+      "nombre": "Enrique Lopez Albujar",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Ferreñafe",
+      "distrito": "Ferreñafe",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1130210",
+      "nombre": "Ernesto Lopez Mindreau",
+      "formacion": "Artística",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Chiclayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733211",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Chiclayo",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Reque",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1195890",
+      "nombre": "Illimo",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Lambayeque",
+      "distrito": "Illimo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0790758",
+      "nombre": "Monsefu",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Monsefu",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1157916",
+      "nombre": "Monseñor Francisco Gonzales Burga",
+      "formacion": "Pedagógica",
+      "departamento": "Lambayeque",
+      "provincia": "Ferreñafe",
+      "distrito": "Ferreñafe",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0669549",
+      "nombre": "Motupe",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Lambayeque",
+      "distrito": "Motupe",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0669515",
+      "nombre": "Olmos",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Lambayeque",
+      "distrito": "Olmos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814863",
+      "nombre": "Pascual Saco Y Oliveros",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Lambayeque",
+      "distrito": "Lambayeque",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0626192",
+      "nombre": "Republica Federal De Alemania",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Chiclayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0453761",
+      "nombre": "Sagrado Corazon De Jesus",
+      "formacion": "Pedagógica",
+      "departamento": "Lambayeque",
+      "provincia": "Chiclayo",
+      "distrito": "Jose Leonardo Ortiz",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1225325",
+      "nombre": "Yatraywasi",
+      "formacion": "Tecnológica",
+      "departamento": "Lambayeque",
+      "provincia": "Ferreñafe",
+      "distrito": "Incahuasi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1690312",
+      "nombre": "Aeronautico Suboficial Maestro De 2Da. Fap Manuel Polo Jimenez",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Santiago De Surco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065739",
+      "nombre": "Amauta Julio C. Tello",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Huarochiri",
+      "distrito": "Huarochiri",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065135",
+      "nombre": "Antenor Orrego Espinoza",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Chorrillos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0337915",
+      "nombre": "Argentina",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lima",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1114776",
+      "nombre": "Arte Dramatico Guillermo Ugarte Chamorro",
+      "formacion": "Artística",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lima",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065499",
+      "nombre": "Arturo Sabroso Montoya",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "La Victoria",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0326108",
+      "nombre": "Bellas Artes Del Peru",
+      "formacion": "Artística",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lima",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1232610",
+      "nombre": "Canta",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Canta",
+      "distrito": "Canta",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065572",
+      "nombre": "Carlos Cueto Fernandini",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Comas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065531",
+      "nombre": "Cañete",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Cañete",
+      "distrito": "Quilmana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1124601",
+      "nombre": "Centro De Formacion En Turismo - Cenfotur",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Barranco",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1124957",
+      "nombre": "Chancay",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Huaral",
+      "distrito": "Chancay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1661685",
+      "nombre": "De Las Fuerzas Armadas",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Rimac",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0337931",
+      "nombre": "Diseño Y Comunicacion",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lima",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065416",
+      "nombre": "Emilia Barcia Boniffatti",
+      "formacion": "Pedagógica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lima",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733229",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Puente Piedra",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Puente Piedra",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733237",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp San Bartolo",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "San Bartolo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1114412",
+      "nombre": "Escuela Nacional De Archivistica",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Pueblo Libre",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1663129",
+      "nombre": "Ete Sargento 2Do Fernando Lores Tenazoa",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Chorrillos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1529825",
+      "nombre": "Fe Y Alegria 61 - Santa Rafaela Maria",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Villa El Salvador",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1529833",
+      "nombre": "Fe Y Alegria 75",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "San Juan De Miraflores",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0605717",
+      "nombre": "General Oscar Arteta Terzi",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Jesus Maria",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0705012",
+      "nombre": "Gilda Liliana Ballivian Rosado",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "San Juan De Miraflores",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1672369",
+      "nombre": "Huando",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Huaral",
+      "distrito": "Huaral",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065291",
+      "nombre": "Huaycan",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Ate",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0787325",
+      "nombre": "Jatum Yauyos",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Yauyos",
+      "distrito": "Yauyos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1114693",
+      "nombre": "Jose Maria Arguedas",
+      "formacion": "Artística",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Comas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0450114",
+      "nombre": "Jose Pardo",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "La Victoria",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065010",
+      "nombre": "Juan Velasco Alvarado",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Villa Maria Del Triunfo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0623082",
+      "nombre": "Julio Cesar Tello",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Villa El Salvador",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065176",
+      "nombre": "Luis Negreiros Vega",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "San Martin De Porres",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1355676",
+      "nombre": "Lurin",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lurin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1249077",
+      "nombre": "Magda Portal - Cieneguilla",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Cieneguilla",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065655",
+      "nombre": "Manuel Arevalo Caceres",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Los Olivos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0732370",
+      "nombre": "Manuel Gonzalez Prada",
+      "formacion": "Pedagógica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Villa El Salvador",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1064971",
+      "nombre": "Manuel Seoane Corrales",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "San Juan De Lurigancho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0478412",
+      "nombre": "Maria Rosario Araoz Pinto",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "San Miguel",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065051",
+      "nombre": "Misioneros Monfortianos",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Chaclacayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1124072",
+      "nombre": "Monterrico",
+      "formacion": "Pedagógica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Santiago De Surco",
+      "gestion": "privada"
+    },
+    {
+      "codigo": "0326132",
+      "nombre": "Nacional De Ballet",
+      "formacion": "Artística",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Surquillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0332361",
+      "nombre": "Naciones Unidas",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Pueblo Libre",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1614262",
+      "nombre": "Nicanor Mujica Alvarez Calderon",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Huarochiri",
+      "distrito": "Matucana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065218",
+      "nombre": "Oyon",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Oyon",
+      "distrito": "Oyon",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065697",
+      "nombre": "Pacaran",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Cañete",
+      "distrito": "Pacaran",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1124833",
+      "nombre": "Pacaraos",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Huaral",
+      "distrito": "Pacaraos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065259",
+      "nombre": "Ramiro Priale Priale",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Lurigancho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065614",
+      "nombre": "San Francisco De Asis",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Villa Maria Del Triunfo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065374",
+      "nombre": "San Josemaria Escriva",
+      "formacion": "Pedagógica",
+      "departamento": "Lima",
+      "provincia": "Cañete",
+      "distrito": "San Vicente De Cañete",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065093",
+      "nombre": "San Pedro Del Valle De Mala",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Cañete",
+      "distrito": "Mala",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814343",
+      "nombre": "Santa Maria Magdalena",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Cajatambo",
+      "distrito": "Cajatambo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0644013",
+      "nombre": "Victor Raul Haya De La Torre",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Barranca",
+      "distrito": "Barranca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1065333",
+      "nombre": "Villa Maria",
+      "formacion": "Tecnológica",
+      "departamento": "Lima",
+      "provincia": "Lima",
+      "distrito": "Villa Maria Del Triunfo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1153519",
+      "nombre": "Amazonas - Yurimaguas",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Alto Amazonas",
+      "distrito": "Yurimaguas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1150739",
+      "nombre": "Cayetano Ardanza",
+      "formacion": "Pedagógica",
+      "departamento": "Loreto",
+      "provincia": "Datem Del Marañon",
+      "distrito": "Barranca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0803981",
+      "nombre": "Contamana",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Ucayali",
+      "distrito": "Contamana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1145309",
+      "nombre": "Damaso Laberge",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "Indiana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1147669",
+      "nombre": "De El Estrecho - Rio Putumayo",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Putumayo",
+      "distrito": "Putumayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1193259",
+      "nombre": "Edislao Mera Davila",
+      "formacion": "Pedagógica",
+      "departamento": "Loreto",
+      "provincia": "Ucayali",
+      "distrito": "Contamana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1335744",
+      "nombre": "El Milagro",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "San Juan Bautista",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733245",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Iquitos",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "San Juan Bautista",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1150861",
+      "nombre": "Fernando Lores Tenazoa",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "Fernando Lores",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0636811",
+      "nombre": "Fray Florencio Pascual Alegre Gonzalez",
+      "formacion": "Pedagógica",
+      "departamento": "Loreto",
+      "provincia": "Requena",
+      "distrito": "Requena",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0721688",
+      "nombre": "Joaquin Reategui Medina",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Loreto",
+      "distrito": "Nauta",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1148113",
+      "nombre": "Lagunas",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Alto Amazonas",
+      "distrito": "Lagunas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1539543",
+      "nombre": "Leonidas Lopez Chicae",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Mariscal Ramon Castilla",
+      "distrito": "Pebas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1148485",
+      "nombre": "Lorenzo Lujan Darjon",
+      "formacion": "Artística",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "Iquitos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0702902",
+      "nombre": "Loreto",
+      "formacion": "Pedagógica",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "Iquitos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1149459",
+      "nombre": "Manos Unidas",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Requena",
+      "distrito": "Requena",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0721696",
+      "nombre": "Mariscal Ramon Castilla",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Mariscal Ramon Castilla",
+      "distrito": "Ramon Castilla",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0595090",
+      "nombre": "Monseñor Elias Olazar",
+      "formacion": "Pedagógica",
+      "departamento": "Loreto",
+      "provincia": "Alto Amazonas",
+      "distrito": "Yurimaguas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0481143",
+      "nombre": "Pedro A. Del Aguila Hidalgo",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "Iquitos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1392695",
+      "nombre": "San Lorenzo",
+      "formacion": "Tecnológica",
+      "departamento": "Loreto",
+      "provincia": "Datem Del Marañon",
+      "distrito": "Barranca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0685164",
+      "nombre": "Victor Morey Peña",
+      "formacion": "Artística",
+      "departamento": "Loreto",
+      "provincia": "Maynas",
+      "distrito": "Iquitos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0934638",
+      "nombre": "Iberia-Tahuamanu",
+      "formacion": "Tecnológica",
+      "departamento": "Madre De Dios",
+      "provincia": "Tahuamanu",
+      "distrito": "Iberia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1128156",
+      "nombre": "Jorge Basadre Grohman",
+      "formacion": "Tecnológica",
+      "departamento": "Madre De Dios",
+      "provincia": "Tambopata",
+      "distrito": "Tambopata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0934570",
+      "nombre": "Manu",
+      "formacion": "Tecnológica",
+      "departamento": "Madre De Dios",
+      "provincia": "Manu",
+      "distrito": "Manu",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0688341",
+      "nombre": "Nuestra Señora Del Rosario",
+      "formacion": "Pedagógica",
+      "departamento": "Madre De Dios",
+      "provincia": "Tambopata",
+      "distrito": "Tambopata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1545623",
+      "nombre": "Alianza Ichuña Belgica",
+      "formacion": "Pedagógica",
+      "departamento": "Moquegua",
+      "provincia": "General Sanchez Cerro",
+      "distrito": "Ichuña",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1257369",
+      "nombre": "Alianza Renovada Ichuña Belgica",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "General Sanchez Cerro",
+      "distrito": "Ichuña",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1355692",
+      "nombre": "Centro De Formacion Agricola Moquegua",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "Mariscal Nieto",
+      "distrito": "Moquegua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1391747",
+      "nombre": "Chojata",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "General Sanchez Cerro",
+      "distrito": "Chojata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1126457",
+      "nombre": "De Los Andes",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "Mariscal Nieto",
+      "distrito": "Carumas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1391739",
+      "nombre": "Inmaculada Concepcion",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "General Sanchez Cerro",
+      "distrito": "Ubinas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0481093",
+      "nombre": "Jose Carlos Mariategui",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "Mariscal Nieto",
+      "distrito": "Samegua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0680959",
+      "nombre": "Luis E Valcarcel",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "Ilo",
+      "distrito": "Ilo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0567784",
+      "nombre": "Mercedes Cabello De Carbonera",
+      "formacion": "Pedagógica",
+      "departamento": "Moquegua",
+      "provincia": "Mariscal Nieto",
+      "distrito": "San Antonio",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1127349",
+      "nombre": "Omate",
+      "formacion": "Tecnológica",
+      "departamento": "Moquegua",
+      "provincia": "General Sanchez Cerro",
+      "distrito": "Omate",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1160159",
+      "nombre": "Alberto Pumayalla Diaz",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Pasco",
+      "distrito": "Huayllay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1160175",
+      "nombre": "Alexander Von Humboldt",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Oxapampa",
+      "distrito": "Villa Rica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0636050",
+      "nombre": "Alfred Nobel",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Pasco",
+      "distrito": "Huariaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0659003",
+      "nombre": "Daniel Alcides Carrion",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Daniel Alcides Carrion",
+      "distrito": "Yanahuanca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1550789",
+      "nombre": "Fernando Belaunde Terry",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Oxapampa",
+      "distrito": "Puerto Bermudez",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1160191",
+      "nombre": "Fray Angel J. Azagra Murillo",
+      "formacion": "Pedagógica",
+      "departamento": "Pasco",
+      "provincia": "Oxapampa",
+      "distrito": "Puerto Bermudez",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0575779",
+      "nombre": "Gamaniel Blanco Murillo",
+      "formacion": "Pedagógica",
+      "departamento": "Pasco",
+      "provincia": "Pasco",
+      "distrito": "Yanacancha",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0684092",
+      "nombre": "Oxapampa",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Oxapampa",
+      "distrito": "Oxapampa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0575746",
+      "nombre": "Pasco",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Pasco",
+      "distrito": "Yanacancha",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0744235",
+      "nombre": "Paucartambo",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Pasco",
+      "distrito": "Paucartambo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1377126",
+      "nombre": "Rodrigo Salazar Palacios",
+      "formacion": "Tecnológica",
+      "departamento": "Pasco",
+      "provincia": "Daniel Alcides Carrion",
+      "distrito": "Santa Ana De Tusi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0635995",
+      "nombre": "Almirante Miguel Grau",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "Veintiseis De Octubre",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180801",
+      "nombre": "Ayabaca",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Ayabaca",
+      "distrito": "Ayabaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1016401",
+      "nombre": "Canchaque",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Huancabamba",
+      "distrito": "Canchaque",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1206630",
+      "nombre": "Centro De Formacion Profesional Binacional",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Sullana",
+      "distrito": "Marcavelica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733278",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Piura",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "La Union",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0719674",
+      "nombre": "Hermanos Carcamo",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Paita",
+      "distrito": "Paita",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0512855",
+      "nombre": "Hno. Victorino Elorz Goicoechea",
+      "formacion": "Pedagógica",
+      "departamento": "Piura",
+      "provincia": "Sullana",
+      "distrito": "Sullana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0532226",
+      "nombre": "Huarmaca",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Huancabamba",
+      "distrito": "Huarmaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1187368",
+      "nombre": "Ignacio Merino",
+      "formacion": "Artística",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "Piura",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1016328",
+      "nombre": "Jose Eulogio Garrido Espinoza",
+      "formacion": "Pedagógica",
+      "departamento": "Piura",
+      "provincia": "Huancabamba",
+      "distrito": "Huancabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0702605",
+      "nombre": "Jose Maria Valle Riestra",
+      "formacion": "Artística",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "Piura",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1206671",
+      "nombre": "Juan Esteban Lopez Cruz",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Morropon",
+      "distrito": "Yamango",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180363",
+      "nombre": "Juan Jose Farfan Cespedes",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Sullana",
+      "distrito": "Sullana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0719807",
+      "nombre": "La Union",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "La Union",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180843",
+      "nombre": "Lizardo Montero Flores",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Ayabaca",
+      "distrito": "Montero",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180561",
+      "nombre": "Luciano Castillo Colonna",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Talara",
+      "distrito": "Pariñas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180686",
+      "nombre": "Luis Felipe Agurto Olaya",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Paita",
+      "distrito": "La Huaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180769",
+      "nombre": "Manuel Vegas Castillo",
+      "formacion": "Pedagógica",
+      "departamento": "Piura",
+      "provincia": "Ayabaca",
+      "distrito": "Ayabaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1016484",
+      "nombre": "Manuel Yarleque Espinoza",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "Catacaos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1208073",
+      "nombre": "Morropon",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Morropon",
+      "distrito": "Morropon",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0674622",
+      "nombre": "Nestor Samuel Martos Garrido",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Huancabamba",
+      "distrito": "Huancabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0356972",
+      "nombre": "Piura",
+      "formacion": "Pedagógica",
+      "departamento": "Piura",
+      "provincia": "Piura",
+      "distrito": "Veintiseis De Octubre",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1016286",
+      "nombre": "Ricardo Ramos Plata",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Sechura",
+      "distrito": "Sechura",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0560615",
+      "nombre": "San Andres",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Ayabaca",
+      "distrito": "Frias",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1016443",
+      "nombre": "Santo Domingo De Guzman",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Morropon",
+      "distrito": "Santo Domingo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180405",
+      "nombre": "Señor De Chocan",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Sullana",
+      "distrito": "Querecotillo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1180728",
+      "nombre": "Simon Bolivar",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Paita",
+      "distrito": "Amotape",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0622860",
+      "nombre": "Sullana",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Sullana",
+      "distrito": "Sullana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0674614",
+      "nombre": "Vicus",
+      "formacion": "Tecnológica",
+      "departamento": "Piura",
+      "provincia": "Morropon",
+      "distrito": "Chulucanas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1025279",
+      "nombre": "Acora",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Acora",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1026319",
+      "nombre": "Andres Avelino Caceres",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "San Antonio De Putina",
+      "distrito": "Putina",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0716779",
+      "nombre": "Ayaviri",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Melgar",
+      "distrito": "Ayaviri",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1273911",
+      "nombre": "Ayaviri",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "Melgar",
+      "distrito": "Ayaviri",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0630558",
+      "nombre": "Azangaro",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "Azangaro",
+      "distrito": "Azangaro",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1390004",
+      "nombre": "Chupa",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Azangaro",
+      "distrito": "Chupa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1025089",
+      "nombre": "De Cabanillas",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "San Roman",
+      "distrito": "Cabanillas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1798644",
+      "nombre": "De Crucero",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Carabaya",
+      "distrito": "Crucero",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1029297",
+      "nombre": "De Yunguyo",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Yunguyo",
+      "distrito": "Yunguyo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1029404",
+      "nombre": "Desaguadero",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Chucuito",
+      "distrito": "Desaguadero",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0630616",
+      "nombre": "Educacion Fisica Lampa",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "Lampa",
+      "distrito": "Lampa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733286",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Puno",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Puno",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1025683",
+      "nombre": "Huancane",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "Huancane",
+      "distrito": "Huancane",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1025691",
+      "nombre": "Huancane",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Huancane",
+      "distrito": "Huancane",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1027085",
+      "nombre": "Ilave",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "El Collao",
+      "distrito": "Ilave",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0481218",
+      "nombre": "Jose Antonio Encinas",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Puno",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1385426",
+      "nombre": "Jose Domingo Choquehuanca",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Azangaro",
+      "distrito": "Jose Domingo Choquehuanca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0630467",
+      "nombre": "Juli",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Chucuito",
+      "distrito": "Juli",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1027754",
+      "nombre": "Juli",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "Chucuito",
+      "distrito": "Juli",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0239970",
+      "nombre": "Juliaca",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "San Roman",
+      "distrito": "San Miguel",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0702837",
+      "nombre": "Juliaca",
+      "formacion": "Artística",
+      "departamento": "Puno",
+      "provincia": "San Roman",
+      "distrito": "Juliaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1024785",
+      "nombre": "Macusani",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Carabaya",
+      "distrito": "Macusani",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0481226",
+      "nombre": "Manuel Nuñez Butron",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "San Roman",
+      "distrito": "Juliaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1276492",
+      "nombre": "Mañazo",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Mañazo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1027564",
+      "nombre": "Moho",
+      "formacion": "Artística",
+      "departamento": "Puno",
+      "provincia": "Moho",
+      "distrito": "Moho",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1025824",
+      "nombre": "Muñani",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Azangaro",
+      "distrito": "Muñani",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1028554",
+      "nombre": "Nuñoa",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Melgar",
+      "distrito": "Nuñoa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1023514",
+      "nombre": "Pedro Vilcapaza",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Azangaro",
+      "distrito": "Azangaro",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1025584",
+      "nombre": "Pilcuyo",
+      "formacion": "Artística",
+      "departamento": "Puno",
+      "provincia": "El Collao",
+      "distrito": "Pilcuyo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0240135",
+      "nombre": "Puno",
+      "formacion": "Artística",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Puno",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0474320",
+      "nombre": "Puno",
+      "formacion": "Pedagógica",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Puno",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1028919",
+      "nombre": "San Juan Del Oro",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Sandia",
+      "distrito": "San Juan Del Oro",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1341759",
+      "nombre": "San Salvador",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Puno",
+      "distrito": "Capachica",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1351956",
+      "nombre": "Santa Lucia",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Lampa",
+      "distrito": "Santa Lucia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1580034",
+      "nombre": "Santa Rosa",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Melgar",
+      "distrito": "Santa Rosa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1396290",
+      "nombre": "Zepita",
+      "formacion": "Tecnológica",
+      "departamento": "Puno",
+      "provincia": "Chucuito",
+      "distrito": "Zepita",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1081116",
+      "nombre": "Alto Huallaga",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "Tocache",
+      "distrito": "Tocache",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0675850",
+      "nombre": "Alto Mayo",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "Moyobamba",
+      "distrito": "Moyobamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0760900",
+      "nombre": "Bellavista",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "Bellavista",
+      "distrito": "Bellavista",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0760843",
+      "nombre": "De Huallaga",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "Huallaga",
+      "distrito": "Saposoa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1590868",
+      "nombre": "El Dorado",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "El Dorado",
+      "distrito": "San Jose De Sisa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733294",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Tarapoto",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "San Martin",
+      "distrito": "La Banda De Shilcayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1081157",
+      "nombre": "Francisco Vigo Caballero",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "Tocache",
+      "distrito": "Uchiza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0576553",
+      "nombre": "Generalisimo Jose De San Martin",
+      "formacion": "Pedagógica",
+      "departamento": "San Martín",
+      "provincia": "Moyobamba",
+      "distrito": "Moyobamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0726414",
+      "nombre": "Gran Pajaten",
+      "formacion": "Pedagógica",
+      "departamento": "San Martín",
+      "provincia": "Mariscal Caceres",
+      "distrito": "Juanjui",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0676312",
+      "nombre": "Lamas",
+      "formacion": "Pedagógica",
+      "departamento": "San Martín",
+      "provincia": "Lamas",
+      "distrito": "Lamas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0521682",
+      "nombre": "Nor Oriental De La Selva",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "San Martin",
+      "distrito": "La Banda De Shilcayo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1096924",
+      "nombre": "Picota",
+      "formacion": "Pedagógica",
+      "departamento": "San Martín",
+      "provincia": "Picota",
+      "distrito": "Picota",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0675868",
+      "nombre": "Rioja",
+      "formacion": "Tecnológica",
+      "departamento": "San Martín",
+      "provincia": "Rioja",
+      "distrito": "Rioja",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0273979",
+      "nombre": "Tarapoto",
+      "formacion": "Pedagógica",
+      "departamento": "San Martín",
+      "provincia": "San Martin",
+      "distrito": "Tarapoto",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1078880",
+      "nombre": "Uchiza",
+      "formacion": "Pedagógica",
+      "departamento": "San Martín",
+      "provincia": "Tocache",
+      "distrito": "Uchiza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0551317",
+      "nombre": "Francisco De Paula Gonzales Vigil",
+      "formacion": "Tecnológica",
+      "departamento": "Tacna",
+      "provincia": "Tacna",
+      "distrito": "Alto De La Alianza",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1125723",
+      "nombre": "Francisco Laso",
+      "formacion": "Artística",
+      "departamento": "Tacna",
+      "provincia": "Tacna",
+      "distrito": "Tacna",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0310656",
+      "nombre": "Jose Jimenez Borja",
+      "formacion": "Pedagógica",
+      "departamento": "Tacna",
+      "provincia": "Tacna",
+      "distrito": "Tacna",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0697722",
+      "nombre": "Ramon Copaja",
+      "formacion": "Tecnológica",
+      "departamento": "Tacna",
+      "provincia": "Tarata",
+      "distrito": "Tarata",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1359041",
+      "nombre": "Señor De Locumba",
+      "formacion": "Tecnológica",
+      "departamento": "Tacna",
+      "provincia": "Jorge Basadre",
+      "distrito": "Locumba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1138270",
+      "nombre": "24 De Julio De Zarumilla",
+      "formacion": "Tecnológica",
+      "departamento": "Tumbes",
+      "provincia": "Zarumilla",
+      "distrito": "Zarumilla",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0510784",
+      "nombre": "Cap. Fap Jose Abelardo Quiñones",
+      "formacion": "Tecnológica",
+      "departamento": "Tumbes",
+      "provincia": "Tumbes",
+      "distrito": "Tumbes",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1144450",
+      "nombre": "Contralmirante Manuel Villar Olivera",
+      "formacion": "Tecnológica",
+      "departamento": "Tumbes",
+      "provincia": "Contralmirante Villar",
+      "distrito": "Zorritos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733328",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Tumbes",
+      "formacion": "Tecnológica",
+      "departamento": "Tumbes",
+      "provincia": "Zarumilla",
+      "distrito": "Zarumilla",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1275759",
+      "nombre": "Jose Antonio Encinas",
+      "formacion": "Pedagógica",
+      "departamento": "Tumbes",
+      "provincia": "Tumbes",
+      "distrito": "Tumbes",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0734103",
+      "nombre": "Atalaya",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Atalaya",
+      "distrito": "Raymondi",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0666479",
+      "nombre": "Bilingüe",
+      "formacion": "Pedagógica",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Yarinacocha",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1604206",
+      "nombre": "Carlos Laborde",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Atalaya",
+      "distrito": "Sepahua",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0817510",
+      "nombre": "Colonia Del Caco",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Iparia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0817544",
+      "nombre": "Eduardo Meza Saravia",
+      "formacion": "Artística",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Yarinacocha",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0584755",
+      "nombre": "Horacio Zeballos Gamez",
+      "formacion": "Pedagógica",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Yarinacocha",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1122308",
+      "nombre": "Masisea",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Masisea",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1379171",
+      "nombre": "Pablo Butz",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Campoverde",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1121789",
+      "nombre": "Padre Abad",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Padre Abad",
+      "distrito": "Padre Abad",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1303502",
+      "nombre": "Purus",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Purus",
+      "distrito": "Purus",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0584722",
+      "nombre": "Suiza",
+      "formacion": "Tecnológica",
+      "departamento": "Ucayali",
+      "provincia": "Coronel Portillo",
+      "distrito": "Calleria",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0729533",
+      "nombre": "Agustin Haya De La Torre",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Sihuas",
+      "distrito": "Sihuas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0681601",
+      "nombre": "Aija",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Aija",
+      "distrito": "Aija",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0699702",
+      "nombre": "Ancash",
+      "formacion": "Artística",
+      "departamento": "Áncash",
+      "provincia": "Huaraz",
+      "distrito": "Huaraz",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0905372",
+      "nombre": "Antonio Raimondi",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Yungay",
+      "distrito": "Yanama",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1316520",
+      "nombre": "Cabana",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Pallasca",
+      "distrito": "Cabana",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1101633",
+      "nombre": "Carhuaz",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Carhuaz",
+      "distrito": "Carhuaz",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0359729",
+      "nombre": "Carlos Salazar Romero",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Santa",
+      "distrito": "Nuevo Chimbote",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1384478",
+      "nombre": "Chacas",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Asuncion",
+      "distrito": "Acochaca",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0686618",
+      "nombre": "Chimbote",
+      "formacion": "Pedagógica",
+      "departamento": "Áncash",
+      "provincia": "Santa",
+      "distrito": "Nuevo Chimbote",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0644807",
+      "nombre": "Chiquian",
+      "formacion": "Pedagógica",
+      "departamento": "Áncash",
+      "provincia": "Bolognesi",
+      "distrito": "Chiquian",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1302363",
+      "nombre": "Copacabana",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Pallasca",
+      "distrito": "Llapo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0665984",
+      "nombre": "Daniel Villar",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Huaylas",
+      "distrito": "Caraz",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0723775",
+      "nombre": "De Casma",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Casma",
+      "distrito": "Casma",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0584672",
+      "nombre": "Eleazar Guzman Barron",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Huaraz",
+      "distrito": "Independencia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733070",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Chimbote",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Santa",
+      "distrito": "Nuevo Chimbote",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1733088",
+      "nombre": "Escuela De Educacion Superior Tecnico Profesional Pnp Yungay",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Yungay",
+      "distrito": "Yungay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0412189",
+      "nombre": "Huaraz",
+      "formacion": "Pedagógica",
+      "departamento": "Áncash",
+      "provincia": "Huaraz",
+      "distrito": "Independencia",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0723783",
+      "nombre": "Huarmey",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Huarmey",
+      "distrito": "Huarmey",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0597278",
+      "nombre": "Ignacio Amadeo Ramos Olivera",
+      "formacion": "Pedagógica",
+      "departamento": "Áncash",
+      "provincia": "Yungay",
+      "distrito": "Yungay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0681627",
+      "nombre": "Instituto Superior Pedagogico Publico",
+      "formacion": "Pedagógica",
+      "departamento": "Áncash",
+      "provincia": "Huari",
+      "distrito": "Huari",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0681619",
+      "nombre": "Juan Huarin",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Huari",
+      "distrito": "Huari",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0911891",
+      "nombre": "Llamellin",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Antonio Raymondi",
+      "distrito": "Llamellin",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1042571",
+      "nombre": "Narciso Villanueva Manzo",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Pallasca",
+      "distrito": "Conchucos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0684654",
+      "nombre": "Piscobamba",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Mariscal Luzuriaga",
+      "distrito": "Piscobamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0598367",
+      "nombre": "Pomabamba",
+      "formacion": "Pedagógica",
+      "departamento": "Áncash",
+      "provincia": "Pomabamba",
+      "distrito": "Pomabamba",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0814970",
+      "nombre": "Recuay",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Recuay",
+      "distrito": "Recuay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1001783",
+      "nombre": "Rio Santa",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Santa",
+      "distrito": "Santa",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1101195",
+      "nombre": "San Luis",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Carlos Fermin Fitzcarrald",
+      "distrito": "San Luis",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0849364",
+      "nombre": "San Marcos",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Huari",
+      "distrito": "San Marcos",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1393800",
+      "nombre": "San Nicolas",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Carlos Fermin Fitzcarrald",
+      "distrito": "San Nicolas",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1313402",
+      "nombre": "San Pedro",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Corongo",
+      "distrito": "Corongo",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1101641",
+      "nombre": "Señor De La Divina Misericordia",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Ocros",
+      "distrito": "Ocros",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "0905349",
+      "nombre": "Vicente Ferrer",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Yungay",
+      "distrito": "Yungay",
+      "gestion": "directa"
+    },
+    {
+      "codigo": "1001940",
+      "nombre": "Virgen De Guadalupe",
+      "formacion": "Tecnológica",
+      "departamento": "Áncash",
+      "provincia": "Santa",
+      "distrito": "Nepeña",
+      "gestion": "directa"
+    }
+  ]
+}

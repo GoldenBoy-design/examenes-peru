@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutos públicos del Perú y admisión SENATI | Exámenes Perú</title>
+    <meta name="description" content="Busca institutos y escuelas públicas de educación superior por departamento. Consulta su código modular y la admisión de SENATI por sede.">
+    <link rel="canonical" href="{{CANONICAL}}">
+{{FAVICONS}}
+{{ANALYTICS}}
+{{FONTS}}
+    <link rel="stylesheet" href="/chrome.css">
+    <link rel="stylesheet" href="/inicio.css">
+    <script src="/site.js" defer></script>
+    <script src="/institutos/directorio.js" defer></script>
+</head>
+<body>
+{{HEADER}}
+    <main class="shell institutes-page" id="contenido">
+        <header class="calendar-heading">
+            <h1>Institutos públicos del Perú</h1>
+            <p>Encuentra institutos y escuelas de educación superior por nombre, departamento o tipo de formación.</p>
+            <nav class="calendar-links" aria-label="Admisión y directorio">
+                <a href="/#calendario">Calendario de exámenes</a>
+                <a href="#senati">Admisión SENATI</a>
+                <a href="#padron">Buscar instituto</a>
+            </nav>
+        </header>
+        <section id="senati" class="senati-panel" aria-labelledby="senati-title">
+            <h2 id="senati-title">Admisión SENATI</h2>
+            <p>Elige la sede y la carrera para consultar su cronograma. El registro de postulación se realiza en el portal de SENATI y la matrícula se tramita por sede.</p>
+            <div class="calendar-links">
+                <a href="https://www.senati.edu.pe/admision">Consultar calendario por sede</a>
+                <a href="https://admision.senati.edu.pe/">Postular en línea</a>
+                <a href="https://www.senati.edu.pe/sedes">Ver sedes</a>
+            </div>
+        </section>
+        <section id="padron" aria-labelledby="institutes-title">
+            <h2 id="institutes-title">Directorio de institutos y escuelas públicas</h2>
+            <p class="section-copy">Sedes principales activas de formación tecnológica, pedagógica y artística, según el corte de ESCALE del {{CORTE}}. Para confirmar vacantes y fechas, consulta a tu institución.</p>
+            <p class="section-copy"><a href="{{FUENTE}}">Consultar el padrón de ESCALE</a> · <a href="https://www.gob.pe/21491-inscribirme-en-un-instituto-publico">Cómo postular a un instituto público</a></p>
+            <div class="directory-tools" id="institutes-filters" hidden>
+                <div class="directory-filter">
+                    <label for="institute-search">Nombre, provincia o código modular</label>
+                    <input type="search" id="institute-search" placeholder="Ej. Chancay o 1124957">
+                </div>
+                <div class="directory-filter">
+                    <label for="institute-region">Departamento</label>
+                    <select id="institute-region">
+                        <option value="">Todos los departamentos</option>
+{{REGIONES}}
+                    </select>
+                </div>
+                <div class="directory-filter">
+                    <label for="institute-kind">Formación</label>
+                    <select id="institute-kind">
+                        <option value="">Todos los tipos</option>
+                        <option>Tecnológica</option>
+                        <option>Pedagógica</option>
+                        <option>Artística</option>
+                    </select>
+                </div>
+            </div>
+            <p id="institutes-count" class="calendar-count" role="status">{{CANTIDAD}} registros</p>
+            <p id="institutes-empty" class="calendar-empty" hidden>Prueba con otro nombre, código modular o departamento.</p>
+            <ul class="institute-list" id="institute-list">
+{{INSTITUTOS}}
+            </ul>
+        </section>
+    </main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-24",
+  "revision": "2026-12-03",
   "eventos": [
     {
       "institucion": "uncp",
@@ -75,6 +75,13 @@
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante"
     },
     {
+      "institucion": "unalm",
+      "fecha": "2026-12-06",
+      "proceso": "Admisión 2027-I · Escolar, traslados externos y graduados o titulados",
+      "fuente": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027FINAL_V25_11_2026_Web.pdf",
+      "nota": "La modalidad escolar incluye a quienes egresaron de cuarto o cursan quinto de secundaria en 2026."
+    },
+    {
       "institucion": "unsaac",
       "fecha": "2026-12-12",
       "proceso": "Primera Oportunidad · Examen para escolares de quinto de secundaria",
@@ -102,10 +109,10 @@
       "proceso": "Admisión 2027, primera fase · Examen general, Iquitos",
       "inscripcion": {
         "inicio": "2026-10-01",
-        "fin": "2026-12-02"
+        "fin": "2026-12-04"
       },
-      "nota": "Inscripción extemporánea el 3 y 4 de diciembre.",
-      "fuente": "https://portal.unapiquitos.edu.pe/wp-content/uploads/2026/09/RR-1256-2026-UNAP.pdf"
+      "nota": "La inscripción regular cerró el 2 de diciembre. El 3 y el 4 corresponden a la inscripción extemporánea.",
+      "fuente": "https://admision.unapiquitos.edu.pe/cronograma?day=2026-12-13&month=2026-12&process=4"
     },
     {
       "institucion": "undc",
@@ -190,6 +197,22 @@
       "nota": "Fecha indicada en la fe de erratas del calendario. Consulta la inscripción en Admisión UNP."
     },
     {
+      "institucion": "unapuno",
+      "fecha": "2026-12-19",
+      "proceso": "Admisión CEPREUNA 2027-I · Primera etapa",
+      "fuente": "https://admision.unap.edu.pe/",
+      "inscripcion": { "inicio": "2026-12-14", "fin": "2026-12-17" },
+      "nota": "Preinscripción virtual del 7 al 17 de diciembre. Inscripción presencial del 14 al 17."
+    },
+    {
+      "institucion": "unapuno",
+      "fecha": "2026-12-20",
+      "proceso": "Admisión CEPREUNA 2027-I · Segunda etapa",
+      "fuente": "https://admision.unap.edu.pe/",
+      "inscripcion": { "inicio": "2026-12-14", "fin": "2026-12-17" },
+      "nota": "Preinscripción virtual del 7 al 17 de diciembre. Inscripción presencial del 14 al 17."
+    },
+    {
       "institucion": "unaaa",
       "fecha": "2026-12-20",
       "proceso": "Examen de admisión para quinto de secundaria",
@@ -240,6 +263,13 @@
       "nota": "Fecha indicada en la fe de erratas del calendario. Consulta la inscripción en Admisión UNP."
     },
     {
+      "institucion": "unitru",
+      "fecha": "2027-01-10",
+      "proceso": "CEPUNT II · Tercer examen sumativo",
+      "fuente": "https://admisionunt.info/index.php/cronograma",
+      "nota": "Evaluación presencial del centro preuniversitario en Trujillo."
+    },
+    {
       "institucion": "unap",
       "fecha": "2027-02-13",
       "proceso": "Admisión 2027 · Segunda fase, examen general en filiales",
@@ -277,6 +307,13 @@
       "fecha": "2027-02-21",
       "proceso": "Admisión 2027-1 · Evaluación del Talento",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante"
+    },
+    {
+      "institucion": "unalm",
+      "fecha": "2027-02-28",
+      "proceso": "Admisión 2027-I · Ordinario y otras modalidades",
+      "fuente": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027FINAL_V25_11_2026_Web.pdf",
+      "nota": "Traslados externos y graduados o titulados dependen de las vacantes que queden tras el examen de diciembre."
     },
     {
       "institucion": "unitru",
@@ -339,6 +376,14 @@
         "inicio": "2027-02-22",
         "fin": "2027-03-13"
       }
+    },
+    {
+      "institucion": "unaj",
+      "fecha": "2027-03-21",
+      "proceso": "Ingreso directo 2027-I · Segunda fase del CEPREUNAJ",
+      "fuente": "https://www.admision.unaj.edu.pe/cepreunaj?modality=50",
+      "inscripcion": { "inicio": "2026-12-01", "fin": "2027-01-11", "hora_cierre": "16:59" },
+      "nota": "El portal de Admisión indica que la evaluación comienza a las 8:00 a. m."
     }
   ]
 }

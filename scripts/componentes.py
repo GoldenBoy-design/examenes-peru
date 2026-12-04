@@ -119,6 +119,7 @@ def render_header(activa: str = "", skip_target: str = "#contenido") -> str:
     enlaces = [
         ("/#calendario", "Calendario", "calendario", False),
         ("/#directorio", "Universidades", "universidades", False),
+        ("/institutos/", "Institutos y SENATI", "institutos", False),
         ("/noticias/", "Noticias", "noticias", False),
         ("/historial/", "Historial", "historial", False),
         ("/guia-preparacion-examen-admision-peru/", "Guía", "guia", False),

@@ -163,6 +163,7 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
     registro = f'<p class="registration-state{" is-open" if abierta else ""}"{"" if estado_inscripcion else " hidden"}>{estado_inscripcion}</p>'
     return f"""
             <li class="event" data-fecha="{fecha.isoformat()}" data-tipo="{escape(institucion["tipo"])}"
+                data-nombre="{escape(institucion["nombre"])}" data-region="{escape(institucion["departamento"])}"
                 data-apertura="{escape(apertura)}" data-cierre="{cierre}" data-hora-cierre="{hora_cierre}">
                 <div class="event-date">{fecha_calendario_html(fecha)}{estado}</div>
                 <div class="event-detail">
