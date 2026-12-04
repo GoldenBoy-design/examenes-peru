@@ -7,6 +7,10 @@ const openToggle = document.getElementById('open-only');
 const dateOrder = document.getElementById('date-order');
 const calendarSearch = document.getElementById('calendar-search');
 const calendarCount = document.getElementById('calendar-count');
+const calendarEmpty = document.getElementById('calendar-empty');
+const showInstitutes = document.getElementById('show-institutes');
+const institutesPanel = document.getElementById('calendar-institutes');
+const instituteFilters = document.getElementById('calendar-institute-filters');
 const events = [...calendarEvents.children, ...pastEvents.children];
 
 function searchable(text) {
@@ -43,7 +47,20 @@ function daysBetween(isoStart, isoEnd) {
 
 function updateCalendar() {
     const { date: today, time: now } = peruDateTime();
-    const query = calendarSearch ? searchable(calendarSearch.value.trim()) : '';
+    const query = searchable(calendarSearch.value.trim());
+    const institutes = showInstitutes.checked;
+    institutesPanel.hidden = !institutes;
+    instituteFilters.hidden = !institutes;
+    publicToggle.disabled = institutes;
+    openToggle.disabled = institutes;
+    calendarCount.hidden = institutes;
+    if (institutes) {
+        calendarEvents.hidden = true;
+        calendarArchive.hidden = true;
+        calendarEmpty.hidden = true;
+        updateInstituteList(query, today, dateOrder.value);
+        return;
+    }
     orderCalendar(today);
 
     for (const event of events) {
@@ -88,11 +105,23 @@ function updateCalendar() {
     calendarCount.textContent = visible === 1 ? '1 fecha próxima' : `${visible} fechas próximas`;
     calendarEvents.hidden = !visible;
     calendarArchive.hidden = [...pastEvents.children].every(event => event.hidden);
-    document.getElementById('calendar-empty').hidden = Boolean(visible);
+    calendarEmpty.hidden = Boolean(visible);
 }
 
+const calendarQueries = { universities: '', institutes: '' };
+showInstitutes.checked = new URLSearchParams(location.search).get('vista') === 'institutos';
+showInstitutes.addEventListener('change', () => {
+    const [previous, current] = showInstitutes.checked
+        ? ['universities', 'institutes'] : ['institutes', 'universities'];
+    calendarQueries[previous] = calendarSearch.value;
+    calendarSearch.value = calendarQueries[current];
+    calendarSearch.placeholder = showInstitutes.checked
+        ? 'Busca por instituto, ciudad o código' : 'Busca por institución o ciudad';
+});
+if (showInstitutes.checked) calendarSearch.placeholder = 'Busca por instituto, ciudad o código';
+
 controls.addEventListener('change', updateCalendar);
-if (calendarSearch) calendarSearch.addEventListener('input', updateCalendar);
+calendarSearch.addEventListener('input', updateCalendar);
 controls.hidden = false;
 updateCalendar();
 

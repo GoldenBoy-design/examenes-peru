@@ -1,0 +1,119 @@
+{
+  "senati": {
+    "codigo": "senati",
+    "nombre": "SENATI",
+    "formacion": "Tecnológica",
+    "departamento": "Lima",
+    "ubicacion": "Independencia, Lima (sede central) y sedes en el país",
+    "periodo": "Por sede",
+    "proceso": "Admisión a carreras técnicas",
+    "nota": "Selecciona tu sede y carrera para consultar el cronograma y las vacantes.",
+    "fuente": "https://www.senati.edu.pe/admision",
+    "etiqueta": "Ver fechas por sede",
+    "postulacion": "https://admision.senati.edu.pe/"
+  },
+  "convocatorias": {
+    "0337915": {
+      "nombre": "Instituto Argentina",
+      "fecha": "2027-03",
+      "proceso": "Examen de admisión 2027",
+      "fuente": "https://istpargentina.edu.pe/admision/"
+    },
+    "0450114": {
+      "nombre": "Instituto José Pardo",
+      "fecha": "2025-04-27",
+      "proceso": "Examen de admisión 2025",
+      "fuente": "https://iestpjpardo.jedu.pe/registro-admision"
+    },
+    "0478412": {
+      "nombre": "Instituto María Rosario Aráoz Pinto",
+      "fuente": "https://www.gob.pe/institucion/iestpmrap/tema/admision",
+      "etiqueta": "Consultar admisión"
+    },
+    "0705012": {
+      "nombre": "Instituto Gilda Liliana Ballivián Rosado",
+      "fuente": "https://iestpgildaballivian.edu.pe/admision-matricula/admision",
+      "etiqueta": "Consultar admisión"
+    },
+    "1064971": {
+      "nombre": "Instituto Manuel Seoane Corrales",
+      "fecha": "2026-03-29",
+      "proceso": "Examen de admisión 2026",
+      "fuente": "https://seoane.edu.pe/admision/"
+    },
+    "1065572": {
+      "nombre": "Instituto Carlos Cueto Fernandini",
+      "fecha": "2026-03-29",
+      "proceso": "Examen de admisión 2026",
+      "fuente": "https://carloscueto.llapantech.com/admision/"
+    },
+    "1065291": {
+      "nombre": "Instituto Público Huaycán",
+      "proceso": "Admisión a carreras técnicas",
+      "fuente": "https://iestphuaycan.edu.pe/admision/",
+      "etiqueta": "Consultar admisión"
+    },
+    "1065416": {
+      "nombre": "Escuela Pública Emilia Barcia Boniffatti",
+      "ubicacion": "Miraflores, Lima",
+      "fecha": "2026-03-27",
+      "proceso": "Admisión 2026-I · Prueba escrita",
+      "nota": "La entrevista de la modalidad ordinaria fue el 28 de marzo.",
+      "fuente": "https://eesppemiliabarcia.edu.pe/new/eespp-ebb-admision-2026-i/"
+    },
+    "1114776": {
+      "nombre": "Escuela Nacional Superior de Arte Dramático (ENSAD)",
+      "fecha": "2026-04-11",
+      "proceso": "Admisión 2026 · Prueba de redacción y juicio crítico",
+      "nota": "La escuela aún no publica el cronograma del proceso 2027.",
+      "fuente": "https://www.ensad.edu.pe/serv-academicos/admision/"
+    },
+    "1124601": {
+      "nombre": "Centro de Formación en Turismo (CENFOTUR)",
+      "proceso": "Admisión a carreras de turismo y gastronomía",
+      "fuente": "https://www.gob.pe/es/institucion/cenfotur/tema/5587-admision",
+      "etiqueta": "Consultar admisión"
+    },
+    "1124957": {
+      "nombre": "IES Público Chancay",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027",
+      "nota": "La página oficial indica que el cronograma está pendiente de confirmación.",
+      "fuente": "https://iestpchancay.edu.pe/admision/2027.html",
+      "etiqueta": "Consultar admisión"
+    },
+    "0891838": {
+      "nombre": "Instituto Público Chivay",
+      "fecha": "2027-03-22",
+      "proceso": "Examen de admisión 2027-II",
+      "nota": "El comunicado de Secretaría Académica indica que el examen comienza a las 10:00 a. m.",
+      "fuente": "https://www.iestpchivay.edu.pe/admision-matriculas/admision-2027.html"
+    },
+    "0669515": {
+      "nombre": "Instituto Público Olmos",
+      "fecha": "2027-04",
+      "proceso": "Examen de admisión 2027",
+      "fuente": "https://istpolmos.edu.pe/admision/"
+    },
+    "1180363": {
+      "nombre": "Instituto Juan José Farfán Céspedes",
+      "periodo": "Agosto a diciembre",
+      "proceso": "Admisión 2027 por ingreso directo",
+      "nota": "El instituto anuncia la campaña hasta diciembre y exonera del examen a los postulantes de este proceso.",
+      "fuente": "https://www.iesjjfc.edu.pe/admision"
+    },
+    "0766766": {
+      "nombre": "Instituto Gustavo Eduardo Lanatta Luján",
+      "fecha": "2026-03-29",
+      "proceso": "Examen de admisión 2026 · Enfermería Técnica",
+      "fuente": "https://www.iestpgell.edu.pe/page/admision"
+    },
+    "1160191": {
+      "nombre": "Instituto Fray Ángel J. Azagra Murillo",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027-I",
+      "fuente": "https://fajam.edu.pe/admision/",
+      "etiqueta": "Consultar admisión"
+    }
+  }
+}

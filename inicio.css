@@ -212,7 +212,6 @@ h3 { font-size: 1.02rem; line-height: 1.35; }
     background: var(--white);
 }
 .calendar-heading h1 { font-size: clamp(1.8rem, 4.4vw, 3.45rem); letter-spacing: -.035em; }
-.calendar-links { display: flex; flex-wrap: wrap; gap: 5px 17px; margin-top: 10px; font-size: .88rem; font-weight: 700; }
 .calendar-count { margin-top: 12px; color: var(--muted); font-size: .85rem; font-weight: 600; }
 .calendar-count + .calendar-empty + .events { margin-top: 7px; }
 .section-heading {
@@ -624,16 +623,13 @@ h3 { font-size: 1.02rem; line-height: 1.35; }
 }
 .directory-actions .official-link { margin-top: 0; font-size: 0.79rem; }
 
-.institutes-page { padding-block: clamp(15px, 3vw, 36px) 45px; }
-.institutes-page section + section { margin-top: 26px; }
-.institutes-page .calendar-heading p { margin-top: 8px; color: var(--muted); }
-.senati-panel { padding: clamp(16px, 3vw, 28px); background: var(--navy); color: white; border-radius: 12px; }
-.senati-panel h2, .senati-panel a { color: white; }
-.senati-panel p { max-width: 62ch; margin-top: 6px; }
-.institute-list { display: grid; list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.institute-list li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px 18px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--white); }
-.institute-list h3 { color: var(--navy); }
-.institute-list p { color: var(--muted); font-size: .87rem; }
+.calendar-institute-filters { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 6px 10px; }
+.calendar-controls:has(input:disabled) { opacity: .64; cursor: default; }
+#calendar-institutes { margin-top: 18px; }
+#calendar-institutes .events { margin-top: 8px; }
+.event-period { display: block; color: var(--navy); font-weight: 700; font-size: .85rem; line-height: 1.4; overflow-wrap: anywhere; }
+.institute-event .official-link { display: block; }
+.institute-more { margin-top: 12px; }
 
 @media (max-width: 1080px) {
     .guides-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -656,7 +652,6 @@ h3 { font-size: 1.02rem; line-height: 1.35; }
     .calendar-filters { margin-top: 10px; padding: 8px; gap: 6px; }
     .calendar-search-wrap { flex-basis: 100%; }
     .calendar-controls { padding: 5px 8px; }
-    .institute-list li { grid-template-columns: minmax(0, 1fr); }
     .event-day { font-size: 1.95rem; }
     .institution-logo { width: 42px; height: 42px; flex-basis: 42px; }
     .prep { grid-template-columns: 1fr; }

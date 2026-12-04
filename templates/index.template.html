@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
     <link rel="stylesheet" href="/noticias.css">
     <script src="/site.js" defer></script>
+    <script src="/calendario-institutos.js" defer></script>
     <script src="/calendario.js" defer></script>
     <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
     <script src="/buscador.js" defer></script>
@@ -37,11 +38,6 @@
                 <header class="calendar-heading">
                     <h1 id="calendar-title">Calendario de exámenes de admisión</h1>
                     <p class="review-date">Perú · Actualizado el {{FECHA_REVISION}}</p>
-                    <nav class="calendar-links" aria-label="Oferta educativa">
-                        <a href="#directorio">Universidades</a>
-                        <a href="/institutos/">Institutos públicos</a>
-                        <a href="/institutos/#senati">Admisión SENATI</a>
-                    </nav>
                 </header>
                 <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
                     <div class="calendar-search-wrap">
@@ -49,16 +45,32 @@
                         <input type="search" id="calendar-search" placeholder="Busca por institución o ciudad">
                     </div>
                     <label class="calendar-controls calendar-order" for="date-order">Orden
-                        <select id="date-order" aria-controls="calendar-events">
+                        <select id="date-order" aria-controls="calendar-events institute-events">
                             <option value="asc">Más próxima primero</option>
                             <option value="desc">Más lejana primero</option>
                         </select>
                     </label>
                     <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
                     <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
+                    <label class="calendar-controls"><input type="checkbox" id="show-institutes" aria-controls="calendar-institutes"> Institutos públicos</label>
+                    <div class="calendar-institute-filters" id="calendar-institute-filters" hidden>
+                        <label class="calendar-controls calendar-order">Departamento
+                            <select id="institute-region" aria-controls="institute-events">
+                                <option value="">Todos</option>
+                            </select>
+                        </label>
+                        <label class="calendar-controls calendar-order">Formación
+                            <select id="institute-kind" aria-controls="institute-events">
+                                <option value="">Todas</option>
+                                <option>Tecnológica</option>
+                                <option>Pedagógica</option>
+                                <option>Artística</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
                 <p id="calendar-count" class="calendar-count" role="status">{{PROXIMOS_COUNT}} fechas próximas</p>
-                <p id="calendar-empty" class="calendar-empty"{{OCULTAR_SIN_EVENTOS}}>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a> o el <a href="/institutos/">directorio de institutos</a>.</p>
+                <p id="calendar-empty" class="calendar-empty"{{OCULTAR_SIN_EVENTOS}}>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a>.</p>
                 <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
 {{EVENTOS}}
                 </ul>
@@ -68,6 +80,13 @@
 {{EVENTOS_PASADOS}}
                     </ul>
                 </details>
+                <section id="calendar-institutes" aria-labelledby="calendar-institutes-title" hidden>
+                    <h2 id="calendar-institutes-title">Admisión en institutos públicos y SENATI</h2>
+                    <p class="section-copy">Consulta las fechas y los portales de admisión. Las próximas convocatorias de Lima tienen prioridad. <a href="https://escale.minedu.gob.pe/listadosrie/">Padrón de ESCALE</a></p>
+                    <p id="institute-status" class="calendar-count" role="status"></p>
+                    <ul class="events" id="institute-events" aria-label="Institutos públicos y SENATI" role="list"></ul>
+                    <button type="button" class="calendar-controls institute-more" id="institute-more" hidden>Ver más institutos</button>
+                </section>
             </section>
 
             <aside class="prep" aria-labelledby="prep-heading">
@@ -186,7 +205,6 @@
                     <div>
                         <h2>Directorio de universidades</h2>
                         <p class="section-copy">Busca por nombre, sigla o departamento entre las {{NACIONALES}} universidades nacionales licenciadas y la PUCP. Cada ficha incluye su portal y resolución de licenciamiento. <a href="{{FUENTE_SUNEDU}}">Consulta el padrón de SUNEDU</a>.</p>
-                        <p class="section-copy">Para carreras técnicas o formación docente, consulta los <a href="/institutos/">institutos públicos y SENATI</a>.</p>
                     </div>
                 </div>
                 <div class="directory-tools" id="directory-filter" hidden>

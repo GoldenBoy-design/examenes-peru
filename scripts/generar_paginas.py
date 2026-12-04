@@ -25,7 +25,6 @@ RUTAS = (
     RUTA_DICIEMBRE,
     "/guia-preparacion-examen-admision-peru/",
     "/historial/",
-    "/institutos/",
     "/practica-admision/",
     "/privacidad/",
     "/san-marcos/",
@@ -834,41 +833,6 @@ def generar_noticias(hoy=None) -> tuple:
     return tuple(rutas)
 
 
-def generar_institutos():
-    ruta = "/institutos/"
-    padron = json.loads((RAIZ / "data/institutos-publicos.json").read_text(encoding="utf-8"))
-    institutos = padron["institutos"]
-    regiones = sorted({item["departamento"] for item in institutos}, key=lambda region: region.replace("Á", "A"))
-    portales = {
-        "0478412": "https://www.gob.pe/institucion/iestpmrap/tema/admision",
-        "1124957": "https://iestpchancay.edu.pe/admision/2027.html",
-        "1160191": "https://fajam.edu.pe/admision/",
-    }
-    filas = []
-    for item in institutos:
-        codigo = escape(item["codigo"])
-        region = escape(item["departamento"])
-        formacion = escape(item["formacion"])
-        nombre = escape(item["nombre"])
-        ubicacion = ", ".join(dict.fromkeys((escape(item["distrito"]), escape(item["provincia"]), region)))
-        gestion = " · Pública de gestión privada" if item["gestion"] == "privada" else ""
-        enlace = f'<p>{enlace_oficial(portales[codigo], "Consultar admisión", item["nombre"])}</p>' if codigo in portales else ""
-        filas.append(f"""                <li id="instituto-{codigo}" data-region="{region}" data-kind="{formacion}">
-                    <div><h3>{nombre}</h3><p>{formacion}{gestion} · Código {codigo}</p></div>
-                    <div><p>{ubicacion}</p>{enlace}</div>
-                </li>""")
-
-    guardar_pagina(ruta, "institutos.template.html", {
-        "HEADER": render_header(activa="institutos"),
-        "CANONICAL": DOMINIO + ruta,
-        "CORTE": fecha_html(padron["corte"]),
-        "FUENTE": escape(padron["fuente"]),
-        "CANTIDAD": len(institutos),
-        "REGIONES": "\n".join(f'                        <option>{escape(region)}</option>' for region in regiones),
-        "INSTITUTOS": "\n".join(filas),
-    })
-
-
 def generar_agenda_diciembre():
     calendario = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
     universidades = {u["id"]: u for u in cargar_padron()["universidades"]}
@@ -955,6 +919,5 @@ def generar_sitemap(rutas):
 if __name__ == "__main__":
     generar_historiales()
     rutas_guias = generar_fichas_universidades()
-    generar_institutos()
     generar_agenda_diciembre()
     generar_sitemap(RUTAS + rutas_guias + generar_simulacros() + generar_noticias())
