@@ -1,7 +1,7 @@
 """Componentes reutilizables de cabecera, pie de página y catálogo de guías."""
 
 CONTACTO_EMAIL = "alfredbazan6@gmail.com"
-DOMINIO = "https://examenesperu.netlify.app"
+DOMINIO = "https://examenesperu.pages.dev"
 
 ADSENSE = (
     '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'

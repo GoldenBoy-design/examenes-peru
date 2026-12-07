@@ -19,7 +19,6 @@ from generar_html import (
 RUTA_DICIEMBRE = "/calendario/diciembre-2026/"
 RUTAS = (
     "/",
-    "/acceso/",
     "/acerca-de/",
     "/contacto/",
     RUTA_DICIEMBRE,
@@ -902,6 +901,7 @@ def generar_agenda_diciembre():
 
 
 def generar_sitemap(rutas):
+    hoy = ahora_lima().date().isoformat()
     mapa = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for ruta in rutas:
         pagina = RAIZ / ruta.strip("/") / "index.html"
@@ -909,6 +909,7 @@ def generar_sitemap(rutas):
             raise FileNotFoundError(f"Falta el HTML para la ruta pública {ruta}")
         url = ET.SubElement(mapa, "url")
         ET.SubElement(url, "loc").text = f"{DOMINIO}{ruta}"
+        ET.SubElement(url, "lastmod").text = hoy
 
     ET.indent(mapa, space="  ")
     with (RAIZ / "sitemap.xml").open("w", encoding="utf-8", newline="\n") as archivo:

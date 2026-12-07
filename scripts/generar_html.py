@@ -274,64 +274,101 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
     return "\n".join(paneles), "\n".join(indice)
 
 
+def formatear_fecha_tabla(fecha: date) -> str:
+    return f"{fecha.day:02d} de {MESES[fecha.month - 1]}, {fecha.year}"
+
+
+def formatear_inscripcion_tabla(inscripcion: dict, hoy_iso: str, hora_actual: str) -> str:
+    inicio = inscripcion.get("inicio")
+    fin = inscripcion.get("fin")
+    apertura = inicio or inscripcion.get("abierta_al", "")
+    hora_cierre = inscripcion.get("hora_cierre", "")
+
+    if inicio and fin:
+        di = date.fromisoformat(inicio)
+        df = date.fromisoformat(fin)
+        texto = f"{di.day:02d} {MESES[di.month - 1][:3]} - {df.day:02d} {MESES[df.month - 1][:3]}"
+    elif fin:
+        df = date.fromisoformat(fin)
+        texto = f"Hasta {df.day:02d} {MESES[df.month - 1][:3]}"
+    else:
+        return "Ver portal oficial"
+
+    vencida = bool(fin and (fin < hoy_iso or (fin == hoy_iso and hora_cierre and hora_cierre <= hora_actual)))
+    abierta = bool(apertura and fin and apertura <= hoy_iso and not vencida)
+    if abierta:
+        return f'{escape(texto)}<br><span class="inscripcion-open">Abierta</span>'
+    return escape(texto)
+
+
+def fila_tabla_portada(evento: dict, institucion: dict, ahora: datetime) -> str:
+    inst_id = institucion["id"]
+    siglas = institucion["siglas"]
+    nombre = institucion["nombre"]
+    provincia = institucion["departamento"]
+    proceso = evento["proceso"]
+    fecha = date.fromisoformat(evento["fecha"])
+    fecha_txt = formatear_fecha_tabla(fecha)
+    inscripcion_html = formatear_inscripcion_tabla(
+        evento.get("inscripcion", {}),
+        ahora.date().isoformat(),
+        ahora.strftime("%H:%M"),
+    )
+
+    logo_path = f"/logos/{inst_id}.png"
+    if (RAIZ / logo_path.lstrip("/")).is_file():
+        logo_inner = f'<img src="{escape(logo_path)}" alt="Logo {escape(siglas)}" width="34" height="34" loading="lazy" decoding="async">'
+    else:
+        logo_inner = escape(siglas)
+
+    pagina_propia = HISTORIALES_PROPIOS.get(inst_id)
+    if pagina_propia:
+        enlace = escape(pagina_propia)
+        texto_boton = "Ver fechas y requisitos"
+        target = ""
+    else:
+        enlace = escape(evento["fuente"])
+        texto_boton = "Más Info"
+        target = ' target="_blank" rel="noopener"'
+
+    return f"""<tr data-siglas="{escape(siglas)}">
+    <td class="universidad"><span class="logo-box">{logo_inner}</span><span class="uni-name">{escape(nombre)} ({escape(siglas)})</span></td>
+    <td class="provincia">{escape(provincia)}</td>
+    <td><span class="modalidad">{escape(proceso)}</span></td>
+    <td class="fecha" data-iso="{fecha.isoformat()}">{fecha_txt}</td>
+    <td>{inscripcion_html}</td>
+    <td><a href="{enlace}"{target} class="btn-info">{texto_boton}</a></td>
+</tr>"""
+
+
 def main(ahora=None):
     ahora = ahora or ahora_lima()
     hoy = ahora.date().isoformat()
     datos = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
     registro = cargar_padron()
     instituciones = {item["id"]: item for item in registro["universidades"]}
-    historial = cargar_historial()
-    simulacros = {simulacro.get("institucion", codigo) for codigo, simulacro in cargar_simulacros().items()}
     plantilla = (RAIZ / "templates/index.template.html").read_text(encoding="utf-8")
 
     def orden_institucion(institucion):
         return institucion["tipo"] != "publica", institucion["siglas"]
 
-    eventos = sorted(datos["eventos"], key=lambda evento: (evento["fecha"], orden_institucion(instituciones[evento["institucion"]])))
-    directorio = sorted(
-        instituciones.values(),
-        key=lambda u: (u["id"] != "unmsm", u["id"] not in HISTORIALES_PROPIOS, orden_institucion(u)),
+    eventos_vigentes = sorted(
+        (ev for ev in datos["eventos"] if ev["fecha"] >= hoy),
+        key=lambda evento: (evento["fecha"], orden_institucion(instituciones[evento["institucion"]])),
     )
-    regiones = sorted(
-        {u["departamento"] for u in directorio},
-        key=lambda region: "".join(letra for letra in normalize("NFD", region) if not combining(letra)),
-    )
-    opciones = "\n".join(f'                            <option value="{escape(region)}">{escape(region)}</option>' for region in regiones)
-    nacionales = sum(u["tipo"] == "publica" for u in directorio)
-    vigentes = [noticia for noticia in cargar_noticias() if noticia["fecha_examen"] >= hoy]
-    noticias, indice_noticias = portada_noticias(vigentes, instituciones)
-    proximos, archivo = [], []
-    for evento in eventos:
-        destino = proximos if evento["fecha"] >= hoy else archivo
-        destino.append(ficha_evento(evento, instituciones, historial, ahora))
+    filas = [fila_tabla_portada(ev, instituciones[ev["institucion"]], ahora) for ev in eventos_vigentes]
 
     html = (
         plantilla
         .replace("{{ADSENSE}}", ADSENSE)
         .replace("{{ANALYTICS}}", ANALYTICS)
         .replace("{{FAVICONS}}", FAVICONS_HTML)
-        .replace("{{FONTS}}", FONTS_HTML)
-        .replace("{{HEADER}}", render_header(activa="inicio", skip_target="#portada"))
-        .replace("{{FOOTER}}", render_footer())
-        .replace("{{GUIAS_UNIVERSIDADES}}", guias_destacadas_html())
-        .replace("{{PROXIMOS_COUNT}}", str(len(proximos)))
-        .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
-        .replace("{{NOTICIAS}}", noticias)
-        .replace("{{INDICE_NOTICIAS}}", indice_noticias)
-        .replace("{{OCULTAR_PORTADA}}", "" if vigentes else " hidden")
-        .replace("{{OCULTAR_SIN_NOTICIAS}}", " hidden" if vigentes else "")
-        .replace("{{EVENTOS}}", "\n".join(proximos))
-        .replace("{{EVENTOS_PASADOS}}", "\n".join(reversed(archivo)))
-        .replace("{{OCULTAR_ARCHIVO}}", "" if archivo else " hidden")
-        .replace("{{OCULTAR_SIN_EVENTOS}}", " hidden" if proximos else "")
-        .replace("{{DIRECTORIO}}", "\n".join(ficha_directorio(entrada, historial, simulacros) for entrada in directorio))
-        .replace("{{REGIONES}}", opciones)
-        .replace("{{NACIONALES}}", str(nacionales))
-        .replace("{{TOTAL_DIRECTORIO}}", str(len(directorio)))
-        .replace("{{FUENTE_SUNEDU}}", escape(registro["fuente"]))
+        .replace("{{FECHA_ACTUALIZACION}}", formatear_fecha_tabla(ahora.date()))
+        .replace("{{TOTAL_FILAS}}", str(len(filas)))
+        .replace("{{FILAS_UNIVERSIDADES}}", "\n".join(filas))
     )
     (RAIZ / "index.html").write_text(html, encoding="utf-8", newline="\n")
-    print(f"Portada generada con {len(eventos)} fechas cotejadas y {len(directorio)} portales de admisión.")
+    print(f"Portada generada (formato tabla ganadora) con {len(filas)} exámenes próximos verificados.")
 
 
 if __name__ == "__main__":
