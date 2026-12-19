@@ -51,6 +51,15 @@ function instituteCard(row, today) {
     const description = instituteNode('div');
     const place = instituteNode('div', 'event-location');
     const admission = instituteNode('div', 'event-deadline');
+    if (row.logo) {
+        const logo = instituteNode('span', 'institution-logo');
+        const img = document.createElement('img');
+        img.src = row.logo;
+        img.alt = `Logo de ${row.nombre}`;
+        img.loading = 'lazy';
+        logo.append(img);
+        detail.append(logo);
+    }
     description.append(instituteNode('h3', null, row.nombre), instituteNode('p', 'event-process', row.proceso));
     if (row.nota) description.append(instituteNode('p', 'event-note', row.nota));
     detail.append(description);

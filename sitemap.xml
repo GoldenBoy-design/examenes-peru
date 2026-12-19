@@ -1,127 +1,99 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://examenesperu.pages.dev/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/acerca-de/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/acceso/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/contacto/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/acerca-de/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/calendario/diciembre-2026/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/contacto/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/guia-preparacion-examen-admision-peru/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/calendario/diciembre-2026/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/historial/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/guia-preparacion-examen-admision-peru/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/practica-admision/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/historial/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/privacidad/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/practica-admision/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/san-marcos/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/privacidad/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/uni/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/san-marcos/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/unac/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/uni/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/unsaac/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/unac/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/unt/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/unsaac/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/unsa/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/unt/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/uncp/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/unsa/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/unc/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/uncp/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/pucp/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/unc/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/unap/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/pucp/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/unap/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/unac-2026-ii/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/unc/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/unac-2026-ii/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/cepre-uni-2027-1/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/unc/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/uni/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/cepre-uni-2027-1/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/san-marcos-medicina-2027-i/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/uni/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/simulacros/unmsm/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/san-marcos-medicina-2027-i/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/noticias/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/simulacros/unmsm/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/noticias/unsaac-primera-oportunidad-diciembre-2026/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/noticias/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/noticias/uni-ingreso-escolar-2027-1/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/noticias/unac-examen-general-diciembre-2026/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/noticias/unac-examen-general-diciembre-2026/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/noticias/unt-admision-ordinaria-2027-ii/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/noticias/unt-admision-ordinaria-2027-ii/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/noticias/uncp-primera-seleccion-2027/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.pages.dev/noticias/uncp-primera-seleccion-2027/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://examenesperu.netlify.app/noticias/unsaac-primera-oportunidad-diciembre-2026/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/uni-ingreso-escolar-2027-1/</loc>
   </url>
 </urlset>

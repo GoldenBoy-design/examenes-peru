@@ -17,7 +17,8 @@
       "nombre": "Instituto Argentina",
       "fecha": "2027-03",
       "proceso": "Examen de admisión 2027",
-      "fuente": "https://istpargentina.edu.pe/admision/"
+      "fuente": "https://istpargentina.edu.pe/admision/",
+      "logo": "/logos/institutos/0337915.png"
     },
     "0450114": {
       "nombre": "Instituto José Pardo",
@@ -39,7 +40,8 @@
       "nombre": "Instituto Manuel Seoane Corrales",
       "fecha": "2026-03-29",
       "proceso": "Examen de admisión 2026",
-      "fuente": "https://seoane.edu.pe/admision/"
+      "fuente": "https://seoane.edu.pe/admision/",
+      "logo": "/logos/institutos/1064971.png"
     },
     "1065572": {
       "nombre": "Instituto Carlos Cueto Fernandini",
@@ -51,7 +53,8 @@
       "nombre": "Instituto Público Huaycán",
       "proceso": "Admisión a carreras técnicas",
       "fuente": "https://iestphuaycan.edu.pe/admision/",
-      "etiqueta": "Consultar admisión"
+      "etiqueta": "Consultar admisión",
+      "logo": "/logos/institutos/1065291.png"
     },
     "1065416": {
       "nombre": "Escuela Pública Emilia Barcia Boniffatti",
@@ -87,7 +90,8 @@
       "fecha": "2027-03-22",
       "proceso": "Examen de admisión 2027-II",
       "nota": "El comunicado de Secretaría Académica indica que el examen comienza a las 10:00 a. m.",
-      "fuente": "https://www.iestpchivay.edu.pe/admision-matriculas/admision-2027.html"
+      "fuente": "https://www.iestpchivay.edu.pe/admision-matriculas/admision-2027.html",
+      "logo": "/logos/institutos/0891838.png"
     },
     "0669515": {
       "nombre": "Instituto Público Olmos",
@@ -114,6 +118,14 @@
       "proceso": "Admisión 2027-I",
       "fuente": "https://fajam.edu.pe/admision/",
       "etiqueta": "Consultar admisión"
+    },
+    "1065499": {
+      "nombre": "Instituto Arturo Sabroso Montoya",
+      "fecha": "2027-04",
+      "proceso": "Examen de admisión 2027",
+      "nota": "Inscripciones previstas entre enero y marzo. El instituto aún no precisa el día del examen.",
+      "fuente": "https://iestpasm.edu.pe/admision/",
+      "logo": "/logos/institutos/1065499.png"
     }
   }
 }

@@ -1,309 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-PE">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de exámenes de admisión en Perú | Fechas e inscripciones</title>
+    <meta name="description" content="Consulta las próximas fechas de exámenes de admisión, filtra las inscripciones abiertas y encuentra universidades, institutos públicos y admisión SENATI.">
+    <link rel="canonical" href="https://examenesperu.netlify.app/">
 {{FAVICONS}}
-    {{ADSENSE}}
-
-    <!-- ═══ SEO BÁSICO ═══ -->
-    <title>Exámenes de Admisión Perú 2026 - 2027: Fechas y Cronogramas</title>
-    <meta name="description" content="Cronograma de admisión universitaria en Perú 2026 y 2027 con próximas fechas verificadas para UNI, UNMSM, UNAC, UNSAAC, UNT, UNSA, PUCP, UNALM y más. Confirma inscripciones y requisitos en cada portal oficial.">
-    <meta name="author" content="PSY Team">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://examenesperu.pages.dev/">
-
-    <!-- ═══ OPEN GRAPH ═══ -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://examenesperu.pages.dev/">
-    <meta property="og:title" content="Exámenes de Admisión Perú 2026 - 2027: Fechas y Cronogramas">
-    <meta property="og:description" content="Próximas fechas verificadas de exámenes de admisión para universidades del Perú 2026 y 2027. Confirma inscripciones y requisitos en cada portal oficial.">
-    <meta property="og:image" content="https://examenesperu.pages.dev/logos/og-cover.png">
+    <meta property="og:url" content="https://examenesperu.netlify.app/">
+    <meta property="og:title" content="Calendario de exámenes de admisión en Perú">
+    <meta property="og:description" content="Revisa las próximas fechas de examen, los cierres de inscripción y la admisión por institución.">
+    <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
-
-    <!-- ═══ TWITTER CARD ═══ -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Exámenes de Admisión Perú 2026 - 2027: Fechas y Cronogramas">
-    <meta name="twitter:description" content="Próximas fechas verificadas de exámenes de admisión para universidades del Perú 2026 y 2027.">
-    <meta name="twitter:image" content="https://examenesperu.pages.dev/logos/og-cover.png">
-
-    <!-- ═══ GOOGLE ANALYTICS ═══ -->
+    <meta name="twitter:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+    {{ADSENSE}}
 {{ANALYTICS}}
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "name": "Exámenes Perú",
-          "url": "https://examenesperu.pages.dev/",
-          "inLanguage": "es-PE",
-          "description": "Cronograma verificado de próximos exámenes de admisión universitaria en Perú 2026 y 2027."
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "¿Qué fecha muestra la tabla?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Para cada universidad aparecen las próximas fechas verificadas en el registro de Exámenes Perú. El calendario puede cambiar; confirma siempre la fecha vigente y el temario en el portal oficial antes de postular."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Por qué una inscripción aparece como Ver portal oficial?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Significa que la resolución verificada fija el día del examen pero no publica aún el rango completo de inscripción o depende de cada sede. Consulta el sitio oficial de la universidad."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Dónde verifico requisitos, pagos y cambios de fecha?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "En el portal oficial enlazado en cada fila o en la ficha detallada de cada universidad. Las reglas, tarifas y plazos dependen exclusivamente de cada convocatoria."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Cómo organizo mi estudio si aún no conozco el temario?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Primero ubica la convocatoria y modalidad en la fuente oficial. Luego puedes usar nuestra guía de preparación y los simulacros resueltos gratuitos para practicar con tiempo."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --bg: #f7f4ee; --surface: #fffdf9; --surface-2: #efe8dc;
-            --ink: #1c1b18; --muted: #726c60; --accent: #b3492f;
-            --accent-soft: #f1ded3; --border: rgba(28,27,24,0.12);
-            --ticker-bg: #d1442f; --ticker-text: #ffd7a8; --ticker-bolt: #ffe27a;
-            --open-bg: #e4f3ea; --open-ink: #17603c;
-            --font-display: 'Fraunces', Georgia, serif;
-            --font-body: 'Inter', "Segoe UI", sans-serif;
-        }
-        body { font-family: var(--font-body); background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.7; font-size: 16px; }
-        .container { max-width: 1300px; margin: 0 auto; background: var(--surface); overflow: hidden; }
-        header { padding: 48px 56px 28px; background: var(--surface); position: relative; }
-        .eyebrow { display: inline-block; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-        h1 { font-family: var(--font-display); font-weight: 600; font-size: 2.5rem; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 10px; line-height: 1.18; }
-        .subtitle { color: var(--muted); font-size: 1.05rem; }
-        .fecha-actual { margin-top: 8px; color: #7a7265; font-size: .84rem; }
-        .ticker-wrap { margin: 28px 0 0; background: var(--ticker-bg); border-radius: 999px; overflow: hidden; }
-        .ticker-track { display: inline-flex; white-space: nowrap; padding: 13px 0; animation: ticker-scroll 26s linear infinite; will-change: transform; }
-        .ticker-item { display: inline-flex; align-items: center; gap: 20px; padding: 0 20px; font-weight: 700; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ticker-text); }
-        .ticker-item .bolt { color: var(--ticker-bolt); font-size: .9rem; }
-        @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
-
-        .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 56px 0; border-top: 1px solid var(--border); margin-top: 24px; }
-        .table-search { width: 100%; max-width: 380px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: .92rem; }
-        .table-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
-        .table-count { font-size: .86rem; color: var(--muted); font-weight: 500; }
-
-        .table-container { padding: 18px 56px 40px; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 880px; }
-        thead { border-bottom: 2px solid var(--ink); }
-        th { padding: 14px 16px 14px 0; text-align: left; font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
-        td { padding: 16px 16px 16px 0; border-top: 1px solid var(--border); vertical-align: middle; }
-        tbody tr { transition: background .15s ease; }
-        tbody tr:hover { background: var(--accent-soft); }
-        tbody tr:hover td { color: var(--ink); }
-        td.universidad { display: flex; align-items: center; gap: 14px; font-weight: 600; color: var(--ink); }
-        .logo-box { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex-shrink: 0; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); overflow: hidden; font-size: .72rem; font-weight: 700; color: var(--accent); }
-        .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-        .provincia { color: var(--muted); white-space: nowrap; }
-        .fecha { color: #3d3932; font-family: var(--font-display); font-weight: 600; white-space: nowrap; }
-        .modalidad { display: inline-block; padding: 6px 11px; background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent); border-radius: 10px; font-size: .79rem; font-weight: 600; line-height: 1.35; }
-        .inscripcion-open { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--open-bg); color: var(--open-ink); font-size: .72rem; font-weight: 700; }
-        .btn-info { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; background: transparent; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; border-radius: 100px; font-weight: 600; font-size: .83rem; transition: .15s ease; white-space: nowrap; }
-        .btn-info:hover { background: var(--ink); color: var(--surface); }
-        #fechaHeader { cursor: pointer; user-select: none; transition: color .2s; }
-        #fechaHeader:hover { color: var(--accent); }
-        .empty-msg { padding: 24px 0; color: var(--muted); font-size: .95rem; }
-
-        .intro-section { padding: 8px 56px 36px; max-width: 78ch; }
-        .intro-section p { color: #4a463e; margin-bottom: 14px; }
-        .intro-section a { color: var(--accent); font-weight: 500; }
-        .faq-section { padding: 8px 56px 40px; border-top: 1px solid var(--border); }
-        .faq-section h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; color: var(--ink); margin: 28px 0 20px; }
-        .faq-item { max-width: 78ch; margin-bottom: 20px; }
-        .faq-item h3 { font-size: 1.02rem; color: var(--ink); margin-bottom: 6px; }
-        .faq-item p { color: #4a463e; font-size: .95rem; }
-        .faq-item a { color: var(--accent); font-weight: 500; }
-
-        .site-links { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 0 56px 24px; font-size: .86rem; }
-        .site-links a { color: var(--accent); text-decoration: none; font-weight: 500; }
-        .site-links a:hover { text-decoration: underline; }
-        footer { border-top: 1px solid var(--border); padding: 24px 56px; text-align: center; color: var(--muted); font-size: .85rem; }
-        footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); }
-
-        @media (max-width: 768px) {
-            header, .table-toolbar, .table-container, .intro-section, .faq-section, .site-links, footer { padding-left: 18px; padding-right: 18px; }
-            header { padding-top: 32px; }
-            h1 { font-size: 1.65rem; }
-            th, td { padding: 12px 10px 12px 0; font-size: .87rem; }
-            .logo-box { width: 34px; height: 34px; }
-            .btn-info { width: 100%; }
-        }
-    </style>
+{{FONTS}}
+    <link rel="stylesheet" href="/chrome.css">
+    <link rel="stylesheet" href="/inicio.css">
+    <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
+    <link rel="stylesheet" href="/noticias.css">
+    <script src="/site.js" defer></script>
+    <script src="/calendario-institutos.js" defer></script>
+    <script src="/calendario.js" defer></script>
+    <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
+    <script src="/buscador.js" defer></script>
+    <script src="/portada.js" defer></script>
 </head>
 <body>
-<div class="container">
-    <header>
-        <span class="eyebrow">Admisión 2026 – 2027</span>
-        <h1>PRÓXIMOS EXÁMENES DE ADMISIÓN PERÚ</h1>
-        <p class="subtitle">Universidades del Perú · Cronograma verificado 2026 / 2027</p>
-        <p class="fecha-actual">Listado actualizado el {{FECHA_ACTUALIZACION}}</p>
+{{HEADER}}
+    <main id="portada">
+        <div class="shell primary-grid">
+            <section class="calendar" id="calendario" aria-labelledby="calendar-title">
+                <header class="calendar-heading">
+                    <h1 id="calendar-title">Calendario de exámenes de admisión</h1>
+                    <p class="review-date">Perú · Actualizado el {{FECHA_REVISION}}</p>
+                </header>
+                <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
+                    <div class="calendar-search-wrap">
+                        <label class="sr-only" for="calendar-search">Buscar fechas por institución, ciudad o modalidad</label>
+                        <input type="search" id="calendar-search" placeholder="Busca por institución o ciudad">
+                    </div>
+                    <label class="calendar-controls calendar-order" for="date-order">Orden
+                        <select id="date-order" aria-controls="calendar-events institute-events">
+                            <option value="asc">Más próxima primero</option>
+                            <option value="desc">Más lejana primero</option>
+                        </select>
+                    </label>
+                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
+                    <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
+                    <label class="calendar-controls"><input type="checkbox" id="show-institutes" aria-controls="calendar-institutes"> Institutos públicos</label>
+                    <div class="calendar-institute-filters" id="calendar-institute-filters" hidden>
+                        <label class="calendar-controls calendar-order">Departamento
+                            <select id="institute-region" aria-controls="institute-events">
+                                <option value="">Todos</option>
+                            </select>
+                        </label>
+                        <label class="calendar-controls calendar-order">Formación
+                            <select id="institute-kind" aria-controls="institute-events">
+                                <option value="">Todas</option>
+                                <option>Tecnológica</option>
+                                <option>Pedagógica</option>
+                                <option>Artística</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <p id="calendar-count" class="calendar-count" role="status">{{PROXIMOS_COUNT}} fechas próximas</p>
+                <p id="calendar-empty" class="calendar-empty"{{OCULTAR_SIN_EVENTOS}}>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a>.</p>
+                <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
+{{EVENTOS}}
+                </ul>
+                <details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
+                    <summary>Consultar fechas pasadas</summary>
+                    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
+{{EVENTOS_PASADOS}}
+                    </ul>
+                </details>
+                <section id="calendar-institutes" aria-labelledby="calendar-institutes-title" hidden>
+                    <h2 id="calendar-institutes-title">Admisión en institutos públicos y SENATI</h2>
+                    <p class="section-copy">Consulta las fechas y los portales de admisión. Las próximas convocatorias de Lima tienen prioridad. <a href="https://escale.minedu.gob.pe/listadosrie/">Padrón de ESCALE</a></p>
+                    <p id="institute-status" class="calendar-count" role="status"></p>
+                    <ul class="events" id="institute-events" aria-label="Institutos públicos y SENATI" role="list"></ul>
+                    <button type="button" class="calendar-controls institute-more" id="institute-more" hidden>Ver más institutos</button>
+                </section>
+            </section>
 
-        <div class="ticker-wrap" aria-hidden="true">
-            <div class="ticker-track">
-                <span class="ticker-item">Fechas de examen verificadas <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Confirma la convocatoria en el portal oficial <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Inscripción y requisitos por universidad <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Enlaces directos a cada admisión <span class="bolt">⚡</span></span>
-                <span class="ticker-item">100% gratuito <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Fechas de examen verificadas <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Confirma la convocatoria en el portal oficial <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Inscripción y requisitos por universidad <span class="bolt">⚡</span></span>
-                <span class="ticker-item">Enlaces directos a cada admisión <span class="bolt">⚡</span></span>
-                <span class="ticker-item">100% gratuito <span class="bolt">⚡</span></span>
+            <aside class="prep" aria-labelledby="prep-heading">
+                <div class="university-finder">
+                    <div id="finder-enhanced" hidden>
+                        <label for="finder-input">Encuentra tu universidad</label>
+                        <div id="finder-field"></div>
+                        <p class="finder-hint">Busca por sigla (UNMSM, UNI, UNAC, UNT…) o región.</p>
+                    </div>
+                    <a class="finder-directory" href="#directorio">Explorar el directorio completo <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="prep-panel">
+                    <h2 id="prep-heading">Prepara tu postulación</h2>
+                    <div class="prep-links">
+                        <div>
+                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
+                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
+                        </div>
+                        <div>
+                            <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
+                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
+                        </div>
+                        <div>
+                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
+                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
+                        </div>
+                        <div>
+                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
+                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="checklist">
+                    <h3>Antes de elegir una fecha</h3>
+                    <ol class="steps">
+                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
+                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
+                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
+                    </ol>
+                </div>
+            </aside>
+        </div>
+
+        <div class="shell front-page">
+            <section class="guides-section" aria-labelledby="guides-title">
+                <div class="guides-heading">
+                    <div>
+                        <h2 id="guides-title">Guías detalladas por universidad</h2>
+                        <p>Consulta cronogramas verificados, modalidades, historial, ejercicios resueltos paso a paso y preguntas frecuentes.</p>
+                    </div>
+                    <a href="/historial/">Ver historial de todas las universidades <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="guides-grid">
+{{GUIAS_UNIVERSIDADES}}
+                </div>
+            </section>
+
+            <section class="front-news" aria-labelledby="front-news-title">
+                <header class="front-news-heading">
+                    <h2 id="front-news-title">Próximos exámenes destacados</h2>
+                    <a href="/noticias/">Todas las noticias <span aria-hidden="true">↗</span></a>
+                </header>
+                <div id="front-feature"{{OCULTAR_PORTADA}}>
+                    <div id="front-slides">
+{{NOTICIAS}}
+                    </div>
+                    <div class="front-navigation">
+                        <ul class="edition-list" id="front-edition" aria-label="Universidades destacadas">
+{{INDICE_NOTICIAS}}
+                        </ul>
+                        <div class="front-controls" id="front-controls" aria-label="Controles de noticias destacadas" role="group" hidden>
+                            <button type="button" id="front-prev" aria-label="Noticia anterior"><span aria-hidden="true">←</span></button>
+                            <span id="front-position" class="front-position"></span>
+                            <button type="button" id="front-next" aria-label="Noticia siguiente"><span aria-hidden="true">→</span></button>
+                            <button type="button" id="front-toggle" class="front-toggle"><span aria-hidden="true"></span><span>Pausar rotación</span></button>
+                        </div>
+                    </div>
+                    <p class="sr-only" id="front-announcement" role="status"></p>
+                </div>
+                <div class="front-empty" id="front-empty"{{OCULTAR_SIN_NOTICIAS}}>
+                    <p>Consulta las fechas más recientes en el calendario de convocatorias.</p>
+                    <a href="#calendario">Ver calendario <span aria-hidden="true">↓</span></a>
+                </div>
+            </section>
+        </div>
+
+        <div class="shell highlight-grid">
+            <section class="highlight highlight-agenda">
+                <div>
+                    <p class="guide-month">Diciembre 2026</p>
+                    <h2><a href="/calendario/diciembre-2026/">Agenda de admisión del mes</a></h2>
+                    <p>Compara exámenes que coinciden en la misma fecha, modalidades y cierres de inscripción.</p>
+                </div>
+            </section>
+            <section class="highlight highlight-marcos" aria-labelledby="highlight-sm">
+                <span class="highlight-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52"></span>
+                <div>
+                    <span class="highlight-kicker">UNMSM · 95 carreras y sedes</span>
+                    <h2 id="highlight-sm"><a href="/san-marcos/#puntajes">Puntajes de San Marcos</a></h2>
+                    <p>Compara mínimos y máximos por carrera y sede, filtra con tu puntaje y revisa solucionarios.</p>
+                </div>
+            </section>
+            <section class="highlight highlight-uni">
+                <span class="highlight-logo"><img src="/logos/uni.png" alt="" width="52" height="52"></span>
+                <div>
+                    <span class="highlight-kicker">UNI · Práctica y archivo</span>
+                    <h2><a href="/uni/#ejercicio">Practica para la UNI</a></h2>
+                    <p>Resuelve ejercicios paso a paso de Física y Matemática, y consulta los 13 solucionarios PDF.</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="directory" id="directorio">
+            <div class="shell">
+                <div class="section-heading">
+                    <div>
+                        <h2>Directorio de universidades</h2>
+                        <p class="section-copy">Busca por nombre, sigla o departamento entre las {{NACIONALES}} universidades nacionales licenciadas y la PUCP. Cada ficha incluye su portal y resolución de licenciamiento. <a href="{{FUENTE_SUNEDU}}">Consulta el padrón de SUNEDU</a>.</p>
+                    </div>
+                </div>
+                <div class="directory-tools" id="directory-filter" hidden>
+                    <div class="directory-filter">
+                        <label for="directory-search">Buscar universidad</label>
+                        <input type="search" id="directory-search" placeholder="Ej. San Marcos, UNI, Arequipa o Cusco">
+                    </div>
+                    <div class="directory-filter">
+                        <label for="directory-region">Departamento</label>
+                        <select id="directory-region">
+                            <option value="">Todos los departamentos</option>
+{{REGIONES}}
+                        </select>
+                    </div>
+                    <p class="directory-count" id="directory-count" role="status">{{TOTAL_DIRECTORIO}} universidades</p>
+                </div>
+                <p id="directory-empty" class="calendar-empty" role="status" hidden>No hay coincidencias. Prueba con otra sigla o ciudad.</p>
+                <ul class="directory-list" id="directory-list" role="list">
+{{DIRECTORIO}}
+                </ul>
             </div>
-        </div>
-    </header>
-
-    <div class="table-toolbar" id="calendario">
-        <input type="search" id="buscadorTabla" class="table-search" placeholder="Buscar universidad, sigla o región..." aria-label="Buscar universidad en la tabla">
-        <span class="table-count" id="contadorTabla">{{TOTAL_FILAS}} exámenes próximos registrados</span>
-    </div>
-
-    <div class="table-container">
-        <table id="tablaUniversidades">
-            <thead>
-                <tr>
-                    <th>Universidad</th>
-                    <th>Provincia</th>
-                    <th>Modalidad</th>
-                    <th id="fechaHeader" title="Clic para invertir el orden por fecha">Fecha de Examen ↕</th>
-                    <th>Inscripciones</th>
-                    <th>Link de Acceso</th>
-                </tr>
-            </thead>
-            <tbody>
-{{FILAS_UNIVERSIDADES}}
-            </tbody>
-        </table>
-        <p id="sinResultados" class="empty-msg" hidden>No encontramos universidades con esa búsqueda. Prueba con otra sigla o región.</p>
-    </div>
-
-    <div class="intro-section">
-        <p>Esta tabla reúne las próximas fechas de examen de admisión 2026 y 2027 verificadas con fuentes oficiales de universidades nacionales y privadas del Perú. Como los cronogramas pueden cambiar, confirma siempre la convocatoria, la inscripción y los requisitos en el portal oficial antes de realizar un trámite o pago.</p>
-        <p>Cada universidad define su propio proceso, modalidades y temario. También puedes consultar los <a href="/san-marcos/">puntajes de San Marcos 2027-I</a>, la <a href="/uni/">ficha de admisión UNI</a>, practicar con nuestros <a href="/simulacros/">simulacros resueltos gratis</a> o revisar la <a href="/guia-preparacion-examen-admision-peru/">guía de preparación</a>.</p>
-    </div>
-
-    <div class="faq-section">
-        <h2>Preguntas frecuentes sobre admisión universitaria en Perú</h2>
-        <div class="faq-item">
-            <h3>¿Qué fecha muestra la tabla?</h3>
-            <p>Para cada universidad aparecen las próximas fechas verificadas en el registro de Exámenes Perú. El calendario puede cambiar; confirma la fecha vigente y el temario en el portal oficial antes de postular.</p>
-        </div>
-        <div class="faq-item">
-            <h3>¿Por qué una inscripción aparece como “Ver portal oficial”?</h3>
-            <p>Significa que la resolución verificada fija el día del examen pero no detalla un rango único de inscripción o depende de cada sede. No confirma que el proceso esté cerrado; consulta el sitio oficial de la universidad.</p>
-        </div>
-        <div class="faq-item">
-            <h3>¿Dónde verifico requisitos, pagos y cambios de fecha?</h3>
-            <p>En el portal oficial enlazado en cada fila o en la ficha detallada de cada universidad. Las reglas, tarifas y fechas dependen exclusivamente de cada convocatoria.</p>
-        </div>
-        <div class="faq-item">
-            <h3>¿Cómo organizo mi estudio si aún no conozco el temario?</h3>
-            <p>Primero ubica la convocatoria y modalidad en la fuente oficial. Luego puedes usar nuestra <a href="/guia-preparacion-examen-admision-peru/">guía de preparación</a> y los <a href="/simulacros/">simulacros por universidad</a> para medir tu nivel.</p>
-        </div>
-    </div>
-
-    <nav class="site-links" id="directorio" aria-label="Secciones principales">
-        <a href="/san-marcos/">Puntajes San Marcos</a>
-        <a href="/uni/">Admisión UNI</a>
-        <a href="/calendario/diciembre-2026/">Agenda diciembre 2026</a>
-        <a href="/simulacros/">Simulacros resueltos</a>
-        <a href="/practica-admision/">Prueba diagnóstica</a>
-        <a href="/historial/">Historial y guías</a>
-        <a href="/noticias/">Noticias</a>
-        <a href="/guia-preparacion-examen-admision-peru/">Guía de preparación</a>
-        <a href="/acceso/">Mi cuenta y mapa</a>
-        <a href="/acerca-de/">Acerca de este sitio</a>
-        <a href="/contacto/">Contacto</a>
-        <a href="/privacidad/">Privacidad</a>
-    </nav>
-
-    <footer>
-        <p>© 2026 Exámenes Perú · PSY Team · Contacto: <a href="mailto:alfredbazan6@gmail.com">alfredbazan6@gmail.com</a></p>
-    </footer>
-</div>
-
-<script>
-    (function () {
-        const tbody = document.querySelector('#tablaUniversidades tbody');
-        const header = document.getElementById('fechaHeader');
-        const buscador = document.getElementById('buscadorTabla');
-        const contador = document.getElementById('contadorTabla');
-        const sinResultados = document.getElementById('sinResultados');
-        const filas = Array.from(tbody.rows);
-        let ascendente = false;
-
-        function normalizar(txt) {
-            return txt.toLocaleLowerCase('es-PE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        }
-
-        function ordenarPorFecha() {
-            const actuales = Array.from(tbody.rows);
-            actuales.sort((a, b) => {
-                const fa = a.querySelector('.fecha').dataset.iso || '';
-                const fb = b.querySelector('.fecha').dataset.iso || '';
-                return ascendente ? fa.localeCompare(fb) : fb.localeCompare(fa);
-            });
-            actuales.forEach((f) => tbody.appendChild(f));
-            header.textContent = 'Fecha de Examen ' + (ascendente ? '↑' : '↓');
-            ascendente = !ascendente;
-        }
-
-        function filtrarTabla() {
-            const q = normalizar(buscador.value.trim());
-            const exactaSigla = q && filas.some((f) => normalizar(f.dataset.siglas || '') === q);
-            const terminos = q ? q.split(/\s+/) : [];
-            let visibles = 0;
-            filas.forEach((fila) => {
-                const coincide = !q
-                    ? true
-                    : exactaSigla
-                        ? normalizar(fila.dataset.siglas || '') === q
-                        : terminos.every((t) => normalizar(fila.textContent).includes(t));
-                fila.hidden = !coincide;
-                if (coincide) visibles += 1;
-            });
-            contador.textContent = visibles === 1 ? '1 examen próximo' : visibles + ' exámenes próximos registrados';
-            sinResultados.hidden = visibles > 0;
-        }
-
-        header.addEventListener('click', ordenarPorFecha);
-        buscador.addEventListener('input', filtrarTabla);
-    })();
-</script>
+        </section>
+    </main>
+{{FOOTER}}
 </body>
 </html>

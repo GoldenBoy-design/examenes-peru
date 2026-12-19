@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://examenesperu.pages.dev/sitemap.xml
+Sitemap: https://examenesperu.netlify.app/sitemap.xml

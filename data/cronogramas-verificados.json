@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-03",
+  "revision": "2026-12-18",
   "eventos": [
     {
       "institucion": "uncp",
@@ -201,7 +201,10 @@
       "fecha": "2026-12-19",
       "proceso": "Admisión CEPREUNA 2027-I · Primera etapa",
       "fuente": "https://admision.unap.edu.pe/",
-      "inscripcion": { "inicio": "2026-12-14", "fin": "2026-12-17" },
+      "inscripcion": {
+        "inicio": "2026-12-14",
+        "fin": "2026-12-17"
+      },
       "nota": "Preinscripción virtual del 7 al 17 de diciembre. Inscripción presencial del 14 al 17."
     },
     {
@@ -209,7 +212,10 @@
       "fecha": "2026-12-20",
       "proceso": "Admisión CEPREUNA 2027-I · Segunda etapa",
       "fuente": "https://admision.unap.edu.pe/",
-      "inscripcion": { "inicio": "2026-12-14", "fin": "2026-12-17" },
+      "inscripcion": {
+        "inicio": "2026-12-14",
+        "fin": "2026-12-17"
+      },
       "nota": "Preinscripción virtual del 7 al 17 de diciembre. Inscripción presencial del 14 al 17."
     },
     {
@@ -382,8 +388,28 @@
       "fecha": "2027-03-21",
       "proceso": "Ingreso directo 2027-I · Segunda fase del CEPREUNAJ",
       "fuente": "https://www.admision.unaj.edu.pe/cepreunaj?modality=50",
-      "inscripcion": { "inicio": "2026-12-01", "fin": "2027-01-11", "hora_cierre": "16:59" },
+      "inscripcion": {
+        "inicio": "2026-12-01",
+        "fin": "2027-01-11",
+        "hora_cierre": "16:59"
+      },
       "nota": "El portal de Admisión indica que la evaluación comienza a las 8:00 a. m."
+    },
+    {
+      "institucion": "unas",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027 · Examen extraordinario por modalidades",
+      "fuente": "https://portalweb.unas.edu.pe/sites/default/files/CARTILLA%20DEL%20POSTULANTE%202027%20-%20UNAS.pdf",
+      "inscripcion": {},
+      "nota": "Consulta los plazos de inscripción en la fuente oficial."
+    },
+    {
+      "institucion": "unas",
+      "fecha": "2027-02-28",
+      "proceso": "Admisión 2027 · Examen ordinario II",
+      "fuente": "https://portalweb.unas.edu.pe/sites/default/files/CARTILLA%20DEL%20POSTULANTE%202027%20-%20UNAS.pdf",
+      "inscripcion": {},
+      "nota": "Consulta los plazos de inscripción en la fuente oficial."
     }
   ]
 }

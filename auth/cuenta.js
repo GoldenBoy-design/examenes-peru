@@ -80,7 +80,7 @@
             action: 'TEMPLATE',
             text: `[Exámenes Perú] ${rem.titulo}`,
             dates: `${ymd}/${nextDay}`,
-            details: `Recordatorio creado en Exámenes Perú (https://examenesperu.pages.dev/mi-cuenta/). Verifica siempre el portal oficial de la universidad.`,
+            details: `Recordatorio creado en Exámenes Perú (https://examenesperu.netlify.app/mi-cuenta/). Verifica siempre el portal oficial de la universidad.`,
         });
         return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
@@ -92,10 +92,10 @@
             'VERSION:2.0',
             'PRODID:-//Examenes Peru//Recordatorio//ES',
             'BEGIN:VEVENT',
-            `UID:ep-${rem.id}@examenesperu.pages.dev`,
+            `UID:ep-${rem.id}@examenesperu.netlify.app`,
             `DTSTART;VALUE=DATE:${ymd}`,
             `SUMMARY:${rem.titulo.replace(/[\r\n]/g, ' ')}`,
-            'DESCRIPTION:Recordatorio de Exámenes Perú (https://examenesperu.pages.dev/mi-cuenta/)',
+            'DESCRIPTION:Recordatorio de Exámenes Perú (https://examenesperu.netlify.app/mi-cuenta/)',
             'END:VEVENT',
             'END:VCALENDAR',
         ].join('\r\n');
