@@ -5,12 +5,17 @@
     "formacion": "Tecnológica",
     "departamento": "Lima",
     "ubicacion": "Independencia, Lima (sede central) y sedes en el país",
-    "periodo": "Por sede",
+    "periodo": "Inscripciones abiertas",
     "proceso": "Admisión a carreras técnicas",
-    "nota": "Selecciona tu sede y carrera para consultar el cronograma y las vacantes.",
+    "nota": "Consulta el cierre y las vacantes de tu carrera en el calendario oficial por sede.",
+    "plazos": [
+      "Independencia, Lima: la Escuela Superior anuncia inscripciones abiertas para 2027. El portal aún no indica el cierre.",
+      "Chimbote, Áncash: cierre indicado para el 3 de febrero a las 8:00 p. m. El calendario de la sede no especifica el año."
+    ],
     "fuente": "https://www.senati.edu.pe/admision",
     "etiqueta": "Ver fechas por sede",
-    "postulacion": "https://admision.senati.edu.pe/"
+    "postulacion": "https://admision.senati.edu.pe/",
+    "escuela": "https://escuelasuperior.senati.edu.pe/"
   },
   "convocatorias": {
     "0337915": {

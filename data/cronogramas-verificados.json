@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-18",
+  "revision": "2026-12-19",
   "eventos": [
     {
       "institucion": "uncp",
@@ -410,6 +410,178 @@
       "fuente": "https://portalweb.unas.edu.pe/sites/default/files/CARTILLA%20DEL%20POSTULANTE%202027%20-%20UNAS.pdf",
       "inscripcion": {},
       "nota": "Consulta los plazos de inscripción en la fuente oficial."
+    },
+    {
+      "institucion": "unc",
+      "fecha": "2026-12-20",
+      "proceso": "CEPUNC 2027-I · Segundo examen del segundo ciclo regular",
+      "fuente": "https://www.unc.edu.pe/2026/12/07/sorteo-de-comisiones-y-docentes-universitarios-para-cuidadores-de-aula-en-el-segundo-examen-cepunc-segundo-ciclo-regular-del-proceso-de-admision-2027-i/",
+      "inscripcion": {},
+      "nota": "Evaluación para participantes del CEPUNC."
+    },
+    {
+      "institucion": "unu",
+      "fecha": "2026-12-20",
+      "proceso": "Admisión 2027 · Segunda convocatoria, ordinario y reserva",
+      "fuente": "https://diarioahora.pe/wp-content/uploads/2026/12/EDICION-IMPRESA-AHORA-18.12.2026.pdf#page=5",
+      "inscripcion": {
+        "fin": "2026-12-17"
+      },
+      "nota": "El aviso de Admisión UNU indica cierre regular el 16 de diciembre y un día adicional para rezagados."
+    },
+    {
+      "institucion": "unjbg",
+      "fecha": "2027-01-17",
+      "proceso": "Admisión 2027-I · Fase I",
+      "fuente": "https://www.admision.unjbg.edu.pe/fase1",
+      "inscripcion": {
+        "inicio": "2026-11-30",
+        "fin": "2027-01-02"
+      },
+      "nota": "Para egresados de secundaria de 2025 y 2026. Requiere registro biométrico."
+    },
+    {
+      "institucion": "unheval",
+      "fecha": "2027-01-31",
+      "proceso": "CEPREVAL 2027 · Primer examen del ciclo C",
+      "fuente": "https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361",
+      "inscripcion": {
+        "inicio": "2026-12-01",
+        "fin": "2026-12-30"
+      },
+      "nota": "La evaluación empieza a las 9:20 a. m."
+    },
+    {
+      "institucion": "unjbg",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027-I · Examen extraordinario",
+      "fuente": "https://admision.unjbg.edu.pe/extraordinario",
+      "inscripcion": {
+        "inicio": "2026-12-28",
+        "fin": "2027-01-23"
+      },
+      "nota": "El registro biométrico en Tacna va del 28 al 30 de enero."
+    },
+    {
+      "institucion": "unprg",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027-I · Extraordinario para egresados de secundaria 2026",
+      "fuente": "https://admision.unprg.edu.pe/cronograma",
+      "inscripcion": {
+        "inicio": "2027-01-09",
+        "fin": "2027-01-28"
+      },
+      "nota": "El plazo de pago va del 6 al 27 de enero. La postulación es virtual."
+    },
+    {
+      "institucion": "unasam",
+      "fecha": "2027-02-14",
+      "proceso": "Admisión 2027-I · Exámenes tipo II y III",
+      "fuente": "https://admision.unasam.edu.pe/",
+      "inscripcion": {
+        "inicio": "2026-12-16",
+        "fin": "2027-02-04"
+      },
+      "nota": "El portal indica inscripción presencial para estas modalidades."
+    },
+    {
+      "institucion": "unheval",
+      "fecha": "2027-02-14",
+      "proceso": "Admisión 2027-II · Examen por modalidades",
+      "fuente": "https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-10"
+      },
+      "nota": "Los deportistas calificados tienen un cierre especial el 29 de enero."
+    },
+    {
+      "institucion": "unasam",
+      "fecha": "2027-02-28",
+      "proceso": "Admisión 2027-I · Examen ordinario y Medicina Humana",
+      "fuente": "https://admision.unasam.edu.pe/",
+      "inscripcion": {
+        "inicio": "2026-12-16",
+        "fin": "2027-02-17"
+      },
+      "nota": "Inscripción virtual o presencial."
+    },
+    {
+      "institucion": "unheval",
+      "fecha": "2027-02-28",
+      "proceso": "CEPREVAL 2027 · Segundo examen del ciclo C",
+      "fuente": "https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361",
+      "inscripcion": {
+        "inicio": "2026-12-01",
+        "fin": "2026-12-30"
+      },
+      "nota": "El examen de aptitudes y actitudes se desarrolla el 1 de marzo."
+    },
+    {
+      "institucion": "unheval",
+      "fecha": "2027-03-07",
+      "proceso": "Admisión 2027 · Selección General II",
+      "fuente": "https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361",
+      "inscripcion": {
+        "inicio": "2027-01-11",
+        "fin": "2027-02-24"
+      },
+      "nota": "En las secciones de la universidad, la inscripción comienza el 8 de febrero."
+    },
+    {
+      "institucion": "unjbg",
+      "fecha": "2027-03-07",
+      "proceso": "Admisión 2027-I · Fase II",
+      "fuente": "https://admision.unjbg.edu.pe/fase2",
+      "inscripcion": {
+        "inicio": "2027-01-25",
+        "fin": "2027-02-20"
+      },
+      "nota": "Examen simultáneo en Tacna, Jorge Basadre, Tarata y Candarave."
+    },
+    {
+      "institucion": "uns",
+      "fecha": "2027-01-24",
+      "proceso": "Admisión 2027 · Fase II · Ingresos especiales",
+      "fuente": "https://es.scribd.com/document/1076840056/Prospecto-2027-Final",
+      "inscripcion": {
+        "inicio": "2026-11-02",
+        "fin": "2027-01-21"
+      },
+      "nota": "Fecha del prospecto de la UNS (página 37, copia pública)."
+    },
+    {
+      "institucion": "uns",
+      "fecha": "2027-02-28",
+      "proceso": "Admisión 2027 · Fase II · Primer y segundo puesto",
+      "fuente": "https://es.scribd.com/document/1076840056/Prospecto-2027-Final",
+      "inscripcion": {
+        "inicio": "2026-11-02",
+        "fin": "2027-02-24"
+      },
+      "nota": "Fecha del prospecto de la UNS (página 37, copia pública)."
+    },
+    {
+      "institucion": "uns",
+      "fecha": "2027-03-21",
+      "proceso": "Admisión 2027 · Fase II · Examen preferente",
+      "fuente": "https://es.scribd.com/document/1076840056/Prospecto-2027-Final",
+      "inscripcion": {
+        "inicio": "2026-11-02",
+        "fin": "2027-03-17"
+      },
+      "nota": "Fecha del prospecto de la UNS (página 37, copia pública)."
+    },
+    {
+      "institucion": "uns",
+      "fecha": "2027-03-28",
+      "proceso": "Admisión 2027 · Fase II · Examen ordinario",
+      "fuente": "https://es.scribd.com/document/1076840056/Prospecto-2027-Final",
+      "inscripcion": {
+        "inicio": "2026-11-02",
+        "fin": "2027-03-24"
+      },
+      "nota": "Fecha del prospecto de la UNS (página 37, copia pública)."
     }
   ]
 }

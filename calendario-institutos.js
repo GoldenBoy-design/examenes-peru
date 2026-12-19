@@ -62,6 +62,9 @@ function instituteCard(row, today) {
     }
     description.append(instituteNode('h3', null, row.nombre), instituteNode('p', 'event-process', row.proceso));
     if (row.nota) description.append(instituteNode('p', 'event-note', row.nota));
+    for (const plazo of row.plazos || []) {
+        description.append(instituteNode('p', 'event-note', plazo));
+    }
     detail.append(description);
     place.append(instituteNode('p', 'deadline-label', 'Ubicación'), instituteNode('p', null, row.ubicacion));
     admission.append(instituteNode('p', 'deadline-label', 'Admisión'));
@@ -70,6 +73,7 @@ function instituteCard(row, today) {
     if (row.fuente) admission.append(instituteLink(row.fuente, row.etiqueta || sourceLabel));
     else admission.append(instituteNode('p', null, `Código modular ${row.codigo}`));
     if (row.postulacion) admission.append(instituteLink(row.postulacion, 'Postular en línea'));
+    if (row.escuela) admission.append(instituteLink(row.escuela, 'Ver admisión de la Escuela Superior'));
     item.append(instituteDate(row, today), detail, place, admission);
     return item;
 }
@@ -120,17 +124,17 @@ function updateInstituteList(query, today, order) {
     const words = query.split(/\s+/);
     const direction = order === 'desc' ? -1 : 1;
     function priority(row) {
-        if (row.codigo === 'senati') return 0;
-        if (row.fecha && row.fecha >= today.slice(0, row.fecha.length)) return row.departamento === 'Lima' ? 1 : 2;
-        if (row.fuente && row.departamento === 'Lima') return 3;
-        return row.departamento === 'Lima' ? 4 : row.fuente ? 5 : 6;
+        if (row.fecha) return row.fecha >= today.slice(0, row.fecha.length) ? 0 : 2;
+        if (row.codigo === 'senati') return 1;
+        return 3;
     }
     instituteMatches = instituteRecords.filter(row =>
         (!instituteRegion.value || row.departamento === instituteRegion.value) &&
         (!instituteKind.value || row.formacion === instituteKind.value) &&
         words.every(word => row.search.includes(word))
     ).sort((a, b) => priority(a) - priority(b) ||
-        (a.fecha && b.fecha ? direction * a.fecha.localeCompare(b.fecha) : Number(Boolean(b.fecha)) - Number(Boolean(a.fecha))) ||
+        (a.fecha && b.fecha ? direction * (priority(a) === 2 ? -1 : 1) * a.fecha.localeCompare(b.fecha) :
+            Number(b.departamento === 'Lima') - Number(a.departamento === 'Lima') || Number(Boolean(b.fuente)) - Number(Boolean(a.fuente))) ||
         a.nombre.localeCompare(b.nombre, 'es'));
 
     const count = instituteMatches.length;
