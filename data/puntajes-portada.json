@@ -1,0 +1,234 @@
+[
+  {
+    "institucion": "unmsm",
+    "nombre": "San Marcos",
+    "proceso": "Admisión 2027-I · Escuelas de Lima",
+    "fuente": "https://admision.unmsm.edu.pe/Website20271/A/A.html",
+    "carreras": [
+      {
+        "nombre": "Medicina Humana",
+        "maximo": "1776.750",
+        "minimo": "1404.500",
+        "ingresantes": 55,
+        "fuente": "https://admision.unmsm.edu.pe/Website20271/A/011/results.html"
+      },
+      {
+        "nombre": "Derecho",
+        "maximo": "1446.750",
+        "minimo": "1168.125",
+        "ingresantes": 90,
+        "fuente": "https://admision.unmsm.edu.pe/Website20271/A/022/results.html"
+      },
+      {
+        "nombre": "Psicología",
+        "maximo": "1304.000",
+        "minimo": "1070.625",
+        "ingresantes": 35,
+        "fuente": "https://admision.unmsm.edu.pe/Website20271/A/181/results.html"
+      },
+      {
+        "nombre": "Ingeniería de Sistemas",
+        "maximo": "1590.625",
+        "minimo": "1104.750",
+        "ingresantes": 35,
+        "fuente": "https://admision.unmsm.edu.pe/Website20271/A/201/results.html"
+      },
+      {
+        "nombre": "Administración",
+        "maximo": "1473.500",
+        "minimo": "982.000",
+        "ingresantes": 83,
+        "fuente": "https://admision.unmsm.edu.pe/Website20271/A/091/results.html"
+      },
+      {
+        "nombre": "Enfermería",
+        "maximo": "1337.125",
+        "minimo": "988.250",
+        "ingresantes": 39,
+        "fuente": "https://admision.unmsm.edu.pe/Website20271/A/013/results.html"
+      }
+    ]
+  },
+  {
+    "institucion": "unfv",
+    "nombre": "Federico Villarreal",
+    "proceso": "Admisión 2026 · Ordinario",
+    "fuente": "https://www.unfv.edu.pe/transparencia_estandar/Datos_Generales/Normas_Emitidas/Resoluciones/Consejo_Universitario/2026/Resolucion_R_Nro_6573_2026_CU_UNFV.pdf",
+    "carreras": [
+      {
+        "nombre": "Medicina",
+        "maximo": "500.00000000",
+        "minimo": "407.98245881",
+        "ingresantes": 74
+      },
+      {
+        "nombre": "Derecho",
+        "maximo": "428.48684410",
+        "minimo": "336.21711025",
+        "ingresantes": 60
+      },
+      {
+        "nombre": "Psicología",
+        "maximo": "409.24342205",
+        "minimo": "223.19079846",
+        "ingresantes": 142
+      },
+      {
+        "nombre": "Ingeniería de Sistemas",
+        "maximo": "500.00000000",
+        "minimo": "243.69518376",
+        "ingresantes": 75
+      },
+      {
+        "nombre": "Arquitectura",
+        "maximo": "500.00000000",
+        "minimo": "284.95614700",
+        "ingresantes": 60
+      },
+      {
+        "nombre": "Ingeniería Industrial",
+        "maximo": "489.74780735",
+        "minimo": "243.69518376",
+        "ingresantes": 75
+      }
+    ]
+  },
+  {
+    "institucion": "uni",
+    "nombre": "UNI",
+    "proceso": "Ingreso Escolar 2027-1 · Lima y Callao",
+    "fuente": "https://puntajes.admision.uni.edu.pe/ien-2027-1-lima-callao.html?publicacion=ien-2027-1-lima-callao",
+    "carreras": [
+      {
+        "nombre": "Ingeniería Civil",
+        "maximo": "553.200",
+        "minimo": "501.400",
+        "ingresantes": 6
+      },
+      {
+        "nombre": "Ingeniería de Sistemas",
+        "maximo": "514.200",
+        "minimo": "471.500",
+        "ingresantes": 5
+      },
+      {
+        "nombre": "Ingeniería Industrial",
+        "maximo": "481.200",
+        "minimo": "409.500",
+        "ingresantes": 5
+      },
+      {
+        "nombre": "Ingeniería Mecatrónica",
+        "maximo": "558.000",
+        "minimo": "529.900",
+        "ingresantes": 2
+      },
+      {
+        "nombre": "Ingeniería de Software",
+        "maximo": "535.800",
+        "minimo": "467.400",
+        "ingresantes": 3
+      },
+      {
+        "nombre": "Ciencia de la Computación",
+        "maximo": "554.400",
+        "minimo": "554.400",
+        "ingresantes": 1
+      }
+    ]
+  },
+  {
+    "institucion": "unsaac",
+    "nombre": "UNSAAC",
+    "proceso": "Admisión 2026-II · Ordinario",
+    "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/index.html",
+    "carreras": [
+      {
+        "nombre": "Medicina Humana",
+        "maximo": "19.75",
+        "minimo": "19.25",
+        "ingresantes": 13,
+        "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/205_1.html"
+      },
+      {
+        "nombre": "Ingeniería Civil",
+        "maximo": "19.25",
+        "minimo": "18.50",
+        "ingresantes": 19,
+        "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/108_1.html"
+      },
+      {
+        "nombre": "Derecho",
+        "maximo": "19.00",
+        "minimo": "17.75",
+        "ingresantes": 25,
+        "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/403_1.html"
+      },
+      {
+        "nombre": "Psicología",
+        "maximo": "18.25",
+        "minimo": "15.20",
+        "ingresantes": 18,
+        "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/409_1.html"
+      },
+      {
+        "nombre": "Odontología",
+        "maximo": "18.60",
+        "minimo": "13.75",
+        "ingresantes": 10,
+        "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/209_1.html"
+      },
+      {
+        "nombre": "Ingeniería Informática y de Sistemas",
+        "maximo": "19.00",
+        "minimo": "15.20",
+        "ingresantes": 25,
+        "fuente": "https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/112_1.html"
+      }
+    ]
+  },
+  {
+    "institucion": "unsa",
+    "nombre": "San Agustín de Arequipa",
+    "proceso": "Admisión 2027 · CPU Quintos, fase I",
+    "fuente": "https://www.unsa.edu.pe/wp-content/uploads/2022/11/reportes_ingresantes_cpuq2027R-PARA-IMAGENRR.pdf",
+    "carreras": [
+      {
+        "nombre": "Medicina",
+        "maximo": "92.28225800",
+        "minimo": "77.57172100",
+        "ingresantes": 13
+      },
+      {
+        "nombre": "Ingeniería Civil",
+        "maximo": "78.15030900",
+        "minimo": "68.58148600",
+        "ingresantes": 13
+      },
+      {
+        "nombre": "Derecho",
+        "maximo": "75.67569200",
+        "minimo": "61.79021500",
+        "ingresantes": 24
+      },
+      {
+        "nombre": "Psicología",
+        "maximo": "72.14458700",
+        "minimo": "56.13294600",
+        "ingresantes": 24
+      },
+      {
+        "nombre": "Ingeniería Industrial",
+        "maximo": "74.51194400",
+        "minimo": "62.67852400",
+        "ingresantes": 21
+      },
+      {
+        "nombre": "Ingeniería de Sistemas",
+        "maximo": "84.91755700",
+        "minimo": "73.64278600",
+        "ingresantes": 12
+      }
+    ]
+  }
+]

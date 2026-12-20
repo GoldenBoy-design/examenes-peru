@@ -677,7 +677,10 @@ def generar_noticias(hoy=None) -> tuple:
     noticias = cargar_noticias()
     instituciones = {item["id"]: item for item in cargar_padron()["universidades"]}
     rutas, proximas, anteriores = [ruta_indice], [], []
-    noticias.sort(key=lambda item: (item["fecha_examen"] < hoy, item.get("primera_jornada", item["fecha_examen"])))
+    noticias.sort(key=lambda item: (
+        item["fecha_examen"] < hoy, -date.fromisoformat(item["publicado"]).toordinal(),
+        item.get("primera_jornada", item["fecha_examen"]),
+    ))
     for noticia in noticias:
         inst_id = noticia["institucion"]
         institucion = instituciones[inst_id]

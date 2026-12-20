@@ -443,7 +443,7 @@ h3 { font-size: 1.02rem; line-height: 1.35; }
 }
 
 /* ===========================
-   SIDEBAR PREP PANEL
+   PUNTAJES Y ORIENTACIÓN
    =========================== */
 .prep {
     display: grid;
@@ -452,24 +452,84 @@ h3 { font-size: 1.02rem; line-height: 1.35; }
     position: sticky;
     top: 88px;
 }
-.prep-panel {
-    padding: 22px;
+.admission-score-jump { display: none; }
+.admission-scores {
+    min-width: 0;
     border: 1px solid var(--line);
-    border-top: 3px solid var(--navy);
-    border-radius: var(--radius-md);
+    border-radius: 16px;
     background: var(--white);
-    box-shadow: var(--shadow-xs);
+    box-shadow: 0 12px 30px rgba(18, 38, 66, .12);
+    scroll-margin-top: 100px;
+    overflow: hidden;
 }
-.prep-panel h2 { font-size: 1.42rem; }
-.prep-links { margin-top: 16px; }
-.prep-links div + div {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
+.admission-scores-heading {
+    padding: 20px 20px 18px;
+    border-top: 4px solid var(--gold);
+    background: linear-gradient(125deg, #122642, #244c75);
+    color: var(--white);
 }
-.prep-links h3 a { color: var(--navy); text-decoration: none; }
-.prep-links h3 a:hover { color: var(--red); text-decoration: underline; }
-.prep-links p { margin-top: 5px; color: var(--muted); font-size: 0.87rem; line-height: 1.55; }
+.admission-scores-heading h2 { color: inherit; font-size: 1.6rem; letter-spacing: -.025em; }
+.admission-scores-heading p { margin-top: 5px; color: #e5ebf3; font-size: .83rem; line-height: 1.4; }
+.score-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #f0f4f8;
+    color: var(--muted);
+    font-size: .8rem;
+}
+.score-controls[hidden] { display: none; }
+.score-controls button {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.score-controls button:hover { border-color: var(--navy); }
+#score-position { color: var(--navy); font-weight: 700; }
+#score-toggle { margin-inline-start: auto; }
+.score-slide { padding: 14px 14px 16px; }
+.score-university {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 66px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f1f5fa;
+}
+.score-university .institution-logo { width: 46px; height: 46px; flex-basis: 46px; }
+.score-university h3 { color: var(--navy); font-family: var(--serif); font-size: 1.18rem; line-height: 1.15; }
+.score-university p { margin-top: 2px; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.score-table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    color: var(--navy);
+    font-size: .79rem;
+    line-height: 1.32;
+    font-variant-numeric: tabular-nums;
+}
+.score-table th, .score-table td { padding: 8px 4px; text-align: right; }
+.score-table th:first-child { padding-left: 8px; text-align: left; }
+.score-table thead { color: #526681; font-size: .73rem; }
+.score-table tbody tr { background: #f5f7fa; height: 42px; }
+.score-table tbody tr:nth-child(even) { background: #edf2f8; }
+.score-table tbody th:first-child { border-radius: 7px 0 0 7px; }
+.score-table tbody td:last-child { border-radius: 0 7px 7px 0; padding-right: 7px; }
+.score-table tbody th { font-weight: 600; }
+.score-table td { white-space: nowrap; font-weight: 700; }
+.score-table td:last-child { color: var(--accent-dark); }
+.score-source .official-link { margin-top: 10px; }
 
 .checklist {
     padding: 20px;
@@ -637,6 +697,7 @@ h3 { font-size: 1.02rem; line-height: 1.35; }
 @media (max-width: 960px) {
     .primary-grid { grid-template-columns: 1fr; }
     .prep { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admission-score-jump { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 700; }
     .directory-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {

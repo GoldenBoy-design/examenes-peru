@@ -21,13 +21,10 @@
 {{FONTS}}
     <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/inicio.css">
-    <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
     <link rel="stylesheet" href="/noticias.css">
     <script src="/site.js" defer></script>
     <script src="/calendario-institutos.js" defer></script>
     <script src="/calendario.js" defer></script>
-    <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
-    <script src="/buscador.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
@@ -38,6 +35,7 @@
                 <header class="calendar-heading">
                     <h1 id="calendar-title">Calendario de exámenes de admisión</h1>
                     <p class="review-date">Perú · Actualizado el {{FECHA_REVISION}}</p>
+                    <a class="admission-score-jump" href="#puntajes">Ver puntajes de ingreso por carrera</a>
                 </header>
                 <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
                     <div class="calendar-search-wrap">
@@ -89,36 +87,23 @@
                 </section>
             </section>
 
-            <aside class="prep" aria-labelledby="prep-heading">
-                <div class="university-finder">
-                    <div id="finder-enhanced" hidden>
-                        <label for="finder-input">Encuentra tu universidad</label>
-                        <div id="finder-field"></div>
-                        <p class="finder-hint">Busca por sigla (UNMSM, UNI, UNAC, UNT…) o región.</p>
+            <aside class="prep" aria-label="Puntajes y preparación">
+                <section class="admission-scores" id="puntajes" aria-labelledby="scores-heading">
+                    <header class="admission-scores-heading">
+                        <h2 id="scores-heading">Puntajes de ingreso</h2>
+                        <p>Máximo y mínimo entre quienes obtuvieron vacante, con hasta tres decimales.</p>
+                    </header>
+                    <div class="score-controls" id="score-controls" role="group" aria-label="Controles de puntajes" hidden>
+                        <button type="button" id="score-prev" aria-label="Universidad anterior" aria-controls="score-slides"><span aria-hidden="true">←</span></button>
+                        <span id="score-position"></span>
+                        <button type="button" id="score-next" aria-label="Universidad siguiente" aria-controls="score-slides"><span aria-hidden="true">→</span></button>
+                        <button type="button" id="score-toggle" aria-controls="score-slides">Pausar</button>
                     </div>
-                    <a class="finder-directory" href="#directorio">Explorar el directorio completo <span aria-hidden="true">↓</span></a>
-                </div>
-                <div class="prep-panel">
-                    <h2 id="prep-heading">Prepara tu postulación</h2>
-                    <div class="prep-links">
-                        <div>
-                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
-                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
-                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
-                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
-                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
-                        </div>
+                    <p class="sr-only" id="score-announcement" aria-live="polite" aria-atomic="true"></p>
+                    <div id="score-slides">
+{{PUNTAJES}}
                     </div>
-                </div>
+                </section>
                 <div class="checklist">
                     <h3>Antes de elegir una fecha</h3>
                     <ol class="steps">

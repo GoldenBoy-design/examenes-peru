@@ -32,13 +32,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/inicio.css">
-    <link rel="stylesheet" href="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.css">
     <link rel="stylesheet" href="/noticias.css">
     <script src="/site.js" defer></script>
     <script src="/calendario-institutos.js" defer></script>
     <script src="/calendario.js" defer></script>
-    <script src="/vendor/accessible-autocomplete-3.0.2/accessible-autocomplete.min.js" defer></script>
-    <script src="/buscador.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
@@ -74,7 +71,8 @@
             <section class="calendar" id="calendario" aria-labelledby="calendar-title">
                 <header class="calendar-heading">
                     <h1 id="calendar-title">Calendario de exámenes de admisión</h1>
-                    <p class="review-date">Perú · Actualizado el <time datetime="2026-12-19">19 de diciembre de 2026</time></p>
+                    <p class="review-date">Perú · Actualizado el <time datetime="2026-12-20">20 de diciembre de 2026</time></p>
+                    <a class="admission-score-jump" href="#puntajes">Ver puntajes de ingreso por carrera</a>
                 </header>
                 <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
                     <div class="calendar-search-wrap">
@@ -106,62 +104,14 @@
                         </label>
                     </div>
                 </div>
-                <p id="calendar-count" class="calendar-count" role="status">39 fechas próximas</p>
+                <p id="calendar-count" class="calendar-count" role="status">41 fechas próximas</p>
                 <p id="calendar-empty" class="calendar-empty" hidden>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a>.</p>
                 <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
-
-            <li class="event" data-fecha="2026-12-19" data-tipo="publica"
-                data-nombre="Universidad Nacional del Altiplano" data-region="Puno"
-                data-apertura="2026-12-14" data-cierre="2026-12-17" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-19"><span class="event-day">19</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
-                <div class="event-detail">
-                    <span class="institution-logo"><img src="/logos/unapuno.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <h3>UNA Puno</h3>
-                        <p class="event-process">Admisión CEPREUNA 2027-I · Primera etapa</p>
-                    <p class="event-note">Preinscripción virtual del 7 al 17 de diciembre. Inscripción presencial del 14 al 17.</p>
-                    </div>
-                </div>
-                <div class="event-location">
-                    <p class="deadline-label">Ubicación</p>
-                    <p>Puno</p>
-                </div>
-                <div class="event-deadline">
-                    <p class="deadline-label">Inscripción</p>
-                    <p>Del <time datetime="2026-12-14">14 de diciembre de 2026</time> al <time datetime="2026-12-17">17 de diciembre de 2026</time></p>
-                    <p class="registration-state">Plazo vencido</p>
-                    <a class="official-link" href="https://admision.unap.edu.pe/" aria-label="Ver convocatoria oficial de UNA Puno">Ver convocatoria oficial</a>
-                </div>
-            </li>
-
-            <li class="event" data-fecha="2026-12-19" data-tipo="publica"
-                data-nombre="Universidad Nacional de Piura" data-region="Piura"
-                data-apertura="" data-cierre="" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-19"><span class="event-day">19</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
-                <div class="event-detail">
-                    <span class="institution-logo"><img src="/logos/unp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                    <div>
-                        <h3>UNP</h3>
-                        <p class="event-process">Admisión 2027-I · ADES para quinto de secundaria</p>
-                    <p class="event-note">Fecha indicada en la fe de erratas del calendario. Consulta la inscripción en Admisión UNP.</p>
-                    </div>
-                </div>
-                <div class="event-location">
-                    <p class="deadline-label">Ubicación</p>
-                    <p>Piura</p>
-                </div>
-                <div class="event-deadline">
-                    <p class="deadline-label">Inscripción</p>
-                    <p>Consulta el plazo en la fuente</p>
-                    <p class="registration-state" hidden></p>
-                    <a class="official-link" href="https://www.unp.edu.pe/transparenciaunp/download/resuniversitaria/2026/328-CU-2026FEDEERRATAS.pdf" aria-label="Ver convocatoria oficial de UNP">Ver convocatoria oficial</a>
-                </div>
-            </li>
 
             <li class="event" data-fecha="2026-12-20" data-tipo="publica"
                 data-nombre="Universidad Nacional del Altiplano" data-region="Puno"
                 data-apertura="2026-12-14" data-cierre="2026-12-17" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unapuno.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
@@ -185,7 +135,7 @@
             <li class="event" data-fecha="2026-12-20" data-tipo="publica"
                 data-nombre="Universidad Nacional Autónoma de Alto Amazonas" data-region="Loreto"
                 data-apertura="2026-10-06" data-cierre="2026-12-18" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unaaa.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
@@ -208,7 +158,7 @@
             <li class="event" data-fecha="2026-12-20" data-tipo="publica"
                 data-nombre="Universidad Nacional del Callao" data-region="Callao"
                 data-apertura="2026-10-13" data-cierre="2026-12-17" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
@@ -232,7 +182,7 @@
             <li class="event" data-fecha="2026-12-20" data-tipo="publica"
                 data-nombre="Universidad Nacional de Juliaca" data-region="Puno"
                 data-apertura="2026-08-24" data-cierre="2026-10-02" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unaj.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
@@ -256,7 +206,7 @@
             <li class="event" data-fecha="2026-12-20" data-tipo="publica"
                 data-nombre="Universidad Nacional de Cajamarca" data-region="Cajamarca"
                 data-apertura="" data-cierre="" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unc.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
@@ -280,7 +230,7 @@
             <li class="event" data-fecha="2026-12-20" data-tipo="publica"
                 data-nombre="Universidad Nacional de Ucayali" data-region="Ucayali"
                 data-apertura="" data-cierre="2026-12-17" data-hora-cierre="">
-                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-date"><time datetime="2026-12-20"><span class="event-day">20</span> <span class="event-month">diciembre 2026</span></time><span class="event-state">Hoy</span></div>
                 <div class="event-detail">
                     <span class="institution-logo"><img src="/logos/unu.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
@@ -298,6 +248,30 @@
                     <p>Hasta el <time datetime="2026-12-17">17 de diciembre de 2026</time></p>
                     <p class="registration-state">Plazo vencido</p>
                     <a class="official-link" href="https://diarioahora.pe/wp-content/uploads/2026/12/EDICION-IMPRESA-AHORA-18.12.2026.pdf#page=5" aria-label="Ver convocatoria oficial de UNU">Ver convocatoria oficial</a>
+                </div>
+            </li>
+
+            <li class="event" data-fecha="2026-12-27" data-tipo="publica"
+                data-nombre="Universidad Nacional de la Amazonía Peruana" data-region="Loreto"
+                data-apertura="2026-10-01" data-cierre="2026-12-04" data-hora-cierre="">
+                <div class="event-date"><time datetime="2026-12-27"><span class="event-day">27</span> <span class="event-month">diciembre 2026</span></time><span class="event-state" hidden></span></div>
+                <div class="event-detail">
+                    <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <h3><a href="/unap/">UNAP</a></h3>
+                        <p class="event-process">Admisión 2027, primera fase · Examen general reprogramado, Iquitos</p>
+                    <p class="event-note">Para postulantes debidamente inscritos en el examen del 13 de diciembre, salvo los separados del proceso. Sin pago adicional.</p>
+                    </div>
+                </div>
+                <div class="event-location">
+                    <p class="deadline-label">Ubicación</p>
+                    <p>Iquitos, Loreto</p>
+                </div>
+                <div class="event-deadline">
+                    <p class="deadline-label">Inscripción</p>
+                    <p>Del <time datetime="2026-10-01">1 de octubre de 2026</time> al <time datetime="2026-12-04">4 de diciembre de 2026</time></p>
+                    <p class="registration-state">Plazo vencido</p>
+                    <a class="official-link" href="https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas" aria-label="Ver convocatoria oficial de UNAP">Ver convocatoria oficial</a>
                 </div>
             </li>
 
@@ -322,6 +296,30 @@
                     <p>Del <time datetime="2026-11-02">2 de noviembre de 2026</time> al <time datetime="2026-12-28">28 de diciembre de 2026</time></p>
                     <p class="registration-state is-open">Inscripciones abiertas</p>
                     <a class="official-link" href="https://www.unica.edu.pe/transparencia/buscador/sistema/upload/archivos/2026/10/21/RR-1811-2026.pdf" aria-label="Ver convocatoria oficial de UNICA">Ver convocatoria oficial</a>
+                </div>
+            </li>
+
+            <li class="event" data-fecha="2027-01-10" data-tipo="publica"
+                data-nombre="Universidad Nacional de la Amazonía Peruana" data-region="Loreto"
+                data-apertura="2026-10-01" data-cierre="2026-12-15" data-hora-cierre="">
+                <div class="event-date"><time datetime="2027-01-10"><span class="event-day">10</span> <span class="event-month">enero 2027</span></time><span class="event-state" hidden></span></div>
+                <div class="event-detail">
+                    <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <h3><a href="/unap/">UNAP</a></h3>
+                        <p class="event-process">Profesionalización docente 2027 · Modalidad general reprogramada, Iquitos</p>
+                    <p class="event-note">Para docentes no titulados y auxiliares de educación. El Consejo Universitario reprogramó la evaluación prevista para el 20 de diciembre.</p>
+                    </div>
+                </div>
+                <div class="event-location">
+                    <p class="deadline-label">Ubicación</p>
+                    <p>Iquitos, Loreto</p>
+                </div>
+                <div class="event-deadline">
+                    <p class="deadline-label">Inscripción</p>
+                    <p>Del <time datetime="2026-10-01">1 de octubre de 2026</time> al <time datetime="2026-12-15">15 de diciembre de 2026</time></p>
+                    <p class="registration-state">Plazo vencido</p>
+                    <a class="official-link" href="https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas" aria-label="Ver convocatoria oficial de UNAP">Ver convocatoria oficial</a>
                 </div>
             </li>
 
@@ -1015,6 +1013,30 @@
                 </div>
             </li>
 
+            <li class="event" data-fecha="2027-03-24" data-tipo="publica"
+                data-nombre="Universidad Nacional de Barranca" data-region="Lima"
+                data-apertura="2027-01-19" data-cierre="2027-03-16" data-hora-cierre="">
+                <div class="event-date"><time datetime="2027-03-24"><span class="event-day">24</span> <span class="event-month">marzo 2027</span></time><span class="event-state" hidden></span></div>
+                <div class="event-detail">
+                    <span class="institution-logo"><img src="/logos/unab.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <h3>UNAB</h3>
+                        <p class="event-process">Admisión 2027-I · Examen extraordinario</p>
+                    <p class="event-note">Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.</p>
+                    </div>
+                </div>
+                <div class="event-location">
+                    <p class="deadline-label">Ubicación</p>
+                    <p>Barranca, Lima</p>
+                </div>
+                <div class="event-deadline">
+                    <p class="deadline-label">Inscripción</p>
+                    <p>Del <time datetime="2027-01-19">19 de enero de 2027</time> al <time datetime="2027-03-16">16 de marzo de 2027</time></p>
+                    <p class="registration-state">Inscripción próxima</p>
+                    <a class="official-link" href="https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html" aria-label="Ver fechas publicadas de UNAB">Ver fechas publicadas</a>
+                </div>
+            </li>
+
             <li class="event" data-fecha="2027-03-28" data-tipo="publica"
                 data-nombre="Universidad Nacional del Santa" data-region="Áncash"
                 data-apertura="2026-11-02" data-cierre="2027-03-24" data-hora-cierre="">
@@ -1038,10 +1060,82 @@
                     <a class="official-link" href="https://es.scribd.com/document/1076840056/Prospecto-2027-Final" aria-label="Ver convocatoria oficial de UNS">Ver convocatoria oficial</a>
                 </div>
             </li>
+
+            <li class="event" data-fecha="2027-04-04" data-tipo="publica"
+                data-nombre="Universidad Nacional de Barranca" data-region="Lima"
+                data-apertura="2027-01-19" data-cierre="2027-03-28" data-hora-cierre="">
+                <div class="event-date"><time datetime="2027-04-04"><span class="event-day">4</span> <span class="event-month">abril 2027</span></time><span class="event-state" hidden></span></div>
+                <div class="event-detail">
+                    <span class="institution-logo"><img src="/logos/unab.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <h3>UNAB</h3>
+                        <p class="event-process">Admisión 2027-I · Examen ordinario</p>
+                    <p class="event-note">Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.</p>
+                    </div>
+                </div>
+                <div class="event-location">
+                    <p class="deadline-label">Ubicación</p>
+                    <p>Barranca, Lima</p>
+                </div>
+                <div class="event-deadline">
+                    <p class="deadline-label">Inscripción</p>
+                    <p>Del <time datetime="2027-01-19">19 de enero de 2027</time> al <time datetime="2027-03-28">28 de marzo de 2027</time></p>
+                    <p class="registration-state">Inscripción próxima</p>
+                    <a class="official-link" href="https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html" aria-label="Ver fechas publicadas de UNAB">Ver fechas publicadas</a>
+                </div>
+            </li>
                 </ul>
                 <details class="calendar-archive" id="calendar-archive">
                     <summary>Consultar fechas pasadas</summary>
                     <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
+
+            <li class="event" data-fecha="2026-12-19" data-tipo="publica"
+                data-nombre="Universidad Nacional de Piura" data-region="Piura"
+                data-apertura="" data-cierre="" data-hora-cierre="">
+                <div class="event-date"><time datetime="2026-12-19"><span class="event-day">19</span> <span class="event-month">diciembre 2026</span></time><span class="event-state is-past">Fecha pasada</span></div>
+                <div class="event-detail">
+                    <span class="institution-logo"><img src="/logos/unp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <h3>UNP</h3>
+                        <p class="event-process">Admisión 2027-I · ADES para quinto de secundaria</p>
+                    <p class="event-note">Fecha indicada en la fe de erratas del calendario. Consulta la inscripción en Admisión UNP.</p>
+                    </div>
+                </div>
+                <div class="event-location">
+                    <p class="deadline-label">Ubicación</p>
+                    <p>Piura</p>
+                </div>
+                <div class="event-deadline">
+                    <p class="deadline-label">Inscripción</p>
+                    <p>Consulta el plazo en la fuente</p>
+                    <p class="registration-state" hidden></p>
+                    <a class="official-link" href="https://www.unp.edu.pe/transparenciaunp/download/resuniversitaria/2026/328-CU-2026FEDEERRATAS.pdf" aria-label="Ver convocatoria oficial de UNP">Ver convocatoria oficial</a>
+                </div>
+            </li>
+
+            <li class="event" data-fecha="2026-12-19" data-tipo="publica"
+                data-nombre="Universidad Nacional del Altiplano" data-region="Puno"
+                data-apertura="2026-12-14" data-cierre="2026-12-17" data-hora-cierre="">
+                <div class="event-date"><time datetime="2026-12-19"><span class="event-day">19</span> <span class="event-month">diciembre 2026</span></time><span class="event-state is-past">Fecha pasada</span></div>
+                <div class="event-detail">
+                    <span class="institution-logo"><img src="/logos/unapuno.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                    <div>
+                        <h3>UNA Puno</h3>
+                        <p class="event-process">Admisión CEPREUNA 2027-I · Primera etapa</p>
+                    <p class="event-note">Preinscripción virtual del 7 al 17 de diciembre. Inscripción presencial del 14 al 17.</p>
+                    </div>
+                </div>
+                <div class="event-location">
+                    <p class="deadline-label">Ubicación</p>
+                    <p>Puno</p>
+                </div>
+                <div class="event-deadline">
+                    <p class="deadline-label">Inscripción</p>
+                    <p>Del <time datetime="2026-12-14">14 de diciembre de 2026</time> al <time datetime="2026-12-17">17 de diciembre de 2026</time></p>
+                    <p class="registration-state">Plazo vencido</p>
+                    <a class="official-link" href="https://admision.unap.edu.pe/" aria-label="Ver convocatoria oficial de UNA Puno">Ver convocatoria oficial</a>
+                </div>
+            </li>
 
             <li class="event" data-fecha="2026-12-13" data-tipo="publica"
                 data-nombre="Universidad Nacional Tecnológica de Lima Sur" data-region="Lima"
@@ -1216,8 +1310,8 @@
                     <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
                     <div>
                         <h3><a href="/unap/">UNAP</a></h3>
-                        <p class="event-process">Admisión 2027, primera fase · Examen general, Iquitos</p>
-                    <p class="event-note">La inscripción regular cerró el 2 de diciembre. El 3 y el 4 corresponden a la inscripción extemporánea.</p>
+                        <p class="event-process">Admisión 2027, primera fase · Examen general, Iquitos · Anulado</p>
+                    <p class="event-note">El Consejo Universitario anuló este examen y lo reprogramó para el 27 de diciembre.</p>
                     </div>
                 </div>
                 <div class="event-location">
@@ -1228,7 +1322,7 @@
                     <p class="deadline-label">Inscripción</p>
                     <p>Del <time datetime="2026-10-01">1 de octubre de 2026</time> al <time datetime="2026-12-04">4 de diciembre de 2026</time></p>
                     <p class="registration-state">Plazo vencido</p>
-                    <a class="official-link" href="https://admision.unapiquitos.edu.pe/cronograma?day=2026-12-13&amp;month=2026-12&amp;process=4" aria-label="Ver convocatoria oficial de UNAP">Ver convocatoria oficial</a>
+                    <a class="official-link" href="https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas" aria-label="Ver convocatoria oficial de UNAP">Ver convocatoria oficial</a>
                 </div>
             </li>
 
@@ -1481,36 +1575,117 @@
                 </section>
             </section>
 
-            <aside class="prep" aria-labelledby="prep-heading">
-                <div class="university-finder">
-                    <div id="finder-enhanced" hidden>
-                        <label for="finder-input">Encuentra tu universidad</label>
-                        <div id="finder-field"></div>
-                        <p class="finder-hint">Busca por sigla (UNMSM, UNI, UNAC, UNT…) o región.</p>
+            <aside class="prep" aria-label="Puntajes y preparación">
+                <section class="admission-scores" id="puntajes" aria-labelledby="scores-heading">
+                    <header class="admission-scores-heading">
+                        <h2 id="scores-heading">Puntajes de ingreso</h2>
+                        <p>Máximo y mínimo entre quienes obtuvieron vacante, con hasta tres decimales.</p>
+                    </header>
+                    <div class="score-controls" id="score-controls" role="group" aria-label="Controles de puntajes" hidden>
+                        <button type="button" id="score-prev" aria-label="Universidad anterior" aria-controls="score-slides"><span aria-hidden="true">←</span></button>
+                        <span id="score-position"></span>
+                        <button type="button" id="score-next" aria-label="Universidad siguiente" aria-controls="score-slides"><span aria-hidden="true">→</span></button>
+                        <button type="button" id="score-toggle" aria-controls="score-slides">Pausar</button>
                     </div>
-                    <a class="finder-directory" href="#directorio">Explorar el directorio completo <span aria-hidden="true">↓</span></a>
-                </div>
-                <div class="prep-panel">
-                    <h2 id="prep-heading">Prepara tu postulación</h2>
-                    <div class="prep-links">
-                        <div>
-                            <h3><a href="/acceso/#registro">Mi panel y mapa de carreras</a></h3>
-                            <p>Únete gratis con tu Gmail o Google para guardar tus simulacros, marcar universidades favoritas, explorar el mapa de carreras y activar recordatorios.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/simulacros/">Simulacros por universidad</a></h3>
-                            <p>Practica para San Marcos, la UNI, UNAC o Cajamarca con cronómetro y corrección instantánea.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/practica-admision/">Prueba diagnóstica</a></h3>
-                            <p>Resuelve diez ejercicios de matemática, lógica y comprensión lectora con soluciones paso a paso.</p>
-                        </div>
-                        <div>
-                            <h3><a href="/guia-preparacion-examen-admision-peru/">Plan de estudio y calculadora</a></h3>
-                            <p>Convierte tu temario oficial en un plan personalizado de seis semanas con registro de errores.</p>
-                        </div>
+                    <p class="sr-only" id="score-announcement" aria-live="polite" aria-atomic="true"></p>
+                    <div id="score-slides">
+                        <article class="score-slide">
+                            <header class="score-university">
+                                <span class="institution-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><h3>San Marcos</h3><p>Admisión 2027-I · Escuelas de Lima</p></div>
+                            </header>
+                            <table class="score-table">
+                                <caption class="sr-only">Puntajes históricos de ingreso en San Marcos</caption>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Medicina Humana</th><td>1776,75</td><td>1404,5</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>1446,75</td><td>1168,125</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>1304</td><td>1070,625</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>1590,625</td><td>1104,75</td></tr>
+                                    <tr><th scope="row">Administración</th><td>1473,5</td><td>982</td></tr>
+                                    <tr><th scope="row">Enfermería</th><td>1337,125</td><td>988,25</td></tr>
+                                </tbody>
+                            </table>
+                            <footer class="score-source"><a class="official-link" href="https://admision.unmsm.edu.pe/Website20271/A/A.html" aria-label="Ver resultados oficiales de San Marcos">Ver resultados oficiales</a></footer>
+                        </article>
+                        <article class="score-slide" hidden>
+                            <header class="score-university">
+                                <span class="institution-logo"><img src="/logos/unfv.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><h3>Federico Villarreal</h3><p>Admisión 2026 · Ordinario</p></div>
+                            </header>
+                            <table class="score-table">
+                                <caption class="sr-only">Puntajes históricos de ingreso en Federico Villarreal</caption>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Medicina</th><td>500</td><td>407,982</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>428,487</td><td>336,217</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>409,243</td><td>223,191</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>500</td><td>243,695</td></tr>
+                                    <tr><th scope="row">Arquitectura</th><td>500</td><td>284,956</td></tr>
+                                    <tr><th scope="row">Ingeniería Industrial</th><td>489,748</td><td>243,695</td></tr>
+                                </tbody>
+                            </table>
+                            <footer class="score-source"><a class="official-link" href="https://www.unfv.edu.pe/transparencia_estandar/Datos_Generales/Normas_Emitidas/Resoluciones/Consejo_Universitario/2026/Resolucion_R_Nro_6573_2026_CU_UNFV.pdf" aria-label="Ver resultados oficiales de Federico Villarreal">Ver resultados oficiales</a></footer>
+                        </article>
+                        <article class="score-slide" hidden>
+                            <header class="score-university">
+                                <span class="institution-logo"><img src="/logos/uni.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><h3>UNI</h3><p>Ingreso Escolar 2027-1 · Lima y Callao</p></div>
+                            </header>
+                            <table class="score-table">
+                                <caption class="sr-only">Puntajes históricos de ingreso en UNI</caption>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Ingeniería Civil</th><td>553,2</td><td>501,4</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>514,2</td><td>471,5</td></tr>
+                                    <tr><th scope="row">Ingeniería Industrial</th><td>481,2</td><td>409,5</td></tr>
+                                    <tr><th scope="row">Ingeniería Mecatrónica</th><td>558</td><td>529,9</td></tr>
+                                    <tr><th scope="row">Ingeniería de Software</th><td>535,8</td><td>467,4</td></tr>
+                                    <tr><th scope="row">Ciencia de la Computación</th><td>554,4</td><td>554,4</td></tr>
+                                </tbody>
+                            </table>
+                            <footer class="score-source"><a class="official-link" href="https://puntajes.admision.uni.edu.pe/ien-2027-1-lima-callao.html?publicacion=ien-2027-1-lima-callao" aria-label="Ver resultados oficiales de UNI">Ver resultados oficiales</a></footer>
+                        </article>
+                        <article class="score-slide" hidden>
+                            <header class="score-university">
+                                <span class="institution-logo"><img src="/logos/unsaac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><h3>UNSAAC</h3><p>Admisión 2026-II · Ordinario</p></div>
+                            </header>
+                            <table class="score-table">
+                                <caption class="sr-only">Puntajes históricos de ingreso en UNSAAC</caption>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Medicina Humana</th><td>19,75</td><td>19,25</td></tr>
+                                    <tr><th scope="row">Ingeniería Civil</th><td>19,25</td><td>18,5</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>19</td><td>17,75</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>18,25</td><td>15,2</td></tr>
+                                    <tr><th scope="row">Odontología</th><td>18,6</td><td>13,75</td></tr>
+                                    <tr><th scope="row">Ingeniería Informática y de Sistemas</th><td>19</td><td>15,2</td></tr>
+                                </tbody>
+                            </table>
+                            <footer class="score-source"><a class="official-link" href="https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/index.html" aria-label="Ver resultados oficiales de UNSAAC">Ver resultados oficiales</a></footer>
+                        </article>
+                        <article class="score-slide" hidden>
+                            <header class="score-university">
+                                <span class="institution-logo"><img src="/logos/unsa.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><h3>San Agustín de Arequipa</h3><p>Admisión 2027 · CPU Quintos, fase I</p></div>
+                            </header>
+                            <table class="score-table">
+                                <caption class="sr-only">Puntajes históricos de ingreso en San Agustín de Arequipa</caption>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Medicina</th><td>92,282</td><td>77,572</td></tr>
+                                    <tr><th scope="row">Ingeniería Civil</th><td>78,15</td><td>68,581</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>75,676</td><td>61,79</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>72,145</td><td>56,133</td></tr>
+                                    <tr><th scope="row">Ingeniería Industrial</th><td>74,512</td><td>62,679</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>84,918</td><td>73,643</td></tr>
+                                </tbody>
+                            </table>
+                            <footer class="score-source"><a class="official-link" href="https://www.unsa.edu.pe/wp-content/uploads/2022/11/reportes_ingresantes_cpuq2027R-PARA-IMAGENRR.pdf" aria-label="Ver resultados oficiales de San Agustín de Arequipa">Ver resultados oficiales</a></footer>
+                        </article>
                     </div>
-                </div>
+                </section>
                 <div class="checklist">
                     <h3>Antes de elegir una fecha</h3>
                     <ol class="steps">
@@ -1652,8 +1827,72 @@
                 </header>
                 <div id="front-feature">
                     <div id="front-slides">
-                    <article class="front-slide" id="noticia-unac-examen-general-diciembre-2026" data-exam="2026-12-20" data-institucion="unac">
-                        <img class="front-photo" src="/imagenes/noticias/unac.webp" srcset="/imagenes/noticias/unac-640.webp 640w, /imagenes/noticias/unac.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
+                    <article class="front-slide" id="noticia-unap-iquitos-examen-reprogramado-27-diciembre" data-exam="2026-12-27" data-institucion="unap">
+                        <img class="front-photo" src="/imagenes/noticias/uni.webp" srcset="/imagenes/noticias/uni-640.webp 640w, /imagenes/noticias/uni.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
+                        <div class="story-ticket">
+                            <span>Examen</span>
+                            <time datetime="2026-12-27"><strong>27</strong><span>diciembre 2026</span></time>
+                        </div>
+                        <div class="front-story">
+                            <div class="front-story-meta">
+                                <span class="institution-logo"><img src="/logos/unap.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><p>UNAP · Iquitos, Loreto</p><p>Admisión 2027 · Primera fase, modalidad general</p></div>
+                            </div>
+                            <h3><a href="/noticias/unap-iquitos-examen-reprogramado-27-diciembre/">La UNAP repetirá el examen de Iquitos el 27 de diciembre</a></h3>
+                            <p class="story-summary">La universidad anuló la prueba general del 13 de diciembre. Quienes conservan su inscripción podrán volver a rendirla sin pagar otra vez.</p>
+                            <a class="story-link" href="/noticias/unap-iquitos-examen-reprogramado-27-diciembre/" aria-label="Leer noticia de UNAP"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="front-slide" id="noticia-unjbg-fase-1-tacna-enero-2027" data-exam="2027-01-17" data-institucion="unjbg" hidden>
+                        <img class="front-photo" src="/imagenes/noticias/unac.webp" srcset="/imagenes/noticias/unac-640.webp 640w, /imagenes/noticias/unac.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
+                        <div class="story-ticket">
+                            <span>Examen</span>
+                            <time datetime="2027-01-17"><strong>17</strong><span>enero 2027</span></time>
+                        </div>
+                        <div class="front-story">
+                            <div class="front-story-meta">
+                                <span class="institution-logo"><img src="/logos/unjbg.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><p>UNJBG · Tacna</p><p>Admisión 2027-I · Fase I</p></div>
+                            </div>
+                            <h3><a href="/noticias/unjbg-fase-1-tacna-enero-2027/">Examen de enero en Tacna: cómo postular a la Fase I de la UNJBG</a></h3>
+                            <p class="story-summary">La Jorge Basadre recibe inscripciones hasta el 2 de enero para egresados de secundaria de 2025 y 2026. El examen será el domingo 17.</p>
+                            <a class="story-link" href="/noticias/unjbg-fase-1-tacna-enero-2027/" aria-label="Leer noticia de UNJBG"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="front-slide" id="noticia-unprg-extraordinario-egresados-2026-febrero-2027" data-exam="2027-02-07" data-institucion="unprg" hidden>
+                        <img class="front-photo" src="/imagenes/noticias/unitru.webp" srcset="/imagenes/noticias/unitru-640.webp 640w, /imagenes/noticias/unitru.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
+                        <div class="story-ticket">
+                            <span>Examen</span>
+                            <time datetime="2027-02-07"><strong>7</strong><span>febrero 2027</span></time>
+                        </div>
+                        <div class="front-story">
+                            <div class="front-story-meta">
+                                <span class="institution-logo"><img src="/logos/unprg.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><p>UNPRG · Lambayeque</p><p>Admisión 2027-I · Extraordinario para egresados de 2026</p></div>
+                            </div>
+                            <h3><a href="/noticias/unprg-extraordinario-egresados-2026-febrero-2027/">La UNPRG fija examen en febrero para quienes terminaron el colegio en 2026</a></h3>
+                            <p class="story-summary">La Pedro Ruiz Gallo evaluará a los egresados de secundaria de 2026 el 7 de febrero. El pago vence un día antes que el registro virtual.</p>
+                            <a class="story-link" href="/noticias/unprg-extraordinario-egresados-2026-febrero-2027/" aria-label="Leer noticia de UNPRG"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="front-slide" id="noticia-unasam-examen-ordinario-medicina-febrero-2027" data-exam="2027-02-28" data-institucion="unasam" hidden>
+                        <img class="front-photo" src="/imagenes/noticias/uncp.webp" srcset="/imagenes/noticias/uncp-640.webp 640w, /imagenes/noticias/uncp.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
+                        <div class="story-ticket">
+                            <span>Examen</span>
+                            <time datetime="2027-02-28"><strong>28</strong><span>febrero 2027</span></time>
+                        </div>
+                        <div class="front-story">
+                            <div class="front-story-meta">
+                                <span class="institution-logo"><img src="/logos/unasam.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                                <div><p>UNASAM · Huaraz, Áncash</p><p>Admisión 2027-I · Ordinario y Medicina</p></div>
+                            </div>
+                            <h3><a href="/noticias/unasam-examen-ordinario-medicina-febrero-2027/">La UNASAM abre inscripciones para dos jornadas de examen en febrero</a></h3>
+                            <p class="story-summary">Las modalidades II y III se evalúan el 14 de febrero. El ordinario y Medicina Humana tienen fecha el 28 y admiten inscripción virtual o presencial.</p>
+                            <a class="story-link" href="/noticias/unasam-examen-ordinario-medicina-febrero-2027/" aria-label="Leer noticia de UNASAM"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="front-slide" id="noticia-unac-examen-general-diciembre-2026" data-exam="2026-12-20" data-institucion="unac" hidden>
+                        <img class="front-photo" src="/imagenes/noticias/unac.webp" srcset="/imagenes/noticias/unac-640.webp 640w, /imagenes/noticias/unac.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
                         <div class="story-ticket">
                             <span>Examen</span>
                             <time datetime="2026-12-20"><strong>20</strong><span>diciembre 2026</span></time>
@@ -1687,6 +1926,30 @@
                     </div>
                     <div class="front-navigation">
                         <ul class="edition-list" id="front-edition" aria-label="Universidades destacadas">
+                    <li>
+                        <a class="edition-link" href="/noticias/unap-iquitos-examen-reprogramado-27-diciembre/" data-story-select="noticia-unap-iquitos-examen-reprogramado-27-diciembre">
+                            <img src="/imagenes/noticias/uni-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+                            <span class="edition-label"><b>UNAP</b><time datetime="2026-12-27">27 dic.</time></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="edition-link" href="/noticias/unjbg-fase-1-tacna-enero-2027/" data-story-select="noticia-unjbg-fase-1-tacna-enero-2027">
+                            <img src="/imagenes/noticias/unac-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+                            <span class="edition-label"><b>UNJBG</b><time datetime="2027-01-17">17 ene.</time></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="edition-link" href="/noticias/unprg-extraordinario-egresados-2026-febrero-2027/" data-story-select="noticia-unprg-extraordinario-egresados-2026-febrero-2027">
+                            <img src="/imagenes/noticias/unitru-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+                            <span class="edition-label"><b>UNPRG</b><time datetime="2027-02-07">7 feb.</time></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="edition-link" href="/noticias/unasam-examen-ordinario-medicina-febrero-2027/" data-story-select="noticia-unasam-examen-ordinario-medicina-febrero-2027">
+                            <img src="/imagenes/noticias/uncp-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
+                            <span class="edition-label"><b>UNASAM</b><time datetime="2027-02-28">28 feb.</time></span>
+                        </a>
+                    </li>
                     <li>
                         <a class="edition-link" href="/noticias/unac-examen-general-diciembre-2026/" data-story-select="noticia-unac-examen-general-diciembre-2026">
                             <img src="/imagenes/noticias/unac-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">

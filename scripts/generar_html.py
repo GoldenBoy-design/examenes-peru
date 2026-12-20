@@ -8,6 +8,7 @@ el aviso de la institución y la modalidad que le corresponde.
 
 import json
 from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
 from html import escape
 from pathlib import Path
 from unicodedata import combining, normalize
@@ -143,7 +144,7 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
     else:
         plazo = "Consulta el plazo en la fuente"
 
-    fuente = enlace_oficial(evento["fuente"], "Ver convocatoria oficial", siglas)
+    fuente = enlace_oficial(evento["fuente"], evento.get("etiqueta_fuente", "Ver convocatoria oficial"), siglas)
     if evento.get("resultados"):
         fuente += "\n                    " + enlace_oficial(evento["resultados"], "Ver resultados de esta jornada", siglas)
     fecha = date.fromisoformat(evento["fecha"])
@@ -274,6 +275,42 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
     return "\n".join(paneles), "\n".join(indice)
 
 
+def mostrar_puntaje(valor: str) -> str:
+    decimal = Decimal(valor)
+    return f"{decimal:.3f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def portada_puntajes(instituciones: dict) -> str:
+    fichas = json.loads((RAIZ / "data/puntajes-portada.json").read_text(encoding="utf-8"))
+    paneles = []
+    for posicion, ficha in enumerate(fichas):
+        institucion = instituciones[ficha["institucion"]]
+        nombre = escape(ficha["nombre"])
+        proceso = escape(ficha["proceso"])
+        oculto = " hidden" if posicion else ""
+        filas = "\n".join(
+            f'                                    <tr><th scope="row">{escape(carrera["nombre"])}</th>'
+            f'<td>{mostrar_puntaje(carrera["maximo"])}</td><td>{mostrar_puntaje(carrera["minimo"])}</td></tr>'
+            for carrera in ficha["carreras"]
+        )
+        fuente = enlace_oficial(ficha["fuente"], "Ver resultados oficiales", ficha["nombre"])
+        paneles.append(f"""                        <article class="score-slide"{oculto}>
+                            <header class="score-university">
+                                {logo_html(institucion)}
+                                <div><h3>{nombre}</h3><p>{proceso}</p></div>
+                            </header>
+                            <table class="score-table">
+                                <caption class="sr-only">Puntajes históricos de ingreso en {nombre}</caption>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <tbody>
+{filas}
+                                </tbody>
+                            </table>
+                            <footer class="score-source">{fuente}</footer>
+                        </article>""")
+    return "\n".join(paneles)
+
+
 def main(ahora=None):
     ahora = ahora or ahora_lima()
     hoy = ahora.date().isoformat()
@@ -298,7 +335,10 @@ def main(ahora=None):
     )
     opciones = "\n".join(f'                            <option value="{escape(region)}">{escape(region)}</option>' for region in regiones)
     nacionales = sum(u["tipo"] == "publica" for u in directorio)
-    vigentes = [noticia for noticia in cargar_noticias() if noticia["fecha_examen"] >= hoy]
+    vigentes = sorted(
+        (noticia for noticia in cargar_noticias() if noticia["fecha_examen"] >= hoy),
+        key=lambda noticia: (-date.fromisoformat(noticia["publicado"]).toordinal(), noticia["fecha_examen"]),
+    )
     noticias, indice_noticias = portada_noticias(vigentes, instituciones)
     proximos, archivo = [], []
     for evento in eventos:
@@ -317,6 +357,7 @@ def main(ahora=None):
         .replace("{{PROXIMOS_COUNT}}", str(len(proximos)))
         .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
         .replace("{{NOTICIAS}}", noticias)
+        .replace("{{PUNTAJES}}", portada_puntajes(instituciones))
         .replace("{{INDICE_NOTICIAS}}", indice_noticias)
         .replace("{{OCULTAR_PORTADA}}", "" if vigentes else " hidden")
         .replace("{{OCULTAR_SIN_NOTICIAS}}", " hidden" if vigentes else "")

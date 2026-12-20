@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-19",
+  "revision": "2026-12-20",
   "eventos": [
     {
       "institucion": "uncp",
@@ -106,13 +106,13 @@
     {
       "institucion": "unap",
       "fecha": "2026-12-13",
-      "proceso": "Admisión 2027, primera fase · Examen general, Iquitos",
+      "proceso": "Admisión 2027, primera fase · Examen general, Iquitos · Anulado",
       "inscripcion": {
         "inicio": "2026-10-01",
         "fin": "2026-12-04"
       },
-      "nota": "La inscripción regular cerró el 2 de diciembre. El 3 y el 4 corresponden a la inscripción extemporánea.",
-      "fuente": "https://admision.unapiquitos.edu.pe/cronograma?day=2026-12-13&month=2026-12&process=4"
+      "nota": "El Consejo Universitario anuló este examen y lo reprogramó para el 27 de diciembre.",
+      "fuente": "https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas"
     },
     {
       "institucion": "undc",
@@ -582,6 +582,52 @@
         "fin": "2027-03-24"
       },
       "nota": "Fecha del prospecto de la UNS (página 37, copia pública)."
+    },
+    {
+      "institucion": "unap",
+      "fecha": "2026-12-27",
+      "proceso": "Admisión 2027, primera fase · Examen general reprogramado, Iquitos",
+      "inscripcion": {
+        "inicio": "2026-10-01",
+        "fin": "2026-12-04"
+      },
+      "nota": "Para postulantes debidamente inscritos en el examen del 13 de diciembre, salvo los separados del proceso. Sin pago adicional.",
+      "fuente": "https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas"
+    },
+    {
+      "institucion": "unap",
+      "fecha": "2027-01-10",
+      "proceso": "Profesionalización docente 2027 · Modalidad general reprogramada, Iquitos",
+      "inscripcion": {
+        "inicio": "2026-10-01",
+        "fin": "2026-12-15"
+      },
+      "nota": "Para docentes no titulados y auxiliares de educación. El Consejo Universitario reprogramó la evaluación prevista para el 20 de diciembre.",
+      "fuente": "https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas"
+    },
+    {
+      "institucion": "unab",
+      "fecha": "2027-03-24",
+      "proceso": "Admisión 2027-I · Examen extraordinario",
+      "inscripcion": {
+        "inicio": "2027-01-19",
+        "fin": "2027-03-16"
+      },
+      "nota": "Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.",
+      "fuente": "https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html",
+      "etiqueta_fuente": "Ver fechas publicadas"
+    },
+    {
+      "institucion": "unab",
+      "fecha": "2027-04-04",
+      "proceso": "Admisión 2027-I · Examen ordinario",
+      "inscripcion": {
+        "inicio": "2027-01-19",
+        "fin": "2027-03-28"
+      },
+      "nota": "Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.",
+      "fuente": "https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html",
+      "etiqueta_fuente": "Ver fechas publicadas"
     }
   ]
 }
