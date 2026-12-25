@@ -13,9 +13,6 @@
     <loc>https://examenesperu.netlify.app/contacto/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.netlify.app/calendario/diciembre-2026/</loc>
-  </url>
-  <url>
     <loc>https://examenesperu.netlify.app/guia-preparacion-examen-admision-peru/</loc>
   </url>
   <url>
@@ -32,6 +29,18 @@
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/uni/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/calendario/diciembre-2026/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/calendario/enero-2027/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/calendario/febrero-2027/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/calendario/marzo-2027/</loc>
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/unac/</loc>
@@ -94,9 +103,6 @@
     <loc>https://examenesperu.netlify.app/noticias/unasam-examen-ordinario-medicina-febrero-2027/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.netlify.app/noticias/unac-examen-general-diciembre-2026/</loc>
-  </url>
-  <url>
     <loc>https://examenesperu.netlify.app/noticias/unt-admision-ordinaria-2027-ii/</loc>
   </url>
   <url>
@@ -107,5 +113,8 @@
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/noticias/uni-ingreso-escolar-2027-1/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/unac-examen-general-diciembre-2026/</loc>
   </url>
 </urlset>

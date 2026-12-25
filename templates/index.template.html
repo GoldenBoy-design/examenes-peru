@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario de exámenes de admisión en Perú | Fechas e inscripciones</title>
-    <meta name="description" content="Consulta las próximas fechas de exámenes de admisión, filtra las inscripciones abiertas y encuentra universidades, institutos públicos y admisión SENATI.">
+    <title>{{TITULO_BUSQUEDA}}</title>
+    <meta name="description" content="{{DESCRIPCION}}">
     <link rel="canonical" href="https://examenesperu.netlify.app/">
 {{FAVICONS}}
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://examenesperu.netlify.app/">
-    <meta property="og:title" content="Calendario de exámenes de admisión en Perú">
-    <meta property="og:description" content="Revisa las próximas fechas de examen, los cierres de inscripción y la admisión por institución.">
+    <meta property="og:title" content="{{TITULO_BUSQUEDA}}">
+    <meta property="og:description" content="{{DESCRIPCION}}">
     <meta property="og:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
     <meta property="og:site_name" content="Exámenes Perú">
     <meta property="og:locale" content="es_PE">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://examenesperu.netlify.app/logos/og-cover.png">
+{{ESTRUCTURADOS}}
     {{ADSENSE}}
 {{ANALYTICS}}
 {{FONTS}}
@@ -33,8 +34,13 @@
         <div class="shell primary-grid">
             <section class="calendar" id="calendario" aria-labelledby="calendar-title">
                 <header class="calendar-heading">
-                    <h1 id="calendar-title">Calendario de exámenes de admisión</h1>
-                    <p class="review-date">Perú · Actualizado el {{FECHA_REVISION}}</p>
+                    <h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1>
+                    <p class="review-date">Universidades nacionales y PUCP · Actualizado el {{FECHA_REVISION}}</p>
+                    <div id="calendar-summary">
+                        <h2 class="sr-only">Fechas de exámenes por universidad</h2>
+                        <p class="calendar-today" id="calendar-today">{{RESUMEN_FECHAS}}</p>
+                        <nav class="calendar-months" id="por-mes" aria-label="Calendario de admisión por mes">{{MESES}}</nav>
+                    </div>
                     <a class="admission-score-jump" href="#puntajes">Ver puntajes de ingreso por carrera</a>
                 </header>
                 <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
@@ -67,7 +73,7 @@
                         </label>
                     </div>
                 </div>
-                <p id="calendar-count" class="calendar-count" role="status">{{PROXIMOS_COUNT}} fechas próximas</p>
+                <div data-nosnippet><p id="calendar-count" class="calendar-count" role="status">{{PROXIMOS_COUNT}} fechas próximas</p></div>
                 <p id="calendar-empty" class="calendar-empty"{{OCULTAR_SIN_EVENTOS}}>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a>.</p>
                 <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
 {{EVENTOS}}
@@ -161,9 +167,9 @@
         <div class="shell highlight-grid">
             <section class="highlight highlight-agenda">
                 <div>
-                    <p class="guide-month">Diciembre 2026</p>
-                    <h2><a href="/calendario/diciembre-2026/">Agenda de admisión del mes</a></h2>
-                    <p>Compara exámenes que coinciden en la misma fecha, modalidades y cierres de inscripción.</p>
+                    <p class="guide-month">Fechas por universidad</p>
+                    <h2><a href="#por-mes">Calendario de admisión por mes</a></h2>
+                    <p>Compara los exámenes que coinciden el mismo día y revisa cuándo cierra cada inscripción.</p>
                 </div>
             </section>
             <section class="highlight highlight-marcos" aria-labelledby="highlight-sm">

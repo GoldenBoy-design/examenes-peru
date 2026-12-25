@@ -11,18 +11,16 @@ from componentes import (
     GUIAS_DESTACADAS, HISTORIALES_PROPIOS, render_footer, render_header,
 )
 from generar_html import (
-    MESES, RAIZ, ahora_lima, cargar_historial, cargar_noticias, cargar_padron,
+    MESES, RAIZ, agendas_mensuales, ahora_lima, cargar_calendario, cargar_historial, cargar_noticias, cargar_padron,
     cargar_simulacros, enlace_oficial, fecha_html, foto_noticia, imagen_noticia,
-    logo_html, ruta_noticia,
+    datos_calendario, logo_html, nombre_mes, ruta_mes, ruta_noticia,
 )
 
-RUTA_DICIEMBRE = "/calendario/diciembre-2026/"
 RUTAS = (
     "/",
     "/acceso/",
     "/acerca-de/",
     "/contacto/",
-    RUTA_DICIEMBRE,
     "/guia-preparacion-examen-admision-peru/",
     "/historial/",
     "/practica-admision/",
@@ -186,7 +184,8 @@ def generar_fichas_universidades(hoy=None) -> tuple:
     hoy = hoy or ahora_lima().date().isoformat()
     fichas = json.loads((RAIZ / "data/fichas-universidades.json").read_text(encoding="utf-8"))
     instituciones = {u["id"]: u for u in cargar_padron()["universidades"]}
-    calendario = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
+    calendario = cargar_calendario()
+    agendas = agendas_mensuales(calendario["eventos"])
     historial = cargar_historial()
     noticias = cargar_noticias()
     simulacros = cargar_simulacros()
@@ -216,7 +215,7 @@ def generar_fichas_universidades(hoy=None) -> tuple:
             proxima_nota = proximos[0]["proceso"][:48] + ("…" if len(proximos[0]["proceso"]) > 48 else "")
         elif pasados:
             f_ult = date.fromisoformat(pasados[-1]["fecha"])
-            proxima_fecha = f"Último: {f_ult.day} {MESES[f_ult.month - 1][:3]}. {f_ult.year}"
+            proxima_fecha = f"{f_ult.day} {MESES[f_ult.month - 1][:3]}. {f_ult.year}"
             proxima_nota = "Consulta nueva convocatoria oficial"
         else:
             proxima_fecha = "Según convocatoria"
@@ -235,12 +234,17 @@ def generar_fichas_universidades(hoy=None) -> tuple:
                     plazo = f"Inscripción: hasta el {fecha_html(fin)}."
                 else:
                     plazo = "Consulta el plazo de inscripción en la convocatoria oficial."
+                apertura = ini or insc.get("abierta_al")
                 estado = "Fecha pasada" if es_pasado else (
-                    "Inscripción abierta" if (fin and fin >= hoy and (not ini or ini <= hoy)) else
+                    "Inscripción cerrada" if fin and fin < hoy else
+                    "Inscripción abierta" if fin and apertura and apertura <= hoy else
                     ("Inscripción próxima" if (ini and ini > hoy) else "Programado")
                 )
                 clase_badge = "uni-event-badge is-closed" if (es_pasado or (fin and fin < hoy)) else "uni-event-badge"
-                nota = f'<p class="uni-event-meta">{escape(ev["nota"])}</p>' if ev.get("nota") else ""
+                nota = "".join(
+                    f'\n                                <p class="uni-event-meta">{escape(ev[campo])}</p>'
+                    for campo in ("ubicacion", "nota") if ev.get(campo)
+                )
                 resultados_html = (
                     " · " + enlace_oficial(ev["resultados"], "Ver resultados", siglas)
                     if ev.get("resultados") else ""
@@ -251,8 +255,7 @@ def generar_fichas_universidades(hoy=None) -> tuple:
                             </div>
                             <div class="uni-event-body">
                                 <h3>{escape(ev["proceso"])}</h3>
-                                <p class="uni-event-meta"><span class="{clase_badge}">{estado}</span> {plazo}</p>
-                                {nota}
+                                <p class="uni-event-meta"><span class="{clase_badge}">{estado}</span> {plazo}</p>{nota}
                                 <p>{enlace_oficial(ev["fuente"], "Ver convocatoria oficial", siglas)}{resultados_html}</p>
                             </div>
                         </li>''')
@@ -261,6 +264,9 @@ def generar_fichas_universidades(hoy=None) -> tuple:
         bloques_fechas = []
         if proximos:
             bloques_fechas.append(f'                    <ul class="uni-events">\n{render_eventos_cards(proximos, False)}\n                    </ul>')
+            for mes in dict.fromkeys(e["fecha"][:7] for e in proximos):
+                if mes in agendas:
+                    bloques_fechas.append(f'                    <p><a href="{ruta_mes(mes)}">Comparar exámenes de {nombre_mes(mes)}</a></p>')
         if pasados:
             if proximos:
                 bloques_fechas.append(
@@ -423,6 +429,7 @@ def generar_fichas_universidades(hoy=None) -> tuple:
             "ETIQUETA_PORTAL": escape(inst["etiqueta"]),
             "LICENCIA_SUNEDU": escape(inst["licencia"]),
             "BOTON_SIMULACRO_HERO": boton_sim_hero,
+            "ETIQUETA_FECHA": "Próxima fecha" if proximos else "Última fecha" if pasados else "Fecha de examen",
             "PROXIMA_FECHA": escape(proxima_fecha),
             "PROXIMA_NOTA": escape(proxima_nota),
             "KPI_RECURSOS": escape(kpi_rec),
@@ -573,14 +580,14 @@ def generar_simulacros() -> tuple:
         rutas.append(ruta)
         titulo = simulacro.get("titulo", f'Simulacro de admisión {institucion["siglas"]}')
         enfoque = escape(simulacro["enfoque"])
-        nombre = escape(institucion["nombre"])
         minutos = simulacro.get("minutos", 20)
-        if simulacro.get("formato") == "cuadernillo":
-            descripcion = f"{nombre} · Cuadernillo digitalizado con alternativas, corrección y soluciones explicadas."
-        else:
-            descripcion = f"{nombre} · Práctica original con corrección automática y soluciones explicadas."
         tipo = "Selección histórica" if simulacro.get("formato") == "cuadernillo" else "Práctica original"
         cantidad = sum(len(bloque["preguntas"]) for bloque in simulacro["bloques"])
+        titulo_busqueda = simulacro.get("titulo_busqueda", f"{titulo} | Preguntas resueltas")
+        descripcion = (
+            f'{escape(institucion["siglas"])} · {enfoque}. Resuelve {cantidad} preguntas en {minutos} minutos '
+            'y revisa tus resultados con soluciones explicadas.'
+        )
         tarjeta = f'''                        <li class="sim-item">
                             <a href="{ruta}">{escape(titulo)}</a>
                             <div class="sim-item-meta">
@@ -594,7 +601,7 @@ def generar_simulacros() -> tuple:
         guardar_pagina(ruta, "simulacros.template.html", {
             "HEADER": render_header(activa="simulacros"),
             "TITULO": escape(titulo),
-            "TITULO_BUSQUEDA": escape(titulo + " | Preguntas resueltas"),
+            "TITULO_BUSQUEDA": escape(titulo_busqueda),
             "CANONICAL": DOMINIO + ruta,
             "DESCRIPCION": descripcion,
             "SCRIPT": '    <script src="/practica-admision/practica.js" defer></script>',
@@ -642,7 +649,7 @@ def generar_simulacros() -> tuple:
     guardar_pagina(rutas[0], "simulacros.template.html", {
         "HEADER": render_header(activa="simulacros"),
         "TITULO": "Simulacros de admisión por universidad",
-        "TITULO_BUSQUEDA": "Simulacros de admisión resueltos | UNI, San Marcos, UNAC y UNC",
+        "TITULO_BUSQUEDA": "Simulacros de admisión gratis | UNI, San Marcos, UNAC y UNC",
         "CANONICAL": DOMINIO + rutas[0],
         "DESCRIPCION": "Practica para la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios de Exámenes Perú con cronómetro y revisa tus resultados por tema.",
         "SCRIPT": "",
@@ -655,6 +662,8 @@ def generar_simulacros() -> tuple:
 
 
 def estado_noticia(noticia: dict, hoy: str) -> str:
+    if noticia.get("resultados"):
+        return "Resultados publicados"
     if noticia["fecha_examen"] < hoy:
         return "Convocatoria pasada"
     inscripcion = noticia.get("inscripcion")
@@ -671,6 +680,7 @@ def estado_noticia(noticia: dict, hoy: str) -> str:
 
 def generar_noticias(hoy=None) -> tuple:
     hoy = hoy or ahora_lima().date().isoformat()
+    agendas = agendas_mensuales(cargar_calendario()["eventos"])
     ruta_indice = "/noticias/"
     titulo_indice = "Noticias de admisión universitaria"
     bajada_indice = "Fechas, modalidades y avisos de inscripción, con enlaces a las universidades que los publican."
@@ -717,6 +727,10 @@ def generar_noticias(hoy=None) -> tuple:
         actualizado = fecha_html(noticia["actualizado"]) if noticia.get("actualizado") else ""
         revision = f"<p>Actualizado el {actualizado}</p>" if actualizado else ""
         estado = estado_noticia(noticia, hoy)
+        resultados = ""
+        if noticia.get("resultados"):
+            enlace = enlace_oficial(noticia["resultados"], "Ver resultados oficiales", institucion["siglas"])
+            resultados = f"<p>{enlace}</p>"
         pasada = noticia["fecha_examen"] < hoy
         clase_estado = " is-archive" if pasada else ""
         marcado = {
@@ -731,8 +745,9 @@ def generar_noticias(hoy=None) -> tuple:
             marcado["dateModified"] = noticia["actualizado"]
         datos_articulo = json.dumps(marcado, ensure_ascii=False).replace("<", "\\u003c")
         guia = ""
-        if noticia["fecha_examen"].startswith("2026-12-"):
-            guia = f'                    <p><a href="{RUTA_DICIEMBRE}">Comparar los exámenes de diciembre de 2026</a></p>'
+        mes = noticia["fecha_examen"][:7]
+        if mes in agendas:
+            guia = f'                    <p><a href="{ruta_mes(mes)}">Comparar los exámenes de {nombre_mes(mes)}</a></p>'
         ruta_uni = HISTORIALES_PROPIOS.get(inst_id)
         cta_uni = (
             f'                    <a class="news-uni-callout" href="{escape(ruta_uni)}">Ver guía completa de {siglas} →</a>'
@@ -756,7 +771,7 @@ def generar_noticias(hoy=None) -> tuple:
                     <p class="news-status{clase_estado}">{estado}</p>
                 </div>
                 <h1>{titulo}</h1>
-                <p class="news-article-lead">{resumen}</p>
+                <p class="news-article-lead">{resumen}</p>{resultados}
                 <div class="news-byline">
                     <img class="brand-badge" src="/logos/logo.svg" alt="" width="38" height="38">
                     <div><p><strong>Redacción de Exámenes Perú</strong></p><p>Publicado el {publicado}</p>{revision}</div>
@@ -836,26 +851,50 @@ def generar_noticias(hoy=None) -> tuple:
     return tuple(rutas)
 
 
-def generar_agenda_diciembre():
-    calendario = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
+def generar_agendas() -> tuple:
+    agendas = agendas_mensuales(cargar_calendario()["eventos"])
     universidades = {u["id"]: u for u in cargar_padron()["universidades"]}
-    jornadas = defaultdict(list)
-    for evento in calendario["eventos"]:
-        if evento["fecha"].startswith("2026-12-"):
-            jornadas[evento["fecha"]].append(evento)
+    noticias = cargar_noticias()
+    for mes, eventos in agendas.items():
+        generar_agenda(mes, eventos, universidades, agendas, noticias)
+    return tuple(ruta_mes(mes) for mes in agendas)
 
-    dias, saltos = [], []
+
+def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
+    ruta = ruta_mes(mes)
+    nombre, anio = nombre_mes(mes).split()
+    jornadas = defaultdict(list)
+    for evento in eventos_mes:
+        jornadas[evento["fecha"]].append(evento)
+
+    dias, saltos, enlaces, coincidencias = [], [], [], []
     for dia, eventos in sorted(jornadas.items()):
         numero = date.fromisoformat(dia).day
-        saltos.append(f'<a href="#dia-{numero}">{numero} dic.</a>')
+        saltos.append(f'<a href="#dia-{numero}">{numero} {nombre[:3]}.</a>')
+        siglas = sorted({universidades[e["institucion"]]["siglas"] for e in eventos})
+        grupo = ", ".join(siglas)
+        enlaces.append((f"{numero} de {nombre} · {grupo}", f"{ruta}#dia-{numero}"))
+        if len(siglas) > 1:
+            coincidencias.append(f'<li><a href="#dia-{numero}">{numero} de {nombre}</a> · {escape(grupo)}</li>')
         filas = []
         for evento in sorted(eventos, key=lambda e: universidades[e["institucion"]]["siglas"]):
             uid = evento["institucion"]
             universidad = universidades[uid]
-            cierre = evento.get("inscripcion", {}).get("fin")
-            plazo = f"Cierre de inscripción el {fecha_html(cierre)}." if cierre else "Consulta el plazo de inscripción en la convocatoria."
+            inscripcion = evento.get("inscripcion", {})
+            inicio, cierre = inscripcion.get("inicio"), inscripcion.get("fin")
+            if inicio and cierre:
+                plazo = f"Inscripción del {fecha_html(inicio)} al {fecha_html(cierre)}."
+            elif cierre:
+                plazo = f"Inscripción hasta el {fecha_html(cierre)}."
+            else:
+                plazo = "Consulta el plazo de inscripción en la convocatoria."
+            if inscripcion.get("hora_cierre"):
+                plazo += f' El registro cierra a las {escape(inscripcion["hora_cierre"])}.'
+            nota = f'<p>{escape(evento["nota"])}</p>' if evento.get("nota") else ""
             ubicacion = escape(evento.get("ubicacion", universidad["sede"]))
-            fuente = enlace_oficial(evento["fuente"], "Convocatoria oficial", universidad["siglas"])
+            fuente = enlace_oficial(evento["fuente"], evento.get("etiqueta_fuente", "Ver fuente"), universidad["siglas"])
+            if evento.get("resultados"):
+                fuente += " · " + enlace_oficial(evento["resultados"], "Ver resultados", universidad["siglas"])
             guia = HISTORIALES_PROPIOS.get(uid)
             titulo_uni = f'{escape(universidad["siglas"])} · {escape(universidad["nombre"])}'
             if guia:
@@ -863,20 +902,34 @@ def generar_agenda_diciembre():
             filas.append(f"""                <li>{logo_html(universidad)}<div>
                     <h3>{titulo_uni}</h3>
                     <p>{escape(evento["proceso"])}</p><p class="month-place">{ubicacion}</p>
-                    <p>{plazo} {fuente}</p></div></li>""")
+                    <p>{plazo}</p>{nota}<p>{fuente}</p></div></li>""")
         lista = "\n".join(filas)
         dias.append(f"""            <section class="month-day" id="dia-{numero}">
-                <h2><time datetime="{dia}">{numero} de diciembre</time></h2>
+                <h2><time datetime="{dia}">{numero} de {nombre}</time></h2>
                 <ul>
 {lista}
                 </ul>
             </section>""")
 
     listado = "\n".join(dias)
-    notas = [n for n in cargar_noticias() if n["fecha_examen"].startswith("2026-12-")]
+    notas = [n for n in noticias if n["fecha_examen"][:7] == mes]
     lecturas = "".join(f'<li><a href="{ruta_noticia(n)}">{escape(n["titulo"])}</a></li>' for n in notas)
-    titulo = "Exámenes de admisión en Perú en diciembre de 2026"
-    descripcion = "Compara las fechas de la UNI, la UNAC, la UNSAAC y otras universidades. Revisa las modalidades, los plazos de inscripción y la convocatoria oficial por día."
+    otros = "".join(
+        f'<li><a href="{ruta_mes(m)}">{nombre_mes(m).capitalize()}</a></li>' for m in agendas if m != mes
+    )
+    cantidad = len({e["institucion"] for e in eventos_mes})
+    titulo = f"Exámenes de admisión en {nombre} de {anio}"
+    descripcion = (
+        f"Consulta {len(eventos_mes)} evaluaciones de {cantidad} universidades del Perú en {nombre} de {anio}. "
+        "Compara sedes, modalidades y plazos de inscripción por día."
+    )
+    cruces = ""
+    if coincidencias:
+        cruces = f'<h2>Exámenes que coinciden</h2><ul>{"".join(coincidencias)}</ul>'
+    if lecturas:
+        lecturas = f'<h2>Noticias del proceso</h2><ul>{lecturas}</ul>'
+    if otros:
+        otros = f'<h2>Otros meses</h2><ul>{otros}</ul>'
     contenido = f"""        <header class="month-cover">
             <h1>{titulo}</h1><p>{descripcion}</p>
             <nav aria-label="Saltar al día del examen">{''.join(saltos)}</nav>
@@ -886,21 +939,18 @@ def generar_agenda_diciembre():
 {listado}
             </div>
             <aside class="month-advice">
-                <h2>Antes de elegir la fecha</h2>
-                <p>El 13 de diciembre coinciden el examen escolar de la UNI y la evaluación del Centro Pre y otras modalidades de la UNAC. Si piensas presentarte a ambos, comprueba la sede y la hora de ingreso antes de pagar.</p>
-                <p>Para el examen general de la UNAC, el 20 de diciembre, el pago cierra el 16 y la inscripción el 17. Guarda ambos plazos.</p>
-                <h2>Guías por universidad</h2><ul>{lecturas}</ul>
-                <p><a href="/#calendario">Consultar otros meses →</a></p>
+                {cruces}{lecturas}{otros}
+                <p><a href="/#calendario">Ver próximos exámenes de admisión →</a></p>
             </aside>
         </div>"""
-    guardar_pagina(RUTA_DICIEMBRE, "noticias.template.html", {
+    guardar_pagina(ruta, "noticias.template.html", {
         "HEADER": render_header(activa="calendario"),
-        "TITULO_BUSQUEDA": "Exámenes de admisión en diciembre 2026 | Perú",
-        "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + RUTA_DICIEMBRE,
+        "TITULO_BUSQUEDA": f"{titulo} | Perú",
+        "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + ruta,
         "TIPO": "website",
         "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
-        "ESTRUCTURADOS": "",
-        "CONTENIDO": contenido, "MIGAS": '<a href="/">Inicio</a> / Calendario de diciembre',
+        "ESTRUCTURADOS": datos_calendario(ruta, titulo, descripcion, enlaces),
+        "CONTENIDO": contenido, "MIGAS": f'<a href="/">Inicio</a> / <span aria-current="page">{nombre_mes(mes).capitalize()}</span>',
     })
 
 
@@ -922,5 +972,4 @@ def generar_sitemap(rutas):
 if __name__ == "__main__":
     generar_historiales()
     rutas_guias = generar_fichas_universidades()
-    generar_agenda_diciembre()
-    generar_sitemap(RUTAS + rutas_guias + generar_simulacros() + generar_noticias())
+    generar_sitemap(RUTAS + generar_agendas() + rutas_guias + generar_simulacros() + generar_noticias())

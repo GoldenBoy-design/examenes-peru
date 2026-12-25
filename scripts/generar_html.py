@@ -7,6 +7,7 @@ el aviso de la institución y la modalidad que le corresponde.
 """
 
 import json
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from html import escape
@@ -15,7 +16,7 @@ from unicodedata import combining, normalize
 from urllib.parse import urlsplit
 
 from componentes import (
-    ADSENSE, ANALYTICS, FAVICONS_HTML, FONTS_HTML, GUIAS_DESTACADAS,
+    ADSENSE, ANALYTICS, DOMINIO, FAVICONS_HTML, FONTS_HTML, GUIAS_DESTACADAS,
     HISTORIALES_PROPIOS, render_footer, render_header,
 )
 
@@ -28,6 +29,67 @@ MESES = [
 
 def ahora_lima():
     return datetime.now(timezone(timedelta(hours=-5)))
+
+
+def cargar_calendario() -> dict:
+    return json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
+
+
+def agendas_mensuales(eventos: list) -> dict:
+    """Conservar el archivo desde la primera agenda y evitar páginas de una sola universidad."""
+    grupos = defaultdict(list)
+    for evento in sorted(eventos, key=lambda e: e["fecha"]):
+        mes = evento["fecha"][:7]
+        if mes >= "2026-12":
+            grupos[mes].append(evento)
+    return {
+        mes: grupo for mes, grupo in grupos.items()
+        if len({e["institucion"] for e in grupo}) >= 2
+    }
+
+
+def nombre_mes(mes: str) -> str:
+    anio, numero = mes.split("-")
+    return f"{MESES[int(numero) - 1]} {anio}"
+
+
+def ruta_mes(mes: str) -> str:
+    return f'/calendario/{nombre_mes(mes).replace(" ", "-")}/'
+
+
+def datos_calendario(ruta: str, titulo: str, descripcion: str, enlaces: list) -> str:
+    """Las listas del marcado reproducen los enlaces visibles a meses o días."""
+    sitio = {"@type": "WebSite", "@id": DOMINIO + "/#sitio", "url": DOMINIO + "/",
+             "name": "Exámenes Perú", "inLanguage": "es-PE"}
+    pagina = {
+        "@type": "CollectionPage", "url": DOMINIO + ruta, "name": titulo,
+        "description": descripcion, "inLanguage": "es-PE", "isPartOf": {"@id": sitio["@id"]},
+    }
+    if enlaces:
+        pagina["mainEntity"] = {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": nombre, "url": DOMINIO + destino}
+            for i, (nombre, destino) in enumerate(enlaces, 1)
+        ]}
+    if ruta != "/":
+        pagina["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": DOMINIO + "/"},
+            {"@type": "ListItem", "position": 2, "name": titulo, "item": DOMINIO + ruta},
+        ]}
+    grafo = {"@context": "https://schema.org", "@graph": [sitio, pagina]}
+    contenido = json.dumps(grafo, ensure_ascii=False).replace("<", "\\u003c")
+    return f'    <script type="application/ld+json">{contenido}</script>'
+
+
+def resumen_fechas(eventos: list, instituciones: dict) -> str:
+    # El HTML sin JavaScript solo menciona fechas absolutas para que no caduque «hoy».
+    if not eventos:
+        return "No hay nuevas fechas registradas. Revisa los portales del directorio de universidades."
+    dias = list(dict.fromkeys(e["fecha"] for e in eventos))[:2]
+    lineas = []
+    for dia in dias:
+        siglas = dict.fromkeys(instituciones[e["institucion"]]["siglas"] for e in eventos if e["fecha"] == dia)
+        lineas.append(f'<strong>{fecha_html(dia)}</strong> · {escape(", ".join(siglas))}')
+    return "<br>".join(lineas)
 
 
 def cargar_padron() -> dict:
@@ -144,7 +206,10 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
     else:
         plazo = "Consulta el plazo en la fuente"
 
-    fuente = enlace_oficial(evento["fuente"], evento.get("etiqueta_fuente", "Ver convocatoria oficial"), siglas)
+    etiqueta_fuente = evento.get("etiqueta_fuente", "Ver convocatoria oficial")
+    if urlsplit(evento["fuente"]).hostname in {"es.scribd.com", "diarioahora.pe"}:
+        etiqueta_fuente = "Ver fuente publicada"
+    fuente = enlace_oficial(evento["fuente"], etiqueta_fuente, siglas)
     if evento.get("resultados"):
         fuente += "\n                    " + enlace_oficial(evento["resultados"], "Ver resultados de esta jornada", siglas)
     fecha = date.fromisoformat(evento["fecha"])
@@ -160,8 +225,8 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
         "Inscripciones abiertas" if abierta else "Plazo vencido" if vencida else
         "Inscripción próxima" if apertura > hoy else ""
     )
-    estado = f'<span class="event-state{" is-past" if pasada else ""}"{"" if estado_fecha else " hidden"}>{estado_fecha}</span>'
-    registro = f'<p class="registration-state{" is-open" if abierta else ""}"{"" if estado_inscripcion else " hidden"}>{estado_inscripcion}</p>'
+    estado = f'<span data-nosnippet class="event-state{" is-past" if pasada else ""}"{"" if estado_fecha else " hidden"}>{estado_fecha}</span>'
+    registro = f'<p class="registration-state{" is-open" if abierta else ""}"{"" if estado_inscripcion else " hidden"}><span data-nosnippet>{estado_inscripcion}</span></p>'
     return f"""
             <li class="event" data-fecha="{fecha.isoformat()}" data-tipo="{escape(institucion["tipo"])}"
                 data-nombre="{escape(institucion["nombre"])}" data-region="{escape(institucion["departamento"])}"
@@ -215,7 +280,7 @@ def ficha_directorio(institucion: dict, historial: dict, simulacros: set) -> str
     if institucion_id in simulacros:
         practica = f'\n                    <a class="directory-primary" href="/simulacros/#institucion-{institucion_id}" aria-label="Simulacros de {siglas}">Simulacros</a>'
     return f"""
-            <li class="{clase_item}" id="universidad-{institucion_id}" data-region="{region}">
+            <li class="{clase_item}" id="universidad-{institucion_id}" data-region="{region}" data-siglas="{siglas}">
                 <div class="directory-heading">
                     {logo_html(institucion)}
                     <div>
@@ -247,7 +312,7 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
             dias = f"{inicio.day}–{examen.day}" if inicio.month == examen.month else f"{inicio.day} {MESES[inicio.month - 1][:3]} – {examen.day}"
         identificador = f'noticia-{noticia["slug"]}'
         oculto = " hidden" if posicion else ""
-        foto = foto_noticia(noticia, "front-photo", "(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px", not posicion)
+        foto = foto_noticia(noticia, "front-photo", "(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px")
         miniatura = escape(imagen_noticia(noticia, miniatura=True))
         modalidad = escape(noticia["modalidad"])
         paneles.append(f"""                    <article class="front-slide" id="{identificador}" data-exam="{examen.isoformat()}" data-institucion="{codigo}"{oculto}>
@@ -314,7 +379,7 @@ def portada_puntajes(instituciones: dict) -> str:
 def main(ahora=None):
     ahora = ahora or ahora_lima()
     hoy = ahora.date().isoformat()
-    datos = json.loads((RAIZ / "data/cronogramas-verificados.json").read_text(encoding="utf-8"))
+    datos = cargar_calendario()
     registro = cargar_padron()
     instituciones = {item["id"]: item for item in registro["universidades"]}
     historial = cargar_historial()
@@ -325,6 +390,18 @@ def main(ahora=None):
         return institucion["tipo"] != "publica", institucion["siglas"]
 
     eventos = sorted(datos["eventos"], key=lambda evento: (evento["fecha"], orden_institucion(instituciones[evento["institucion"]])))
+    futuros = [evento for evento in eventos if evento["fecha"] >= hoy]
+    anios = sorted({evento["fecha"][:4] for evento in futuros})
+    periodo = "–".join(anios if len(anios) <= 2 else [anios[0], anios[-1]])
+    titulo = "Próximos exámenes de admisión en Perú | Fechas" + (f" {periodo}" if periodo else "")
+    descripcion = (
+        "¿Qué examen de admisión hay hoy? Consulta el calendario de universidades nacionales y la PUCP. "
+        "Compara fechas, sedes y plazos de inscripción en Perú."
+    )
+    agendas = agendas_mensuales(eventos)
+    meses_visibles = [mes for mes in agendas if mes >= hoy[:7]] or list(agendas)[-3:]
+    meses = [(nombre_mes(m).capitalize(), ruta_mes(m)) for m in meses_visibles]
+    enlaces_meses = "".join(f'<a href="{ruta}">{nombre}</a>' for nombre, ruta in meses)
     directorio = sorted(
         instituciones.values(),
         key=lambda u: (u["id"] != "unmsm", u["id"] not in HISTORIALES_PROPIOS, orden_institucion(u)),
@@ -347,6 +424,11 @@ def main(ahora=None):
 
     html = (
         plantilla
+        .replace("{{TITULO_BUSQUEDA}}", escape(titulo))
+        .replace("{{DESCRIPCION}}", escape(descripcion))
+        .replace("{{ESTRUCTURADOS}}", datos_calendario("/", titulo, descripcion, meses))
+        .replace("{{MESES}}", enlaces_meses)
+        .replace("{{RESUMEN_FECHAS}}", resumen_fechas(futuros, instituciones))
         .replace("{{ADSENSE}}", ADSENSE)
         .replace("{{ANALYTICS}}", ANALYTICS)
         .replace("{{FAVICONS}}", FAVICONS_HTML)

@@ -52,8 +52,8 @@ GUIAS_DESTACADAS = [
         "id": "uni",
         "ruta": "/uni/",
         "siglas": "UNI",
-        "ciudad": "Lima y 16 regiones",
-        "resumen": "Ingreso Escolar 2027-1, tarifas 2026, práctica de Física y 13 PDF.",
+        "ciudad": "Lima",
+        "resumen": "Examen general del 15, 17 y 19 de febrero de 2027, inscripción y 13 solucionarios PDF.",
     },
     {
         "id": "unac",
@@ -182,7 +182,7 @@ def render_footer() -> str:
                 <h3>Explorar</h3>
                 <ul>
                     <li><a href="/#calendario">Calendario de convocatorias</a></li>
-                    <li><a href="/calendario/diciembre-2026/">Agenda de diciembre 2026</a></li>
+                    <li><a href="/#por-mes">Exámenes por mes</a></li>
                     <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
                     <li><a href="/historial/">Historial de admisión</a></li>
                     <li><a href="/noticias/">Noticias de admisión</a></li>

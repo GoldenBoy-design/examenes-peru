@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-20",
+  "revision": "2026-12-24",
   "eventos": [
     {
       "institucion": "uncp",
@@ -89,8 +89,9 @@
         "inicio": "2026-11-02",
         "fin": "2026-12-01"
       },
-      "nota": "El pago y la validación de datos tienen plazo hasta el 2 de diciembre.",
-      "fuente": "https://admision.unsaac.edu.pe/modalidad-primera-opcion/"
+      "nota": "El plazo para el pago y la validación de datos terminó el 2 de diciembre.",
+      "fuente": "https://admision.unsaac.edu.pe/modalidad-primera-opcion/",
+      "resultados": "https://resultados.unsaac.edu.pe/asset/PO2027/"
     },
     {
       "institucion": "unac",
@@ -236,8 +237,9 @@
         "inicio": "2026-10-13",
         "fin": "2026-12-17"
       },
-      "nota": "El cronograma fija el último día de pago el 16 de diciembre.",
-      "fuente": "https://admision.unac.edu.pe/cronograma/"
+      "nota": "El plazo de pago terminó el 16 de diciembre.",
+      "fuente": "https://admision.unac.edu.pe/cronograma/",
+      "resultados": "https://admision.unac.edu.pe/salieron-los-resultados/"
     },
     {
       "institucion": "unaj",
@@ -274,6 +276,94 @@
       "proceso": "CEPUNT II · Tercer examen sumativo",
       "fuente": "https://admisionunt.info/index.php/cronograma",
       "nota": "Evaluación presencial del centro preuniversitario en Trujillo."
+    },
+    {
+      "institucion": "unapuno",
+      "fecha": "2027-01-16",
+      "proceso": "Admisión 2027-I · Examen general Primera Oportunidad, primera etapa",
+      "fuente": "https://admision.unap.edu.pe/",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-01-12"
+      },
+      "nota": "Para egresados de secundaria de 2026. Preinscripción virtual del 28 de diciembre al 12 de enero e inscripción presencial del 4 al 12 de enero."
+    },
+    {
+      "institucion": "unapuno",
+      "fecha": "2027-01-17",
+      "proceso": "Admisión 2027-I · Examen general Primera Oportunidad, segunda etapa",
+      "fuente": "https://admision.unap.edu.pe/",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-01-12"
+      },
+      "nota": "Solo para quienes clasifiquen en la primera etapa del 16 de enero. La universidad prevé publicar los resultados el día 17."
+    },
+    {
+      "institucion": "uni",
+      "fecha": "2027-02-06",
+      "proceso": "CEPRE-UNI 2027-1 · Aptitud vocacional para Arquitectura o Urbanismo",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2026-12-21",
+        "fin": "2027-01-25"
+      },
+      "nota": "Esta fecha corresponde al ingreso directo. La prueba vocacional ordinaria es el 13 de febrero."
+    },
+    {
+      "institucion": "uni",
+      "fecha": "2027-02-07",
+      "proceso": "CEPRE-UNI 2027-1 · Examen final de ingreso directo",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2026-12-21",
+        "fin": "2027-01-25"
+      },
+      "nota": "Para estudiantes del ciclo CEPRE-UNI 2027-1 que terminaron la secundaria."
+    },
+    {
+      "institucion": "uni",
+      "fecha": "2027-02-13",
+      "proceso": "Admisión 2027-1 · Aptitud vocacional para Arquitectura o Urbanismo",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2026-12-21",
+        "fin": "2027-01-30"
+      },
+      "nota": "El plazo indicado corresponde a la modalidad ordinaria y a primeros puestos. Para otras modalidades, revisa el cronograma de la UNI."
+    },
+    {
+      "institucion": "uni",
+      "fecha": "2027-02-15",
+      "proceso": "Admisión 2027-1 · Examen general, primera prueba de Aptitud Académica y Humanidades",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2026-12-21",
+        "fin": "2027-01-30"
+      },
+      "nota": "Plazo para modalidad ordinaria y primeros puestos. Inscripción extemporánea el 1 y 2 de febrero. Las dos pruebas siguientes son el 17 y 19 de febrero."
+    },
+    {
+      "institucion": "uni",
+      "fecha": "2027-02-17",
+      "proceso": "Admisión 2027-1 · Examen general, segunda prueba de Matemática",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2026-12-21",
+        "fin": "2027-01-30"
+      },
+      "nota": "El plazo corresponde a la modalidad ordinaria y a primeros puestos. El 17 también hay un examen especial con su propio periodo de inscripción."
+    },
+    {
+      "institucion": "uni",
+      "fecha": "2027-02-19",
+      "proceso": "Admisión 2027-1 · Examen general, tercera prueba de Física y Química",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2026-12-21",
+        "fin": "2027-01-30"
+      },
+      "nota": "Última de las tres jornadas del examen general. El plazo indicado corresponde a la modalidad ordinaria y a primeros puestos."
     },
     {
       "institucion": "unap",
@@ -364,6 +454,61 @@
     },
     {
       "institucion": "unsa",
+      "fecha": "2027-01-10",
+      "proceso": "CEPRUNSA 2027, II fase · Evaluación previa",
+      "fuente": "https://admision.unsa.edu.pe/cronograma-de-admision-2027/",
+      "inscripcion": {
+        "inicio": "2026-10-12",
+        "fin": "2026-11-06"
+      },
+      "nota": "Para participantes del ciclo CEPRUNSA II que postulan a carreras con prueba vocacional, como Arquitectura y Artes."
+    },
+    {
+      "institucion": "unsa",
+      "fecha": "2027-01-24",
+      "proceso": "CEPRUNSA 2027, II fase · Evaluación de conocimientos",
+      "fuente": "https://admision.unsa.edu.pe/cronograma-de-admision-2027/",
+      "inscripcion": {
+        "inicio": "2026-10-12",
+        "fin": "2026-11-06"
+      },
+      "nota": "Para inscritos en el ciclo del centro preuniversitario. El examen ordinario de la segunda fase es el 14 de marzo."
+    },
+    {
+      "institucion": "unsa",
+      "fecha": "2027-02-14",
+      "proceso": "Admisión 2027, extraordinario · Evaluación previa",
+      "fuente": "https://admision.unsa.edu.pe/cronograma-de-admision-2027/",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-01-27"
+      },
+      "nota": "Para postulantes del proceso extraordinario cuya carrera exige prueba vocacional. Consulta el horario y el local en tu carné."
+    },
+    {
+      "institucion": "unsa",
+      "fecha": "2027-02-21",
+      "proceso": "Admisión 2027, extraordinario · Evaluación de aptitudes académicas",
+      "fuente": "https://admision.unsa.edu.pe/cronograma-de-admision-2027/",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-01-27"
+      },
+      "nota": "Dirigido a quienes cumplen los requisitos de una modalidad extraordinaria, como primeros puestos o traslado externo. La asignación de vacantes figura para el 23 de febrero."
+    },
+    {
+      "institucion": "unsa",
+      "fecha": "2027-03-07",
+      "proceso": "Admisión 2027, Ordinario II Fase · Evaluación previa de Arquitectura y Artes",
+      "fuente": "https://admision.unsa.edu.pe/cronograma-de-admision-2027/",
+      "inscripcion": {
+        "inicio": "2027-02-01",
+        "fin": "2027-02-26"
+      },
+      "nota": "Prueba de perfil vocacional para Arquitectura, Artes Plásticas y Música. La evaluación de conocimientos es el 14 de marzo."
+    },
+    {
+      "institucion": "unsa",
       "fecha": "2027-03-14",
       "proceso": "Admisión 2027, Ordinario II Fase · Evaluación de conocimientos",
       "inscripcion": {
@@ -372,6 +517,17 @@
       },
       "nota": "El cronograma fija el 7 de marzo para la evaluación previa de Arquitectura y Artes.",
       "fuente": "https://transparencia.unsa.edu.pe/bitstream/handle/123456789/1776/RCU-0024-2026.pdf?isAllowed=y&sequence=1"
+    },
+    {
+      "institucion": "unsa",
+      "fecha": "2027-03-20",
+      "proceso": "Admisión 2027 · Examen ordinario de filiales, evaluación de conocimientos",
+      "ubicacion": "Mollendo, Camaná y El Pedregal · Arequipa",
+      "fuente": "https://admision.unsa.edu.pe/cronograma-de-admision-2027/",
+      "inscripcion": {
+        "inicio": "2027-03-01",
+        "fin": "2027-03-16"
+      }
     },
     {
       "institucion": "untrm",

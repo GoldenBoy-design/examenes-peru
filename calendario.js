@@ -8,6 +8,8 @@ const dateOrder = document.getElementById('date-order');
 const calendarSearch = document.getElementById('calendar-search');
 const calendarCount = document.getElementById('calendar-count');
 const calendarEmpty = document.getElementById('calendar-empty');
+const calendarSummary = document.getElementById('calendar-summary');
+const calendarToday = document.getElementById('calendar-today');
 const showInstitutes = document.getElementById('show-institutes');
 const institutesPanel = document.getElementById('calendar-institutes');
 const instituteFilters = document.getElementById('calendar-institute-filters');
@@ -15,6 +17,15 @@ const events = [...calendarEvents.children, ...pastEvents.children];
 
 function searchable(text) {
     return text.toLocaleLowerCase('es-PE').normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+// Si el usuario escribe «UNI», no debe coincidir con «Universidad» o «UNICA».
+const acronyms = new Set([...document.querySelectorAll('#directory-list [data-siglas]')]
+    .map(entry => searchable(entry.dataset.siglas)));
+
+function matchesSearch(query, acronym, text) {
+    return query.split(/\s+/).every(word =>
+        acronyms.has(word) ? word === searchable(acronym) : text.includes(word));
 }
 
 function orderCalendar(today) {
@@ -45,10 +56,37 @@ function daysBetween(isoStart, isoEnd) {
     return Math.round((end - start) / msPerDay);
 }
 
+const dateLabel = new Intl.DateTimeFormat('es-PE', {
+    timeZone: 'America/Lima', day: 'numeric', month: 'long'
+});
+
+function updateSummary(today, visibleEvents) {
+    const formatDate = iso => dateLabel.format(new Date(iso + 'T12:00:00-05:00'));
+    const firstDay = visibleEvents.map(event => event.dataset.fecha).sort()[0];
+    const universities = [...new Set(visibleEvents
+        .filter(event => event.dataset.fecha === firstDay)
+        .map(event => event.querySelector('h3').textContent.trim()))];
+    const label = document.createElement('strong');
+    label.textContent = 'Hoy, ' + formatDate(today);
+    calendarToday.replaceChildren(label);
+    if (firstDay === today) {
+        calendarToday.append(' · ' + universities.join(', '));
+    } else {
+        const filtered = calendarSearch.value.trim() || publicToggle.checked || openToggle.checked;
+        calendarToday.append(filtered ? ', no hay exámenes con estos filtros.' : ', no hay exámenes en el calendario.');
+        if (firstDay) {
+            const next = document.createElement('strong');
+            next.textContent = formatDate(firstDay);
+            calendarToday.append(' La siguiente fecha es el ', next, ' (' + universities.join(', ') + ').');
+        }
+    }
+}
+
 function updateCalendar() {
     const { date: today, time: now } = peruDateTime();
     const query = searchable(calendarSearch.value.trim());
     const institutes = showInstitutes.checked;
+    calendarSummary.hidden = institutes;
     institutesPanel.hidden = !institutes;
     instituteFilters.hidden = !institutes;
     publicToggle.disabled = institutes;
@@ -88,20 +126,22 @@ function updateCalendar() {
         const expired = cierre && (cierre < today || (cierre === today && horaCierre && horaCierre <= now));
         const open = Boolean(apertura && cierre && apertura <= today && !expired && !past);
         const registration = event.querySelector('.registration-state');
-        registration.textContent = open ? 'Inscripciones abiertas' :
+        registration.querySelector('span').textContent = open ? 'Inscripciones abiertas' :
             expired ? 'Plazo vencido' :
             apertura && apertura > today ? 'Inscripción próxima' : '';
         registration.hidden = !registration.textContent;
         registration.classList.toggle('is-open', open);
 
         const terms = searchable(`${event.dataset.nombre} ${event.dataset.region} ${event.textContent}`);
-        const matchesQuery = query.split(/\s+/).every(word => terms.includes(word));
+        const matchesQuery = matchesSearch(query, event.querySelector('h3').textContent.trim(), terms);
         event.hidden = !matchesQuery ||
             (publicToggle.checked && tipo !== 'publica') ||
             (openToggle.checked && !open);
     }
 
-    const visible = [...calendarEvents.children].filter(event => !event.hidden).length;
+    const visibleEvents = [...calendarEvents.children].filter(event => !event.hidden);
+    const visible = visibleEvents.length;
+    updateSummary(today, visibleEvents);
     calendarCount.textContent = visible === 1 ? '1 fecha próxima' : `${visible} fechas próximas`;
     calendarEvents.hidden = !visible;
     calendarArchive.hidden = [...pastEvents.children].every(event => event.hidden);
@@ -124,6 +164,9 @@ controls.addEventListener('change', updateCalendar);
 calendarSearch.addEventListener('input', updateCalendar);
 controls.hidden = false;
 updateCalendar();
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateCalendar();
+});
 
 const search = document.getElementById('directory-search');
 const region = document.getElementById('directory-region');
@@ -136,7 +179,7 @@ function updateDirectory() {
     let matches = 0;
     for (const entry of directory) {
         const inRegion = !region.value || entry.dataset.region === region.value;
-        entry.hidden = !inRegion || !searchable(entry.textContent).includes(query);
+        entry.hidden = !inRegion || !matchesSearch(query, entry.dataset.siglas, searchable(entry.textContent));
         if (!entry.hidden) matches++;
     }
     count.textContent = matches === 1 ? '1 universidad' : `${matches} universidades`;
