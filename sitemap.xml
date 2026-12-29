@@ -19,6 +19,12 @@
     <loc>https://examenesperu.netlify.app/historial/</loc>
   </url>
   <url>
+    <loc>https://examenesperu.netlify.app/institutos/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/puntajes/</loc>
+  </url>
+  <url>
     <loc>https://examenesperu.netlify.app/practica-admision/</loc>
   </url>
   <url>
@@ -41,6 +47,9 @@
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/calendario/marzo-2027/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/calendario/mayo-2027/</loc>
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/unac/</loc>
@@ -91,7 +100,19 @@
     <loc>https://examenesperu.netlify.app/noticias/</loc>
   </url>
   <url>
-    <loc>https://examenesperu.netlify.app/noticias/unap-iquitos-examen-reprogramado-27-diciembre/</loc>
+    <loc>https://examenesperu.netlify.app/noticias/unsaac-cepru-intensivo-2027-vacantes-y-matricula/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/uni-admision-2027-1-costos-becas-y-examen/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/pucp-evaluacion-del-talento-febrero-2027/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/agraria-la-molina-vacantes-ordinario-febrero-2027/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/unsa-ordinario-segunda-fase-marzo-2027/</loc>
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/noticias/unjbg-fase-1-tacna-enero-2027/</loc>
@@ -104,6 +125,9 @@
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/noticias/unt-admision-ordinaria-2027-ii/</loc>
+  </url>
+  <url>
+    <loc>https://examenesperu.netlify.app/noticias/unap-iquitos-examen-reprogramado-27-diciembre/</loc>
   </url>
   <url>
     <loc>https://examenesperu.netlify.app/noticias/uncp-primera-seleccion-2027/</loc>

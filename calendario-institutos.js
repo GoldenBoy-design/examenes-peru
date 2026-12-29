@@ -3,12 +3,26 @@ const instituteStatus = document.getElementById('institute-status');
 const instituteRegion = document.getElementById('institute-region');
 const instituteKind = document.getElementById('institute-kind');
 const instituteMore = document.getElementById('institute-more');
-const institutePageSize = 24;
+const institutePageSize = Math.max(24, instituteEvents.childElementCount);
+const instituteControls = document.getElementById('institute-controls');
 const instituteMonths = new Intl.DateTimeFormat('es-PE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 let instituteRequest;
 let instituteRecords;
 let instituteMatches = [];
 let instituteShown = 0;
+
+function searchable(text) {
+    return text.toLocaleLowerCase('es-PE').normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+function peruDateTime() {
+    const formatter = new Intl.DateTimeFormat('en', {
+        timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+    return { date: [parts.year, parts.month, parts.day].join('-'), time: `${parts.hour}:${parts.minute}` };
+}
 
 function instituteNode(tag, className, text) {
     const element = document.createElement(tag);
@@ -95,7 +109,7 @@ async function loadInstitutes() {
             ...admision.convocatorias[row.codigo],
         })),
     ].map(row => ({
-        ...row, search: searchable([row.nombre, row.codigo, row.ubicacion, row.formacion, row.proceso].join(' ')),
+        ...row, search: searchable([row.nombre, row.codigo, row.ubicacion, row.departamento, row.formacion, row.proceso, row.nota].join(' ')),
     }));
 }
 
@@ -112,9 +126,10 @@ function updateInstituteList(query, today, order) {
         instituteStatus.textContent = 'Cargando institutos…';
         instituteRequest = loadInstitutes().then(records => {
             instituteRecords = records;
-            if (showInstitutes.checked) updateCalendar();
+            if (instituteControls) filterInstitutes();
+            else if (showInstitutes.checked) updateCalendar();
         }).catch(() => {
-            instituteStatus.textContent = 'El directorio no pudo cargar. Desmarca y vuelve a marcar Institutos públicos para reintentar.';
+            instituteStatus.textContent = 'No se pudo cargar el directorio completo. Recarga la página para volver a intentarlo.';
         }).finally(() => {
             instituteRequest = null;
         });
@@ -125,7 +140,7 @@ function updateInstituteList(query, today, order) {
     const direction = order === 'desc' ? -1 : 1;
     function priority(row) {
         if (row.fecha) return row.fecha >= today.slice(0, row.fecha.length) ? 0 : 2;
-        if (row.codigo === 'senati') return 1;
+        if (row.codigo === 'senati' || row.proceso.includes('2027')) return 1;
         return 3;
     }
     instituteMatches = instituteRecords.filter(row =>
@@ -154,3 +169,15 @@ instituteMore.addEventListener('click', () => {
         card.focus();
     }
 });
+
+function filterInstitutes() {
+    const query = searchable(document.getElementById('calendar-search').value.trim());
+    updateInstituteList(query, peruDateTime().date, document.getElementById('date-order').value);
+}
+
+if (instituteControls) {
+    instituteControls.hidden = false;
+    instituteControls.addEventListener('change', filterInstitutes);
+    document.getElementById('calendar-search').addEventListener('input', filterInstitutes);
+    filterInstitutes();
+}

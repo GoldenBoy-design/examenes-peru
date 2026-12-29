@@ -1,17 +1,398 @@
 [
   {
+    "slug": "uni-admision-2027-1-costos-becas-y-examen",
+    "titulo_busqueda": "Admisión UNI 2027-1 | Costos, becas y fechas de examen",
+    "descripcion_busqueda": "La UNI recibe solicitudes de beca del 4 al 15 de enero. Calcula el costo de postular y revisa qué se evalúa el 15, 17 y 19 de febrero.",
+    "institucion": "uni",
+    "imagen": "uni",
+    "lugar": "Rímac, Lima",
+    "publicado": "2026-12-29",
+    "primera_jornada": "2027-02-15",
+    "fecha_examen": "2027-02-19",
+    "jornadas": [
+      "2027-02-15",
+      "2027-02-17",
+      "2027-02-19"
+    ],
+    "modalidad": "Admisión 2027-1 · Ordinario",
+    "titulo": "Cuánto cuesta postular a la UNI y hasta cuándo puedes pedir una beca",
+    "resumen": "La solicitud de beca vence el 15 de enero, 15 días antes del cierre ordinario. El examen general se divide en tres pruebas, el 15, 17 y 19 de febrero.",
+    "entrada": "La Universidad Nacional de Ingeniería recibe inscripciones para el examen ordinario 2027-1 hasta el sábado 30 de enero. Si necesitas una beca o semibeca para postular, tienes un plazo más corto. La Dirección de Admisión evaluará las solicitudes que reciba por internet del 4 al 15 de enero.",
+    "pie_foto": "Ilustración de una postulante que practica ejercicios de geometría.",
+    "fechas": [
+      [
+        "Inicio del registro ordinario",
+        "2026-12-21"
+      ],
+      [
+        "Abren las solicitudes de becas y semibecas",
+        "2027-01-04"
+      ],
+      [
+        "Último día para solicitar una beca",
+        "2027-01-15"
+      ],
+      [
+        "Cierre del registro ordinario",
+        "2027-01-30"
+      ],
+      [
+        "Inicio de inscripción extemporánea",
+        "2027-02-01"
+      ],
+      [
+        "Cierre extemporáneo",
+        "2027-02-02"
+      ],
+      [
+        "Aptitud vocacional para Arquitectura o Urbanismo",
+        "2027-02-13"
+      ],
+      [
+        "Aptitud Académica y Humanidades",
+        "2027-02-15"
+      ],
+      [
+        "Matemática",
+        "2027-02-17"
+      ],
+      [
+        "Física y Química",
+        "2027-02-19"
+      ]
+    ],
+    "inscripcion": {
+      "inicio": "2026-12-21",
+      "fin": "2027-01-30"
+    },
+    "secciones": [
+      [
+        "El costo del prospecto y la inscripción",
+        "La UNI cobra S/ 90 por el prospecto. La inscripción ordinaria cuesta S/ 410 para egresados de colegios estatales y S/ 780 para quienes estudiaron en colegios privados. Al sumar ambos conceptos, calculamos un total de S/ 500 y S/ 870, respectivamente.",
+        "Arquitectura y Urbanismo tienen una prueba vocacional de S/ 160. Con ese pago, los totales del ejemplo suben a S/ 660 y S/ 1 030. Estas sumas corresponden a la tarifa ordinaria completa, antes de aplicar cualquier beneficio."
+      ],
+      [
+        "Qué documentos preparar para la beca",
+        "Pueden solicitarla los egresados de secundaria que acrediten buen rendimiento y dificultades económicas. Además del DNI vigente y la partida de nacimiento, la UNI pide un certificado de estudios o una constancia de logros de aprendizaje.",
+        "Para acreditar los ingresos de tus padres, reúne las boletas de pago o los recibos por honorarios de los dos últimos meses. Si no cuentan con esos comprobantes, la UNI admite una declaración jurada simple de ingresos. Consulta la lista completa y descarga los formularios desde tu cuenta de postulante."
+      ],
+      [
+        "Qué día te toca ir al Rímac",
+        "Si postulas por la vía ordinaria a Arquitectura o Urbanismo, tu primera cita es el sábado 13 de febrero. El sábado 6 está reservado a la prueba vocacional de ingreso directo por CEPRE-UNI.",
+        "El examen general comienza el lunes 15 con Aptitud Académica y Humanidades. El miércoles 17 se rinde Matemática y el viernes 19, Física y Química. Si viajas a Lima, cuenta con las tres jornadas al reservar tu alojamiento."
+      ]
+    ],
+    "fuentes": [
+      [
+        "Cronograma, tarifario y requisitos de becas de la UNI",
+        "https://admision.uni.edu.pe/admision-2027-1.html"
+      ],
+      [
+        "Sistema de inscripción de la UNI",
+        "https://inscripcion.admision.uni.edu.pe/"
+      ]
+    ]
+  },
+  {
+    "slug": "pucp-evaluacion-del-talento-febrero-2027",
+    "titulo_busqueda": "PUCP 2027-1 | Evaluación del Talento y simulacro",
+    "descripcion_busqueda": "La PUCP evalúa a egresados el 21 de febrero. Revisa el descuento para el simulacro de enero, las preguntas por carrera y el peso de tus notas.",
+    "institucion": "pucp",
+    "imagen": "unac",
+    "lugar": "Lima",
+    "publicado": "2026-12-29",
+    "fecha_examen": "2027-02-21",
+    "modalidad": "Admisión 2027-1 · Evaluación del Talento",
+    "titulo": "Simulacro PUCP a mitad de precio para postulantes por Evaluación del Talento",
+    "resumen": "Para acceder al descuento del 50 % en el simulacro del 31 de enero, completa la inscripción y el pago de la postulación hasta el día 15.",
+    "entrada": "Los egresados de secundaria que postulen a la Pontificia Universidad Católica del Perú por Evaluación del Talento pueden pagar la mitad por el simulacro del 31 de enero. Para acceder al descuento deben completar la inscripción y el pago de la postulación hasta el viernes 15 de enero de 2027.",
+    "pie_foto": "Ilustración de una estudiante con sus materiales de estudio.",
+    "fechas": [
+      [
+        "Plazo para obtener el descuento del simulacro",
+        "2027-01-15"
+      ],
+      [
+        "Simulacro en el campus",
+        "2027-01-31"
+      ],
+      [
+        "Evaluación del Talento",
+        "2027-02-21"
+      ],
+      [
+        "Publicación prevista de resultados",
+        "2027-02-22"
+      ]
+    ],
+    "secciones": [
+      [
+        "Cuánto se paga por cada prueba",
+        "El simulacro tiene una tarifa general de S/ 200. Con el descuento del 50 % que anuncia la PUCP, el costo queda en S/ 100, según nuestro cálculo. El derecho de postulación se paga por separado y cuesta S/ 400 para egresados de colegios públicos o S/ 550 para los de colegios privados.",
+        "La fecha del 15 de enero corresponde al beneficio. Al 29 de diciembre, la ficha de la modalidad indicaba que las inscripciones estaban abiertas y aún no precisaba el cierre general."
+      ],
+      [
+        "Qué cambia entre el simulacro y el examen",
+        "El informe del simulacro mide tu desempeño en Matemática y Comprensión de Lectura. Ese resultado considera solo las pruebas. Para la admisión, la PUCP asigna el 80 % del puntaje a las pruebas y el 20 % a las notas escolares.",
+        "La diferencia también depende de la carrera. Tanto en Estudios Generales Ciencias como en Educación hay 48 preguntas de Matemática y 28 de lectura. En Ciencias, Matemática vale el 60 % de la parte escrita. En Educación, ambas pruebas pesan por igual.",
+        "En Estudios Generales Letras y en Gastronomía, Hotelería y Turismo, la PUCP plantea 40 preguntas de Matemática y 28 de lectura. Cada prueba aporta la mitad del puntaje escrito. La duración máxima del examen es de dos horas y media."
+      ],
+      [
+        "Qué subir al inscribirte",
+        "Prepara tu documento de identidad por ambas caras, una foto a color tamaño pasaporte y el certificado oficial de estudios o la constancia de logros de aprendizaje con las notas de primero a quinto de secundaria. Cada archivo debe pesar como máximo 5 MB.",
+        "La PUCP cuenta hasta dos días hábiles para validar los documentos desde el día siguiente a la carga completa. Si postulas a Arquitectura, revisa su convocatoria aparte. La evaluación académica y la de potencial están previstas para el 7 de febrero."
+      ]
+    ],
+    "fuentes": [
+      [
+        "Tarifas, beneficio y puntaje de Evaluación del Talento",
+        "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/evaluacion-del-talento-r-0"
+      ],
+      [
+        "Cronograma por modalidad y tarifa general del simulacro",
+        "https://admision.pucp.edu.pe/guia-del-postulante"
+      ],
+      [
+        "Inscripción e informe de resultados del simulacro",
+        "https://admision.pucp.edu.pe/simulacro-de-admision"
+      ]
+    ]
+  },
+  {
+    "slug": "agraria-la-molina-vacantes-ordinario-febrero-2027",
+    "titulo_busqueda": "UNALM 2027-I | Vacantes del examen ordinario por carrera",
+    "descripcion_busqueda": "La Agraria La Molina recibe inscripciones hasta el 16 de febrero. Consulta las 259 vacantes ordinarias por carrera y las plazas para traslados.",
+    "institucion": "unalm",
+    "imagen": "uncp",
+    "lugar": "La Molina, Lima",
+    "publicado": "2026-12-29",
+    "fecha_examen": "2027-02-28",
+    "modalidad": "Admisión 2027-I · Concurso ordinario",
+    "titulo": "La Agraria La Molina ofrece 259 vacantes por examen ordinario",
+    "resumen": "Agronomía tiene 41 plazas ordinarias y Zootecnia, 33. La inscripción cierra el 16 de febrero y el examen se rinde el domingo 28.",
+    "entrada": "De las 77 vacantes que la Universidad Nacional Agraria La Molina ofrece en Agronomía para el domingo 28 de febrero de 2027, 41 corresponden al concurso ordinario. La inscripción cierra el martes 16 de febrero, doce días antes de la prueba.",
+    "pie_foto": "Ilustración de dos estudiantes que comparan sus apuntes.",
+    "fechas": [
+      [
+        "Primera jornada, incluida la modalidad escolar",
+        "2026-12-06"
+      ],
+      [
+        "Cierre de inscripciones del examen general",
+        "2027-02-16"
+      ],
+      [
+        "Segundo examen, incluido el concurso ordinario",
+        "2027-02-28"
+      ]
+    ],
+    "inscripcion": {
+      "inicio": null,
+      "fin": "2027-02-16"
+    },
+    "secciones": [
+      [
+        "Cómo se reparten las 259 plazas ordinarias",
+        "Agronomía encabeza la lista con 41 vacantes. Le siguen Zootecnia con 33, Industrias Alimentarias con 26 y Pesquería con 24. Entre las cuatro reúnen 124 plazas, según la suma de la primera columna del cuadro de Admisión.",
+        "Economía cuenta con 23 vacantes, Ingeniería Agrícola con 22 e Ingeniería en Gestión Empresarial con 21. Para Ingeniería Forestal hay 18 plazas.",
+        "Ingeniería Ambiental y Estadística Informática tienen 14 cada una. Ingeniería Meteorológica y Gestión de Riesgos Climáticos ofrece 12 y Biología, 11."
+      ],
+      [
+        "Qué incluye el total de 461 vacantes de febrero",
+        "La UNALM actualizó el cuadro de sus doce carreras después del examen del 6 de diciembre. Las 461 plazas de febrero incluyen las 259 ordinarias, 33 para el ciclo intensivo del centro preuniversitario y 31 para quienes ocuparon uno de los dos primeros puestos de su colegio, entre otras vías de ingreso.",
+        "La universidad consigna por separado 16 vacantes supernumerarias. El Convenio Andrés Bello, la modalidad para víctimas del terrorismo, la de deporte y el Plan Integral de Reparaciones cuentan con cuatro cada uno."
+      ],
+      [
+        "Qué carreras tienen plazas para traslados y graduados",
+        "Quedan 26 vacantes de traslado externo en diez carreras. Agronomía tiene seis, la mayor oferta de esta modalidad. Biología e Ingeniería Ambiental quedaron sin plazas para traslados en febrero.",
+        "Si ya tienes un grado o título universitario, hay diez vacantes, una por carrera. En esta modalidad, las dos carreras sin plazas son Agronomía y Estadística Informática."
+      ]
+    ],
+    "fuentes": [
+      [
+        "Cuadro actualizado de vacantes para el examen del 28 de febrero (PDF)",
+        "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027_V28FEB_FINAL.pdf"
+      ],
+      [
+        "Fechas límite de inscripción y exámenes 2027-I",
+        "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/ExamenesAdmision2027IDICFEB.png"
+      ],
+      [
+        "Cronograma e inscripción al proceso 2027-I de La Molina",
+        "https://admision.lamolina.edu.pe/admision-2027-I"
+      ]
+    ]
+  },
+  {
+    "slug": "unsa-ordinario-segunda-fase-marzo-2027",
+    "titulo_busqueda": "UNSA 2027 | Examen ordinario de segunda fase y filiales",
+    "descripcion_busqueda": "La UNSA recibe inscripciones del 1 al 26 de febrero. Consulta cuándo se rinde la evaluación previa y qué cambia en Mollendo, Camaná y El Pedregal.",
+    "institucion": "unsa",
+    "imagen": "unitru",
+    "lugar": "Arequipa",
+    "publicado": "2026-12-29",
+    "fecha_examen": "2027-03-14",
+    "modalidad": "Admisión 2027 · Ordinario II Fase",
+    "titulo": "La UNSA toma su examen ordinario el 14 de marzo y el de filiales el 20",
+    "resumen": "En Arequipa, quienes postulan a Arquitectura o Artes rinden también una evaluación previa el 7 de marzo. Las inscripciones de la segunda fase empiezan en febrero.",
+    "entrada": "La Universidad Nacional de San Agustín de Arequipa abrirá el 1 de febrero las inscripciones para el examen ordinario de segunda fase. El registro en SISADMISIÓN cierra el 26 de febrero. Quienes elijan Mollendo, Camaná o El Pedregal tendrán que esperar hasta marzo para inscribirse en el examen de filiales.",
+    "pie_foto": "Ilustración de un estudiante que revisa sus apuntes antes de una evaluación.",
+    "fechas": [
+      [
+        "Abre el registro del ordinario de segunda fase",
+        "2027-02-01"
+      ],
+      [
+        "Cierra el registro de segunda fase",
+        "2027-02-26"
+      ],
+      [
+        "Abre el registro para filiales",
+        "2027-03-01"
+      ],
+      [
+        "Evaluación previa de Arquitectura y Artes",
+        "2027-03-07"
+      ],
+      [
+        "Examen de conocimientos de segunda fase",
+        "2027-03-14"
+      ],
+      [
+        "Cierra el registro para filiales",
+        "2027-03-16"
+      ],
+      [
+        "Examen de filiales",
+        "2027-03-20"
+      ]
+    ],
+    "inscripcion": {
+      "inicio": "2027-02-01",
+      "fin": "2027-02-26"
+    },
+    "secciones": [
+      [
+        "Dos domingos para Arquitectura y Artes",
+        "En la segunda fase, los aspirantes a Arquitectura y Artes rinden la evaluación de perfil vocacional el domingo 7 de marzo. Según la Dirección de Admisión, esa prueba equivale a la mitad de su nota. Una semana después les corresponde la evaluación de conocimientos.",
+        "El domingo 14 de marzo, la prueba de conocimientos tendrá 80 preguntas y durará dos horas y media. Para ensayar con ese límite, puedes dividir tu práctica en cinco bloques de 16 preguntas y dedicar media hora a cada uno."
+      ],
+      [
+        "Cuándo se inscriben los postulantes a filiales",
+        "El calendario de Mollendo, Camaná y El Pedregal va del lunes 1 al martes 16 de marzo para el registro. La prueba de conocimientos en las tres localidades será el sábado 20.",
+        "Hay otra fecha de marzo que puede generar confusión. El 14, cuando se rinde el ordinario de segunda fase, todavía estará abierto el registro de filiales. Comprueba el nombre del proceso al entrar a SISADMISIÓN."
+      ],
+      [
+        "Dónde verificar el local de segunda fase",
+        "La UNSA indica que los postulantes de segunda fase podrán descargar su carné de SISADMISIÓN el día anterior a la evaluación. Allí figuran la hora y el local. Para la prueba de conocimientos, revisa tu cuenta el sábado 13 de marzo.",
+        "Lleva el carné impreso, DNI original vigente, lápiz HB, borrador y un tajador sencillo sin depósito. Las preguntas frecuentes de la universidad también detallan la vestimenta permitida."
+      ]
+    ],
+    "fuentes": [
+      [
+        "Cronograma de la UNSA para la segunda fase y filiales",
+        "https://admision.unsa.edu.pe/cronograma-de-admision-2027/"
+      ],
+      [
+        "Preguntas frecuentes sobre el examen, el carné y los útiles",
+        "https://admision.unsa.edu.pe/categoria_pregunta_frecuente/procesos-de-admision/"
+      ],
+      [
+        "Plataforma de inscripción SISADMISIÓN",
+        "https://sisadmision.unsa.edu.pe/pregrado/"
+      ]
+    ]
+  },
+  {
+    "slug": "unsaac-cepru-intensivo-2027-vacantes-y-matricula",
+    "titulo_busqueda": "CEPRU UNSAAC 2027 | 173 vacantes en el ciclo intensivo",
+    "descripcion_busqueda": "La UNSAAC recibe matrículas hasta el 31 de diciembre. Revisa el costo del ciclo intensivo, los parciales presenciales y las plazas de ingreso directo.",
+    "institucion": "unsaac",
+    "imagen": "unsaac",
+    "lugar": "Cusco",
+    "publicado": "2026-12-29",
+    "primera_jornada": "2027-01-30",
+    "fecha_examen": "2027-02-27",
+    "jornadas": [
+      "2027-01-30",
+      "2027-02-27"
+    ],
+    "modalidad": "CEPRU 2027 · Ciclo intensivo",
+    "titulo": "La UNSAAC ofrece 173 vacantes de ingreso directo en el ciclo intensivo",
+    "resumen": "La matrícula cierra el 31 de diciembre. Incluso quienes elijan clases virtuales deberán rendir los dos parciales en persona.",
+    "entrada": "La Universidad Nacional de San Antonio Abad del Cusco reincorporó el ciclo intensivo a su oferta preuniversitaria para 2027. Los alumnos de quinto de secundaria y los egresados de colegio pueden matricularse hasta el jueves 31 de diciembre de 2026. El ciclo cuesta S/ 1 000 y las clases empiezan el lunes 4 de enero.",
+    "pie_foto": "Ilustración de una estudiante que repasa en casa en Cusco.",
+    "fechas": [
+      [
+        "Inicio de matrículas",
+        "2026-11-09"
+      ],
+      [
+        "Cierre de matrículas",
+        "2026-12-31"
+      ],
+      [
+        "Primer día de clases",
+        "2027-01-04"
+      ],
+      [
+        "Primer parcial presencial",
+        "2027-01-30"
+      ],
+      [
+        "Segundo parcial presencial",
+        "2027-02-27"
+      ]
+    ],
+    "inscripcion": {
+      "inicio": "2026-11-09",
+      "fin": "2026-12-31"
+    },
+    "secciones": [
+      [
+        "Cuántas vacantes hay en Medicina, Derecho e Ingeniería Civil",
+        "El Consejo Universitario aprobó 173 vacantes para el CEPRU Intensivo 2027. El área A reúne 75 plazas, el área B tiene 38, el área C cuenta con 24 y el área D dispone de 36.",
+        "En esa modalidad hay dos vacantes para Medicina Humana, seis para Derecho y cuatro para Ingeniería Civil. El CEPRU las asigna por orden de mérito.",
+        "Para ubicar tu carrera, abre el anexo de la resolución en las páginas 5 y 6. Dentro del bloque 2027-I, busca la columna «CEPRU Intensivo 2027». A su izquierda aparecen las vacantes del CEPRU de Primera Oportunidad, que corresponden a otro ciclo."
+      ],
+      [
+        "Qué implica elegir las clases virtuales",
+        "Las clases se dictan de lunes a viernes durante ocho semanas. Se puede estudiar por internet o asistir al local del CEPRU en la Ciudad Universitaria de Perayoc.",
+        "Los exámenes son presenciales en ambos casos. Si sigues las clases desde otra ciudad, reserva dos sábados para los parciales, el 30 de enero y el 27 de febrero. Confirma con el centro tu local de evaluación antes de viajar."
+      ],
+      [
+        "Qué archivos pide el CEPRU",
+        "Para la matrícula necesitas tu DNI en PDF y una foto en JPG de 704 × 480 píxeles. Para las clases virtuales se requiere una computadora con cámara y conexión a internet, un correo electrónico y un celular con WhatsApp. Los menores de edad también deben proporcionar el número de su tutor."
+      ]
+    ],
+    "fuentes": [
+      [
+        "Fechas, costo y requisitos del ciclo intensivo",
+        "https://cepru.unsaac.edu.pe/ciclo-intensivo/"
+      ],
+      [
+        "Resolución del Consejo Universitario y vacantes por carrera (PDF)",
+        "https://cepru.unsaac.edu.pe/wp-content/uploads/2026/12/CU-741_CICLO_INTENSIVO-2027.pdf"
+      ],
+      [
+        "Matrícula del CEPRU intensivo",
+        "https://servicios.unsaac.edu.pe/cepruintensivo/"
+      ]
+    ]
+  },
+  {
     "slug": "uni-ingreso-escolar-2027-1",
-    "titulo_busqueda": "Ingreso Escolar UNI 2027-1 | Inscripción y 18 sedes",
-    "descripcion_busqueda": "El examen escolar UNI 2027-1 es el 13 de diciembre de 2026. Revisa quiénes pueden postular, dónde rendir el examen y cómo inscribirte hasta el día 7.",
+    "titulo_busqueda": "Resultados UNI 2027-1 | Ingreso Escolar Nacional por código",
+    "descripcion_busqueda": "Consulta los resultados del IEN UNI del 13 de diciembre. Elige el listado de Lima y Callao, otras regiones o Talento Beca 18 y busca tu código.",
     "institucion": "uni",
     "imagen": "uni",
     "lugar": "Lima y sedes regionales",
     "publicado": "2026-11-26",
     "fecha_examen": "2026-12-13",
     "modalidad": "Ingreso Escolar Nacional 2027-1",
-    "titulo": "18 sedes, un solo examen escolar para entrar a la UNI",
-    "resumen": "Los alumnos de quinto de secundaria pueden inscribirse hasta el 7 de diciembre. La evaluación presencial será el 13 en Lima y en otras 17 sedes.",
-    "entrada": "La Universidad Nacional de Ingeniería programó el Ingreso Escolar Nacional 2027-1 para el 13 de diciembre de 2026. El examen se tomará en 18 sedes, incluida la UNI en Lima. El registro cierra el 7 de diciembre.",
+    "titulo": "Resultados del Ingreso Escolar UNI 2027-1 por modalidad y región",
+    "resumen": "La UNI publicó las notas del examen escolar del 13 de diciembre. Arquitectura tiene listas propias para Lima y Callao, otras regiones y Talento Beca 18.",
+    "entrada": "La Universidad Nacional de Ingeniería publicó los resultados del Ingreso Escolar Nacional 2027-1. Los escolares que rindieron la prueba del domingo 13 de diciembre de 2026 pueden consultar su puntaje con el código de postulante. El primer paso es elegir la lista de su modalidad.",
     "pie_foto": "Una postulante repasa ejercicios para el Ingreso Escolar Nacional.",
     "fechas": [
       [
@@ -33,32 +414,45 @@
     ],
     "secciones": [
       [
-        "Quién puede postular y por qué vía",
-        "La UNI dedica el Ingreso Escolar Nacional a escolares de quinto de secundaria. La plataforma distingue Lima Metropolitana y Callao de otras regiones y Lima provincias. También publica Talento Beca 18 dentro del mismo cronograma, con requisitos vinculados a PRONABEC.",
-        "Antes de elegir, cruza la modalidad con tu especialidad en el cuadro de vacantes. La tabla está organizada por vía de ingreso y una especialidad puede ofrecer un número distinto de plazas en cada una."
+        "Qué lista abrir en la página de la UNI",
+        "En el bloque «IEN 2027-1», elige Lima Metropolitana y Callao o Lima Provincias y otras regiones, según tu inscripción. Si postulaste por Talento Beca 18, entra directamente en ese grupo. Cada uno de los tres tiene un listado aparte para Arquitectura.",
+        "La UNI también publica las notas de quienes rindieron como interesados. En esa categoría se podía dar el examen para conocer el propio desempeño sin competir por una vacante."
       ],
       [
-        "Cómo encontrar tu sede en las 16 regiones",
-        "Las 18 sedes rinden el mismo día. En Lima, la referencia del portal es el Pabellón Central de la UNI, en la avenida Túpac Amaru 210, Rímac. Para otras localidades, abre el mapa y comprueba el nombre del local, su dirección y el contacto del promotor.",
-        "Guarda la dirección de la sede asignada y comprueba la hora de ingreso en los avisos o en tu constancia. Si también planeas rendir otra prueba el 13 de diciembre, compara horarios y traslados antes de pagar."
+        "Cómo consultar tu puntaje",
+        "Escribe tu código en el recuadro de consulta individual. Si no aparece tu registro, revisa la modalidad en tu constancia de inscripción y vuelve al directorio para elegir la lista correspondiente. También puedes buscar por nombre o código en el listado público de esa misma página.",
+        "Más abajo en el directorio están los parciales de CEPRE-UNI y los resultados de los simulacros. Los dos turnos del simulacro virtual de octubre se publicaron separados del examen presencial de diciembre."
       ],
       [
-        "Qué trámites tienen plazos distintos",
-        "El registro y la validación del IEN y de Talento Beca 18 figuran del 19 de octubre al 7 de diciembre. El simulacro virtual del 18 de octubre y el periodo de solicitud de becas socioeconómicas del 19 al 26 de octubre son hitos anteriores de esta convocatoria.",
-        "Al finalizar el registro, guarda el comprobante y comprueba que la universidad haya validado los documentos. Quienes obtengan una plaza por IEN deberán realizar el ciclo introductorio que indica la UNI."
+        "Qué sigue para quienes ingresaron",
+        "La UNI exige un ciclo introductorio a los ingresantes del examen escolar y de Talento Beca 18. La universidad lo describe como una etapa de nivelación académica antes del inicio de clases.",
+        "Si buscas las fechas del examen general para el mismo periodo, la convocatoria ordinaria tiene tres jornadas en febrero de 2027. Las listas de diciembre corresponden al proceso escolar que se programó en 18 sedes."
       ]
     ],
     "fuentes": [
       [
-        "Cronograma, modalidades y mapa de sedes de la UNI",
+        "Directorio de resultados de la UNI por modalidad",
+        "https://puntajes.admision.uni.edu.pe/"
+      ],
+      [
+        "Consulta individual del IEN para Lima Metropolitana y Callao",
+        "https://puntajes.admision.uni.edu.pe/ien-2027-1-lima-callao.html?publicacion=ien-2027-1-lima-callao"
+      ],
+      [
+        "Modalidades, sedes y ciclo introductorio del IEN",
         "https://ien.admision.uni.edu.pe/"
+      ],
+      [
+        "Calendario del examen general 2027-1",
+        "https://admision.uni.edu.pe/admision-2027-1.html"
       ]
     ],
-    "actualizado": "2026-12-01",
+    "actualizado": "2026-12-29",
     "inscripcion": {
       "inicio": "2026-10-19",
       "fin": "2026-12-07"
-    }
+    },
+    "resultados": "https://puntajes.admision.uni.edu.pe/"
   },
   {
     "slug": "unac-examen-general-diciembre-2026",
@@ -283,8 +677,8 @@
     "primera_jornada": "2027-03-06",
     "fecha_examen": "2027-03-07",
     "modalidad": "Ordinario 2027-II",
-    "titulo": "Admisión UNT 2027-II. Qué día rinde cada área",
-    "resumen": "Las inscripciones comienzan el 14 de diciembre. El examen ordinario será presencial en Trujillo y se dividirá en dos días según el área.",
+    "titulo": "Examen ordinario de la UNT 2027-II por áreas y fechas de inscripción",
+    "resumen": "La UNT recibe inscripciones para el ordinario hasta el 20 de febrero. Las áreas A y C rinden el 6 de marzo y las áreas B y D, el 7.",
     "entrada": "La Universidad Nacional de Trujillo programó el examen ordinario 2027-II para el 6 y 7 de marzo de 2027 en Trujillo. Las áreas A y C rendirán el primer día, y las áreas B y D el segundo.",
     "pie_foto": "Un postulante repasa antes del examen en una escena inspirada en Trujillo.",
     "fechas": [
@@ -322,7 +716,8 @@
       [
         "La vía extraordinaria tiene otro calendario",
         "El registro ordinario va del 14 de diciembre al 20 de febrero. El extraordinario comparte la fecha de inicio, pero cierra el 6 de febrero y rinde el 14. Incluye premios de excelencia, personas con discapacidad, deportistas y víctimas de violencia.",
-        "El cronograma reserva del 15 al 20 de febrero para la inscripción de no ingresantes por premios de excelencia. Revisa los requisitos de tu modalidad antes de pagar."
+        "El cronograma reserva del 15 al 20 de febrero para la inscripción de no ingresantes por premios de excelencia. Revisa los requisitos de tu modalidad antes de pagar.",
+        "Quienes postulan por traslado o segunda profesión tienen otro plazo. La UNT recibe sus inscripciones del 18 al 30 de enero y programa las evaluaciones del 17 al 19 de febrero."
       ],
       [
         "Qué ocurre después del examen",
@@ -335,7 +730,7 @@
         "https://admisionunt.info/index.php/cronograma"
       ]
     ],
-    "actualizado": "2026-12-01",
+    "actualizado": "2026-12-29",
     "inscripcion": {
       "inicio": "2026-12-14",
       "fin": "2027-02-20"
@@ -343,17 +738,17 @@
   },
   {
     "slug": "unap-iquitos-examen-reprogramado-27-diciembre",
-    "titulo_busqueda": "UNAP Iquitos | Examen reprogramado al 27 de diciembre",
-    "descripcion_busqueda": "La UNAP anuló el examen general del 13 de diciembre y lo repetirá el domingo 27 en Iquitos. Consulta quiénes pueden rendirlo y cómo revisar tu local.",
+    "titulo_busqueda": "Resultados UNAP Iquitos 2027 | Examen del 27 de diciembre",
+    "descripcion_busqueda": "Consulta el orden de mérito de la UNAP Iquitos tras el examen reprogramado del 27 de diciembre de 2026. Revisa tu puntaje y las fechas de la segunda fase.",
     "institucion": "unap",
     "imagen": "uni",
     "lugar": "Iquitos, Loreto",
     "publicado": "2026-12-20",
     "fecha_examen": "2026-12-27",
     "modalidad": "Admisión 2027 · Primera fase, modalidad general",
-    "titulo": "La UNAP repetirá el examen de Iquitos el 27 de diciembre",
-    "resumen": "La universidad anuló la prueba general del 13 de diciembre. Quienes conservan su inscripción podrán volver a rendirla sin pagar otra vez.",
-    "entrada": "Los postulantes que se inscribieron para el examen general de la primera fase de la Universidad Nacional de la Amazonía Peruana cuentan con una nueva fecha. El domingo 27 de diciembre se tomará otra prueba en Iquitos, tras la anulación de la evaluación del día 13.",
+    "titulo": "La UNAP publicó los resultados del examen del 27 de diciembre en Iquitos",
+    "resumen": "El orden de mérito de la primera fase ya se puede consultar por escuela. La universidad publicó otra lista para los escolares de primero a cuarto de secundaria.",
+    "entrada": "La Universidad Nacional de la Amazonía Peruana publicó el orden de mérito de su examen general de admisión 2027, primera fase. El listado corresponde a la prueba que se tomó el domingo 27 de diciembre de 2026 en Iquitos, tras la anulación de la jornada del día 13.",
     "pie_foto": "Escena ilustrativa de preparación para un examen.",
     "fechas": [
       [
@@ -375,35 +770,45 @@
     ],
     "secciones": [
       [
-        "Quiénes conservan su inscripción",
-        "El Consejo Universitario mantuvo el registro de los postulantes debidamente inscritos para la primera prueba. Ellos pueden volver a rendirla sin un pago adicional. La universidad exceptuó de esta medida a las personas que separó del proceso y puso a disposición de la Policía.",
-        "Si ya contabas con una ficha de postulante, consérvala y consulta los avisos de Admisión antes de ir al local. El portal tiene una herramienta de consulta por DNI para verificar el local asignado."
+        "Dónde ver el puntaje y la condición de ingreso",
+        "En el aviso de la UNAP, abre el archivo de orden de mérito del 27 de diciembre. El PDF está organizado por escuela profesional. Busca tu código con la lupa del lector de PDF o con Ctrl + F en una computadora.",
+        "En la misma fila encontrarás el puntaje y la columna «Condición». La indicación «Cubrió vacante» identifica a quienes obtuvieron una plaza. Si rendiste la prueba excepcional para escolares de primero a cuarto de secundaria, abre el segundo archivo del aviso."
       ],
       [
-        "Cuál es el alcance de la reprogramación",
-        "La nueva fecha corresponde al examen general de la primera fase en Iquitos. El Consejo Universitario tomó la decisión después de que la Comisión de Admisión informara sobre irregularidades observadas durante la prueba inicial. La universidad anunció que remitirá la documentación a las autoridades.",
-        "En la misma sesión se cambió a otra fecha el examen del programa de profesionalización para docentes no titulados y auxiliares de educación. Esa evaluación quedó para el 10 de enero de 2027."
+        "Por qué se repitió la prueba",
+        "El Consejo Universitario anuló el examen general del 13 de diciembre por las irregularidades detectadas durante la evaluación. El acuerdo del día 18 mantuvo las inscripciones sin cobro adicional, salvo para quienes fueron separados del proceso.",
+        "La UNAP tomó la nueva prueba en los colegios Nuestra Señora de la Salud y San Martín de Porres. Los resultados de exonerados y modalidades especiales del 29 de noviembre se conservan en una sección aparte."
       ],
       [
-        "Cuándo abre la siguiente convocatoria",
-        "El portal de Admisión mantiene para Iquitos una segunda fase con inscripción del 4 de enero al 26 de febrero y examen el 7 de marzo de 2027. Para las filiales publica otro cierre, el 9 de febrero, y otra fecha de examen, el 13 de febrero.",
-        "Si quieres postular por primera vez, elige la sede y revisa las vacantes de tu carrera en esa segunda fase. La prueba del 27 de diciembre corresponde al padrón de la primera fase."
+        "Cuándo se puede postular a la segunda fase",
+        "En Iquitos, la inscripción regular para el examen general va del 4 de enero al 24 de febrero de 2027. Los días 25 y 26 de febrero están reservados para el registro extemporáneo. El examen será el domingo 7 de marzo.",
+        "Las filiales abren el registro el mismo 4 de enero y lo cierran el 5 de febrero. Para rezagados quedan el 8 y 9 de febrero. Allí el examen general se rendirá el sábado 13 de febrero."
       ]
     ],
     "fuentes": [
+      [
+        "Resultados de la primera fase de la UNAP por modalidad",
+        "https://noticias.unapiquitos.edu.pe/publicacion/resultados-del-examen-de-admision-modalidad-general-i-fase-2027-2"
+      ],
+      [
+        "Orden de mérito del examen general por escuela (PDF)",
+        "https://noticias.unapiquitos.edu.pe/storage/contents/attachments/AIozo2hkYskS53SnTUw62mahs0DYe7ZziIDZMmdC.pdf"
+      ],
       [
         "Comunicado del Consejo Universitario",
         "https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas"
       ],
       [
-        "Acuerdo del Consejo Universitario",
-        "https://noticias.unapiquitos.edu.pe/storage/contents/attachments/JWVox94bc6j1VFvfBRkf3qEJfaNBgItpmDG28Zhi.pdf"
+        "Segunda fase en Iquitos",
+        "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos"
       ],
       [
-        "Portal de admisión y consulta de local",
-        "https://admision.unapiquitos.edu.pe/"
+        "Segunda fase en filiales",
+        "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-filiales"
       ]
-    ]
+    ],
+    "resultados": "https://noticias.unapiquitos.edu.pe/publicacion/resultados-del-examen-de-admision-modalidad-general-i-fase-2027-2",
+    "actualizado": "2026-12-29"
   },
   {
     "slug": "unjbg-fase-1-tacna-enero-2027",
@@ -415,9 +820,10 @@
     "publicado": "2026-12-20",
     "fecha_examen": "2027-01-17",
     "modalidad": "Admisión 2027-I · Fase I",
-    "titulo": "Examen de enero en Tacna: cómo postular a la Fase I de la UNJBG",
-    "resumen": "La Jorge Basadre recibe inscripciones hasta el 2 de enero para egresados de secundaria de 2025 y 2026. El examen será el domingo 17.",
-    "entrada": "Los egresados de secundaria de los dos últimos años podrán postular a la Fase I de la Universidad Nacional Jorge Basadre Grohmann. El registro combina una etapa virtual y otra presencial. Entre el cierre de inscripciones y el examen hay una cita obligatoria para el registro biométrico.",
+    "titulo": "La UNJBG cierra el 2 de enero el registro para su examen de Fase I",
+    "resumen": "La Jorge Basadre evaluará a egresados de 2025 y 2026 el domingo 17 de enero. Tacna y Puno tienen fechas distintas para el registro biométrico.",
+    "entrada": "La Universidad Nacional Jorge Basadre Grohmann recibirá inscripciones para la Fase I hasta el sábado 2 de enero de 2027. Si te toca registrar tu huella y fotografía, podrás hacerlo en Tacna del 7 al 9 de enero y en Puno el 9 y 10 del mismo mes.",
+    "actualizado": "2026-12-29",
     "pie_foto": "Ilustración de un postulante camino a una evaluación.",
     "fechas": [
       [
@@ -433,6 +839,14 @@
         "2027-01-09"
       ],
       [
+        "Primer día de registro biométrico en Puno",
+        "2027-01-09"
+      ],
+      [
+        "Último día de registro biométrico en Puno",
+        "2027-01-10"
+      ],
+      [
         "Examen de Fase I",
         "2027-01-17"
       ]
@@ -444,13 +858,13 @@
     "secciones": [
       [
         "A quién está dirigida la Fase I",
-        "Pueden participar quienes terminaron la Educación Básica Regular o Alternativa en 2025 o 2026. Admisión reúne los requisitos y el cuadro de vacantes. Comprueba que la carrera que te interesa tenga plazas en la Fase I antes de hacer el trámite.",
-        "Los postulantes menores de edad necesitan que su padre, madre o apoderado firme la declaración jurada. Usa los formularios de la convocatoria para completar ese requisito."
+        "Pueden participar quienes terminaron la Educación Básica Regular o Alternativa en 2025 o 2026. Si egresaste en 2025, la UNJBG pide el certificado de estudios original generado por el aplicativo del Minedu, con código QR, firma y sello del responsable de tu colegio.",
+        "Si eres menor de edad, tu padre, madre o apoderado debe firmar la declaración jurada. Antes de elegir la carrera, la universidad aplica por internet una prueba gratuita de orientación vocacional. Se rinde una vez en el proceso 2027-I."
       ],
       [
-        "Qué sigue tras completar la inscripción",
-        "La inscripción para la prueba del 17 de enero vence el sábado 2. En Tacna, el registro biométrico va del jueves 7 al sábado 9. La universidad publica un cuadro separado con las fechas por sede y etapa.",
-        "Conserva la constancia de inscripción y confirma en el portal dónde te toca hacer el registro. La universidad indica que el registro biométrico se realiza una sola vez por postulante, aunque la persona se inscriba en más de un examen."
+        "En qué casos debes repetir el registro biométrico",
+        "En la cita presencial, personal de la UNJBG toma tu huella dactilar y una fotografía de tu rostro. El registro suele servir para más de un examen.",
+        "La universidad indica dos excepciones. Tendrás que repetir el trámite si hiciste el registro anterior cuando eras menor de edad o si el Reniec no pudo validarlo."
       ],
       [
         "Cuándo se rinden las otras modalidades",
@@ -546,9 +960,10 @@
     "publicado": "2026-12-20",
     "fecha_examen": "2027-02-28",
     "modalidad": "Admisión 2027-I · Ordinario y Medicina",
-    "titulo": "La UNASAM abre inscripciones para dos jornadas de examen en febrero",
-    "resumen": "Las modalidades II y III se evalúan el 14 de febrero. El ordinario y Medicina Humana tienen fecha el 28 y admiten inscripción virtual o presencial.",
-    "entrada": "La Universidad Nacional Santiago Antúnez de Mayolo abrió el registro el 16 de diciembre. Los postulantes de todas las modalidades parten del mismo día de apertura, pero deben fijarse en dos cierres y dos jornadas de evaluación.",
+    "titulo": "La UNASAM ofrece 26 carreras y permite elegir una sola opción",
+    "resumen": "Medicina Humana vuelve a la convocatoria de Huaraz. El registro para el ordinario cierra el 17 de febrero y el examen se rinde el domingo 28.",
+    "entrada": "Quienes postulen a la Universidad Nacional Santiago Antúnez de Mayolo en el proceso 2027-I deberán escoger una sola carrera entre las 26 que ofrece la universidad. Luis Moreno Rubiños, presidente de la Comisión de Admisión, precisó durante el anuncio del 16 de diciembre que esta vez se prescindirá de la segunda opción.",
+    "actualizado": "2026-12-29",
     "pie_foto": "Escena ilustrativa de preparación académica.",
     "fechas": [
       [
@@ -585,17 +1000,25 @@
       [
         "Cuándo se inscriben los tipos II y III",
         "Estas modalidades cierran el 4 de febrero. Su evaluación está programada para el domingo 14 y la inscripción se realiza de forma presencial.",
-        "Antes de viajar a Huaraz, verifica con Admisión qué modalidad te corresponde y qué documentos necesitas para completar el trámite en una visita."
+        "La Oficina de Admisión atiende en la avenida Centenario 200, distrito de Independencia, en Huaraz. En el portal, abre el apartado de requisitos de tu modalidad para preparar el expediente antes del viaje."
       ],
       [
-        "Qué conviene revisar al terminar el trámite",
-        "Comprueba que la constancia muestre la carrera y la modalidad elegidas. Guarda también el comprobante, el cierre del registro y la fecha del examen. En esta convocatoria, la modalidad determina tanto el canal de inscripción como el día de la prueba."
+        "Cuándo presentar los documentos originales",
+        "Si obtienes una vacante por el examen extraordinario de tipo II o III, el plazo para presentar los originales va del 15 al 18 de febrero. Para quienes alcancen una plaza por el examen ordinario, la UNASAM recibe la documentación del 1 al 5 de marzo de 2027."
       ]
     ],
     "fuentes": [
       [
         "Fechas y requisitos de Admisión UNASAM",
         "https://admision.unasam.edu.pe/"
+      ],
+      [
+        "Presentación de las 26 carreras y condiciones de postulación",
+        "https://unasam.edu.pe/noticia/y0zRNbQ0twQA"
+      ],
+      [
+        "Anuncio sobre Medicina Humana y los exámenes de febrero",
+        "https://www.unasam.edu.pe/actividad/y0zRNTO3AAA="
       ]
     ]
   }

@@ -12,7 +12,7 @@ from componentes import (
 )
 from generar_html import (
     MESES, RAIZ, agendas_mensuales, ahora_lima, cargar_calendario, cargar_historial, cargar_noticias, cargar_padron,
-    cargar_simulacros, enlace_oficial, fecha_html, foto_noticia, imagen_noticia,
+    cargar_simulacros, cargar_puntajes, enlace_oficial, fecha_html, foto_noticia, imagen_noticia,
     datos_calendario, logo_html, nombre_mes, ruta_mes, ruta_noticia,
 )
 
@@ -23,6 +23,8 @@ RUTAS = (
     "/contacto/",
     "/guia-preparacion-examen-admision-peru/",
     "/historial/",
+    "/institutos/",
+    "/puntajes/",
     "/practica-admision/",
     "/privacidad/",
     "/san-marcos/",
@@ -38,6 +40,7 @@ def guardar_pagina(ruta: str, plantilla: str, campos: dict):
         "FAVICONS": FAVICONS_HTML,
         "FONTS": FONTS_HTML,
         "FOOTER": render_footer(),
+        "RECURSOS": "",
     }
     combinados = {**comunes, **campos}
     for nombre, valor in combinados.items():
@@ -161,8 +164,17 @@ def generar_historiales():
     datos = json.loads((RAIZ / "data/puntajes-san-marcos.json").read_text(encoding="utf-8"))
     escuelas = datos["escuelas"]
     ejemplo = {escuela["escuela"]: escuela for escuela in escuelas}
+    titulo = f'Puntajes mínimos y máximos San Marcos {datos["ciclo"]} | UNMSM'
+    descripcion = (f'Busca los puntajes de ingreso a San Marcos {datos["ciclo"]} por carrera y sede. '
+                   f'Filtra las {len(escuelas)} opciones con tu puntaje y consulta las actas de la OCA.')
     guardar_pagina("/san-marcos/", "san-marcos.template.html", {
         "HEADER": render_header(activa="universidades"),
+        "TITULO": escape(titulo), "DESCRIPCION": escape(descripcion),
+        "ESTRUCTURADOS": datos_calendario("/san-marcos/", titulo, descripcion, [
+            ("Puntajes por carrera y sede", "/san-marcos/#puntajes"),
+            ("Convocatorias y actas", "/san-marcos/#convocatorias"),
+            ("Temarios y solucionarios", "/san-marcos/#materiales"),
+        ]),
         "CONVOCATORIAS": "\n".join(ficha_ciclo(ciclo, "UNMSM", i == 0) for i, ciclo in enumerate(historial["unmsm"])),
         "CICLO": escape(datos["ciclo"]),
         "ESCUELAS": len(escuelas),
@@ -190,6 +202,7 @@ def generar_fichas_universidades(hoy=None) -> tuple:
     noticias = cargar_noticias()
     simulacros = cargar_simulacros()
     mapa_guias = {g["ruta"].strip("/"): g for g in GUIAS_DESTACADAS}
+    puntajes = cargar_puntajes()
 
     rutas = []
     for ficha in fichas:
@@ -232,12 +245,14 @@ def generar_fichas_universidades(hoy=None) -> tuple:
                     plazo = f"Inscripción: del {fecha_html(ini)} al {fecha_html(fin)}."
                 elif fin:
                     plazo = f"Inscripción: hasta el {fecha_html(fin)}."
+                elif insc.get("abierta_al"):
+                    plazo = f'Inscripción abierta al {fecha_html(insc["abierta_al"])}. Cierre por confirmar.'
                 else:
                     plazo = "Consulta el plazo de inscripción en la convocatoria oficial."
                 apertura = ini or insc.get("abierta_al")
                 estado = "Fecha pasada" if es_pasado else (
                     "Inscripción cerrada" if fin and fin < hoy else
-                    "Inscripción abierta" if fin and apertura and apertura <= hoy else
+                    "Inscripción abierta" if apertura and apertura <= hoy and (fin or insc.get("abierta_al") == hoy) else
                     ("Inscripción próxima" if (ini and ini > hoy) else "Programado")
                 )
                 clase_badge = "uni-event-badge is-closed" if (es_pasado or (fin and fin < hoy)) else "uni-event-badge"
@@ -284,6 +299,11 @@ def generar_fichas_universidades(hoy=None) -> tuple:
                 f'Revisa el historial verificado más abajo y el <a href="{escape(inst["portal"])}" target="_blank" rel="noopener noreferrer">{escape(inst["etiqueta"].lower())}</a>.</p>'
             )
 
+        if uid in puntajes:
+            bloques_fechas.append(
+                f'<p><a href="/puntajes/#{uid}">Puntajes mínimos y máximos de {escape(siglas)} por carrera</a>'
+                f' · {escape(puntajes[uid]["proceso"])}</p>'
+            )
         ciclos = historial.get(uid, [])
         if ciclos:
             toc_historial = '                <a href="#historial">Historial y documentos</a>'
@@ -671,10 +691,12 @@ def estado_noticia(noticia: dict, hoy: str) -> str:
         return "Examen programado"
     if inscripcion["fin"] < hoy:
         return "Inscripción cerrada"
-    if inscripcion["inicio"] and inscripcion["inicio"] > hoy:
+    if inscripcion.get("inicio") and inscripcion["inicio"] > hoy:
         return "Inscripción próxima"
     if inscripcion["fin"] == hoy:
         return "Último día de inscripción"
+    if not inscripcion.get("inicio") and not inscripcion.get("abierta_al"):
+        return "Cierre de inscripción anunciado"
     return "Inscripción abierta"
 
 
@@ -682,8 +704,9 @@ def generar_noticias(hoy=None) -> tuple:
     hoy = hoy or ahora_lima().date().isoformat()
     agendas = agendas_mensuales(cargar_calendario()["eventos"])
     ruta_indice = "/noticias/"
+    puntajes = cargar_puntajes()
     titulo_indice = "Noticias de admisión universitaria"
-    bajada_indice = "Fechas, modalidades y avisos de inscripción, con enlaces a las universidades que los publican."
+    bajada_indice = "Revisa fechas de examen, inscripciones y resultados de las universidades del Perú. Cada noticia incluye el cronograma y sus fuentes oficiales."
     noticias = cargar_noticias()
     instituciones = {item["id"]: item for item in cargar_padron()["universidades"]}
     rutas, proximas, anteriores = [ruta_indice], [], []
@@ -733,8 +756,16 @@ def generar_noticias(hoy=None) -> tuple:
             resultados = f"<p>{enlace}</p>"
         pasada = noticia["fecha_examen"] < hoy
         clase_estado = " is-archive" if pasada else ""
+        inscripcion = noticia.get("inscripcion") or {}
+        estado_html = (
+            f'<p class="news-status{clase_estado}" data-exam="{noticia["fecha_examen"]}" '
+            f'data-start="{inscripcion.get("inicio") or ""}" data-end="{inscripcion.get("fin") or ""}" '
+            f'data-results="{int(bool(noticia.get("resultados")))}" data-nosnippet>{estado}</p>'
+        )
         marcado = {
             "@context": "https://schema.org", "@type": "NewsArticle",
+            "url": DOMINIO + ruta, "articleSection": "Admisión universitaria",
+            "citation": [url for _, url in noticia["fuentes"]],
             "mainEntityOfPage": DOMINIO + ruta, "headline": noticia["titulo"],
             "description": noticia["resumen"], "image": [DOMINIO + imagen_noticia(noticia)],
             "datePublished": noticia["publicado"], "inLanguage": "es-PE",
@@ -745,9 +776,11 @@ def generar_noticias(hoy=None) -> tuple:
             marcado["dateModified"] = noticia["actualizado"]
         datos_articulo = json.dumps(marcado, ensure_ascii=False).replace("<", "\\u003c")
         guia = ""
-        mes = noticia["fecha_examen"][:7]
-        if mes in agendas:
-            guia = f'                    <p><a href="{ruta_mes(mes)}">Comparar los exámenes de {nombre_mes(mes)}</a></p>'
+        for mes in meses_noticia(noticia):
+            if mes in agendas:
+                guia += f'<p><a href="{ruta_mes(mes)}">Comparar los exámenes de {nombre_mes(mes)}</a></p>'
+        if inst_id in puntajes:
+            guia += f'<p><a href="/puntajes/#{inst_id}">Puntajes históricos de {siglas} por carrera</a></p>'
         ruta_uni = HISTORIALES_PROPIOS.get(inst_id)
         cta_uni = (
             f'                    <a class="news-uni-callout" href="{escape(ruta_uni)}">Ver guía completa de {siglas} →</a>'
@@ -760,7 +793,8 @@ def generar_noticias(hoy=None) -> tuple:
                         <span>{escape(otra["titulo"])}</span>
                     </a>
                 </li>"""
-            for otra in [otra for otra in noticias if otra["slug"] != noticia["slug"]][:2]
+            for otra in sorted((n for n in noticias if n["slug"] != noticia["slug"]),
+                               key=lambda n: (n["institucion"] != inst_id, n["fecha_examen"][:7] != noticia["fecha_examen"][:7]))[:2]
         )
         contenido = f"""        <article class="news-article">
           <div class="news-lead-grid">
@@ -768,7 +802,7 @@ def generar_noticias(hoy=None) -> tuple:
                 <div class="news-article-label">
                     {logo_html(institucion)}
                     <div><p>{siglas} · {lugar}</p><p>{modalidad}</p></div>
-                    <p class="news-status{clase_estado}">{estado}</p>
+                    {estado_html}
                 </div>
                 <h1>{titulo}</h1>
                 <p class="news-article-lead">{resumen}</p>{resultados}
@@ -814,6 +848,7 @@ def generar_noticias(hoy=None) -> tuple:
             "HEADER": render_header(activa="noticias"),
             "TITULO_BUSQUEDA": titulo_busqueda, "DESCRIPCION": descripcion, "CANONICAL": f"{DOMINIO}{ruta}",
             "TIPO": "article", "CONTENIDO": contenido,
+            "RECURSOS": '    <script src="/noticias/estado.js" defer></script>',
             "ESTRUCTURADOS": f'    <script type="application/ld+json">{datos_articulo}</script>',
             "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}{escape(imagen_noticia(noticia))}">',
             "MIGAS": '<a href="/">Inicio</a> / <a href="/noticias/">Noticias</a>',
@@ -823,17 +858,16 @@ def generar_noticias(hoy=None) -> tuple:
                 <img src="{escape(imagen_noticia(noticia, miniatura=True))}" alt="" width="640" height="427" loading="lazy" decoding="async">
                 <div>
                     <p class="story-kicker">{siglas} · {lugar}</p>
-                    <p class="news-status{clase_estado}">{estado}</p>
+                    {estado_html}
                     <h3><a href="{escape(ruta)}">{titulo}</a></h3>
-                    <p class="news-card-date">Publicado el {publicado}</p>
+                    <p class="news-card-date">{"Actualizado el " + actualizado if actualizado else "Publicado el " + publicado}</p>
                     <p class="story-summary">{resumen}</p>
                 </div>
             </article>""")
 
     grupos = [
-        f'<section class="news-edition"><h2>{titulo}</h2><div class="news-index">' + "\n".join(tarjetas) + "</div></section>"
-        for titulo, tarjetas in (("Próximos exámenes", proximas), ("Archivo de convocatorias", anteriores))
-        if tarjetas
+        f'<section id="{clave}" class="news-edition"{"" if tarjetas else " hidden"}><h2>{titulo}</h2><div class="news-index">' + "\n".join(tarjetas) + "</div></section>"
+        for clave, titulo, tarjetas in (("proximas", "Próximos exámenes", proximas), ("archivo", "Archivo de convocatorias", anteriores))
     ]
     contenido_indice = f"""        <header class="news-index-hero">
             <h1>{titulo_indice}</h1>
@@ -844,11 +878,18 @@ def generar_noticias(hoy=None) -> tuple:
         "HEADER": render_header(activa="noticias"),
         "TITULO_BUSQUEDA": titulo_indice + " | Exámenes Perú", "DESCRIPCION": bajada_indice, "CANONICAL": f"{DOMINIO}{ruta_indice}",
         "TIPO": "website", "CONTENIDO": contenido_indice,
+        "RECURSOS": '    <script src="/noticias/estado.js" defer></script>',
         "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
-        "ESTRUCTURADOS": "",
+        "ESTRUCTURADOS": datos_calendario(ruta_indice, titulo_indice, bajada_indice,
+                                         [(n["titulo"], ruta_noticia(n)) for n in noticias]),
         "MIGAS": '<a href="/">Inicio</a> / <span aria-current="page">Noticias</span>',
     })
     return tuple(rutas)
+
+
+def meses_noticia(noticia):
+    dias = noticia.get("jornadas") or [noticia.get("primera_jornada"), noticia["fecha_examen"]]
+    return list(dict.fromkeys(dia[:7] for dia in dias if dia))
 
 
 def generar_agendas() -> tuple:
@@ -886,6 +927,8 @@ def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
                 plazo = f"Inscripción del {fecha_html(inicio)} al {fecha_html(cierre)}."
             elif cierre:
                 plazo = f"Inscripción hasta el {fecha_html(cierre)}."
+            elif inscripcion.get("abierta_al"):
+                plazo = f'Inscripción abierta al {fecha_html(inscripcion["abierta_al"])}. Cierre por confirmar.'
             else:
                 plazo = "Consulta el plazo de inscripción en la convocatoria."
             if inscripcion.get("hora_cierre"):
@@ -893,6 +936,8 @@ def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
             nota = f'<p>{escape(evento["nota"])}</p>' if evento.get("nota") else ""
             ubicacion = escape(evento.get("ubicacion", universidad["sede"]))
             fuente = enlace_oficial(evento["fuente"], evento.get("etiqueta_fuente", "Ver fuente"), universidad["siglas"])
+            if evento.get("cronograma"):
+                fuente += " · " + enlace_oficial(evento["cronograma"], "Ver plazos de inscripción", universidad["siglas"])
             if evento.get("resultados"):
                 fuente += " · " + enlace_oficial(evento["resultados"], "Ver resultados", universidad["siglas"])
             guia = HISTORIALES_PROPIOS.get(uid)
@@ -912,7 +957,7 @@ def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
             </section>""")
 
     listado = "\n".join(dias)
-    notas = [n for n in noticias if n["fecha_examen"][:7] == mes]
+    notas = [n for n in noticias if mes in meses_noticia(n)]
     lecturas = "".join(f'<li><a href="{ruta_noticia(n)}">{escape(n["titulo"])}</a></li>' for n in notas)
     otros = "".join(
         f'<li><a href="{ruta_mes(m)}">{nombre_mes(m).capitalize()}</a></li>' for m in agendas if m != mes
@@ -954,6 +999,158 @@ def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
     })
 
 
+def generar_puntajes():
+    ruta = "/puntajes/"
+    titulo = "Puntajes mínimos y máximos de ingreso por carrera en Perú"
+    descripcion = ("Consulta puntajes de ingreso por carrera de San Marcos, UNI, UNFV, UNSAAC y UNSA. "
+                   "Revisa mínimos, máximos, ingresantes y resultados oficiales por modalidad.")
+    universidades = {u["id"]: u for u in cargar_padron()["universidades"]}
+    notas = {
+        "unmsm": "La selección corresponde al examen general EBR y EBA en Lima. Si la carrera se dicta en varias sedes, consulta la fila de tu sede en la tabla completa.",
+        "uni": "Estos resultados corresponden al Ingreso Escolar Nacional de Lima y Callao. En Ciencia de la Computación hubo un solo ingresante, de ahí que ambos puntajes coincidan.",
+        "unfv": "La resolución de la Villarreal reúne varias modalidades. Para comprobar estos valores, busca tu carrera en el grupo de ingreso ordinario.",
+        "unsaac": "La tabla recoge el examen ordinario de Cusco. El CEPRU y Primera Oportunidad tienen sus propios resultados.",
+        "unsa": "La UNSA publicó este cuadro para el CPU Quintos. Para evaluar el examen ordinario, consulta el reporte específico de esa modalidad.",
+    }
+    enlaces, saltos, tablas = [], [], []
+    for uid, ficha in cargar_puntajes().items():
+        inst = universidades[uid]
+        siglas = escape(inst["siglas"])
+        proceso = escape(ficha["proceso"])
+        enlaces.append((inst["siglas"] + " · " + ficha["proceso"], ruta + "#" + uid))
+        saltos.append(f'<a href="#{uid}">{siglas}</a>')
+        filas = []
+        for carrera in ficha["carreras"]:
+            nombre = escape(carrera["nombre"])
+            if carrera.get("fuente"):
+                nombre = enlace_oficial(carrera["fuente"], carrera["nombre"], inst["siglas"])
+            minimo, maximo = (escape(carrera[k].replace(".", ",")) for k in ("minimo", "maximo"))
+            filas.append(f'<tr><th scope="row">{nombre}</th><td data-label="Mínimo">{minimo}</td>'
+                         f'<td data-label="Máximo">{maximo}</td>'
+                         f'<td data-label="Ingresantes">{carrera["ingresantes"]}</td></tr>')
+        fuente = enlace_oficial(ficha["fuente"], "Resultados oficiales", inst["siglas"])
+        if uid == "unmsm":
+            fuente += ' · <a href="/san-marcos/#puntajes">Todas las carreras y sedes de San Marcos</a>'
+        elif uid in HISTORIALES_PROPIOS:
+            fuente += f' · <a href="{HISTORIALES_PROPIOS[uid]}">Guía de admisión {siglas}</a>'
+        tablas.append(f'''            <section class="ranges" id="{uid}">
+                <header>{logo_html(inst)}<div><h2>Puntajes {siglas}</h2><p>{escape(inst["nombre"])}</p></div></header>
+                <div class="ranges-table" tabindex="0" role="region" aria-label="Puntajes de {siglas}">
+                    <table>
+                        <caption>{proceso}</caption>
+                        <thead><tr><th scope="col">Carrera</th><th scope="col">Mínimo</th>
+                        <th scope="col">Máximo</th><th scope="col">Ingresantes</th></tr></thead>
+                        <tbody>{"".join(filas)}</tbody>
+                    </table>
+                </div>
+                <p>{escape(notas[uid])}</p><p>{fuente}</p>
+            </section>''')
+    contenido = f'''        <header class="month-cover">
+            <h1>{titulo}</h1>
+            <p>Busca tu carrera y comprueba qué puntajes obtuvieron quienes alcanzaron una vacante. Cada tabla indica el ciclo, la modalidad y la cantidad de ingresantes.</p>
+            <nav aria-label="Ir a los puntajes de una universidad">{"".join(saltos)}</nav>
+        </header>
+        <div class="month-layout">
+            <div>
+                <div id="ranges-filter" hidden>
+                    <label for="ranges-query">Buscar carrera o universidad</label>
+                    <input type="search" id="ranges-query" placeholder="Ej. Medicina, Sistemas o UNI">
+                    <p role="status" id="ranges-count"></p>
+                </div>
+                {"".join(tablas)}
+            </div>
+            <aside class="month-advice">
+                <h2>¿Qué indica el mínimo?</h2>
+                <p>Es el puntaje más bajo entre quienes ingresaron a esa carrera en ese proceso. El máximo corresponde al ingresante con la nota más alta.</p>
+                <p>Una misma nota puede tener distinto valor según la escala de la universidad. Compara tu simulacro con la misma carrera, sede y modalidad. Las vacantes y los resultados cambian en cada ciclo.</p>
+                <p>Estas tablas conservan los decimales de los reportes. La portada redondea a tres decimales.</p>
+                <p><a href="/san-marcos/#puntajes">Buscar por sede en San Marcos</a></p>
+                <p><a href="/simulacros/">Practicar con un simulacro</a></p>
+                <p><a href="/#calendario">Ver próximos exámenes</a></p>
+            </aside>
+        </div>'''
+    guardar_pagina(ruta, "noticias.template.html", {
+        "HEADER": render_header(), "TITULO_BUSQUEDA": titulo, "DESCRIPCION": descripcion,
+        "CANONICAL": DOMINIO + ruta, "TIPO": "website", "CONTENIDO": contenido,
+        "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
+        "RECURSOS": '    <link rel="stylesheet" href="/puntajes/puntajes.css">\n    <script src="/puntajes/puntajes.js" defer></script>',
+        "ESTRUCTURADOS": datos_calendario(ruta, titulo, descripcion, enlaces),
+        "MIGAS": '<a href="/">Inicio</a> / <span aria-current="page">Puntajes por carrera</span>',
+    })
+
+
+def generar_institutos():
+    ruta = "/institutos/"
+    titulo = "Admisión 2027 en institutos públicos del Perú y SENATI"
+    descripcion = ("Busca institutos por departamento y tipo de formación. Revisa fechas de examen, "
+                   "vacantes, plazos por sede y requisitos de ingreso directo para 2027.")
+    padron = json.loads((RAIZ / "data/institutos-publicos.json").read_text(encoding="utf-8"))
+    datos = json.loads((RAIZ / "data/admision-institutos.json").read_text(encoding="utf-8"))
+    registros = {fila["codigo"]: fila for fila in padron["institutos"]}
+    fichas = []
+    for codigo, aviso in datos["convocatorias"].items():
+        instituto = registros[codigo]
+        if "2027" not in aviso.get("proceso", ""):
+            continue
+        lugar = ", ".join(dict.fromkeys(instituto[k] for k in ("distrito", "provincia", "departamento")))
+        fichas.append({**instituto, "ubicacion": lugar, **aviso})
+    fichas.append(datos["senati"])
+    fichas.sort(key=lambda f: (f.get("fecha", "9999"), f["nombre"]))
+    enlaces, tarjetas = [], []
+    for ficha in fichas:
+        codigo = ficha["codigo"]
+        nombre = ficha["nombre"]
+        fecha = ficha.get("fecha", "")
+        if len(fecha) == 10:
+            periodo = fecha_html(fecha)
+        elif fecha:
+            periodo = f'<time datetime="{fecha}">{nombre_mes(fecha).capitalize()}</time> · Día por confirmar'
+        else:
+            periodo = escape(ficha.get("periodo", "Por confirmar"))
+        fuente = enlace_oficial(ficha["fuente"], ficha.get("etiqueta", "Ver convocatoria oficial"), nombre)
+        enlaces.append((nombre, ruta + "#instituto-" + codigo))
+        notas = "".join(f'<p class="event-note">{escape(nota)}</p>'
+                        for nota in [ficha.get("nota"), *ficha.get("plazos", [])] if nota)
+        tarjetas.append(f'''<li id="instituto-{codigo}" class="event institute-event">
+                    <div class="event-date"><span class="event-period">{periodo}</span></div>
+                    <div class="event-detail"><div><h3>{escape(nombre)}</h3>
+                    <p class="event-process">{escape(ficha["proceso"])}</p>{notas}</div></div>
+                    <div class="event-location">{escape(ficha["ubicacion"])}</div>
+                    <div class="event-deadline">{fuente}</div>
+                </li>''')
+    total = len(registros)
+    contenido = f'''        <header class="calendar-heading">
+            <h1>{titulo}</h1>
+            <p class="section-copy">Si el instituto solo anunció el mes del examen, el día figura por confirmar. En ingreso directo revisa el plazo de matrícula y los requisitos de tu carrera.</p>
+            <p class="review-date">Directorio de {total} institutos del <a href="{escape(padron["fuente"])}">padrón de ESCALE</a> y SENATI. También puedes consultar el <a href="/#calendario">calendario de universidades</a>.</p>
+        </header>
+        <section id="calendar-institutes" aria-labelledby="institute-title">
+            <h2 id="institute-title">Fechas y modalidades de admisión</h2>
+            <div id="institute-controls" class="calendar-filters" hidden>
+                <div class="calendar-search-wrap"><label class="sr-only" for="calendar-search">Instituto, ciudad o código</label>
+                    <input type="search" id="calendar-search" placeholder="Busca por instituto, ciudad o código"></div>
+                <label class="calendar-controls calendar-order">Orden
+                    <select id="date-order"><option value="asc">Más próxima primero</option><option value="desc">Más lejana primero</option></select></label>
+                <label class="calendar-controls calendar-order">Departamento
+                    <select id="institute-region"><option value="">Todos</option></select></label>
+                <label class="calendar-controls calendar-order">Formación
+                    <select id="institute-kind"><option value="">Todas</option><option>Tecnológica</option>
+                    <option>Pedagógica</option><option>Artística</option></select></label>
+            </div>
+            <p id="institute-status" class="calendar-count" role="status">{len(fichas)} fichas de admisión</p>
+            <ul class="events" id="institute-events" role="list">{"".join(tarjetas)}</ul>
+            <button type="button" class="calendar-controls institute-more" id="institute-more" hidden>Ver más institutos</button>
+        </section>'''
+    guardar_pagina(ruta, "noticias.template.html", {
+        "HEADER": render_header(activa="institutos"), "TITULO_BUSQUEDA": titulo,
+        "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + ruta, "TIPO": "website",
+        "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
+        "RECURSOS": '    <script src="/calendario-institutos.js" defer></script>',
+        "ESTRUCTURADOS": datos_calendario(ruta, titulo, descripcion, enlaces),
+        "CONTENIDO": contenido, "MIGAS": '<a href="/">Inicio</a> / <span aria-current="page">Institutos</span>',
+    })
+
+
 def generar_sitemap(rutas):
     mapa = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for ruta in rutas:
@@ -971,5 +1168,7 @@ def generar_sitemap(rutas):
 
 if __name__ == "__main__":
     generar_historiales()
+    generar_puntajes()
+    generar_institutos()
     rutas_guias = generar_fichas_universidades()
     generar_sitemap(RUTAS + generar_agendas() + rutas_guias + generar_simulacros() + generar_noticias())

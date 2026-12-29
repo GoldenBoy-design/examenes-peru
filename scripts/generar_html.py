@@ -108,6 +108,11 @@ def cargar_noticias() -> list:
     return json.loads((RAIZ / "data/noticias-admision.json").read_text(encoding="utf-8"))
 
 
+def cargar_puntajes() -> dict:
+    fichas = json.loads((RAIZ / "data/puntajes-portada.json").read_text(encoding="utf-8"))
+    return {ficha["institucion"]: ficha for ficha in fichas}
+
+
 def ruta_noticia(noticia: dict) -> str:
     return f'/noticias/{noticia["slug"]}/'
 
@@ -203,6 +208,8 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
         plazo = f"Del {fecha_html(inicio)} al {fecha_html(fin)}"
     elif fin:
         plazo = f"Hasta el {fecha_html(fin)}"
+    elif inscripcion.get("abierta_al"):
+        plazo = f'Abierta al {fecha_html(inscripcion["abierta_al"])}. Cierre por confirmar.'
     else:
         plazo = "Consulta el plazo en la fuente"
 
@@ -210,6 +217,8 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
     if urlsplit(evento["fuente"]).hostname in {"es.scribd.com", "diarioahora.pe"}:
         etiqueta_fuente = "Ver fuente publicada"
     fuente = enlace_oficial(evento["fuente"], etiqueta_fuente, siglas)
+    if evento.get("cronograma"):
+        fuente += "\n                    " + enlace_oficial(evento["cronograma"], "Ver plazos de inscripción", siglas)
     if evento.get("resultados"):
         fuente += "\n                    " + enlace_oficial(evento["resultados"], "Ver resultados de esta jornada", siglas)
     fecha = date.fromisoformat(evento["fecha"])
@@ -220,7 +229,7 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
     pasada = fecha < ahora.date()
     estado_fecha = "Fecha pasada" if pasada else "Hoy" if fecha == ahora.date() else ""
     vencida = cierre and (cierre < hoy or (cierre == hoy and hora_cierre and hora_cierre <= ahora.strftime("%H:%M")))
-    abierta = apertura and cierre and apertura <= hoy and not vencida and not pasada
+    abierta = apertura and (cierre or inscripcion.get("abierta_al") == hoy) and apertura <= hoy and not vencida and not pasada
     estado_inscripcion = (
         "Inscripciones abiertas" if abierta else "Plazo vencido" if vencida else
         "Inscripción próxima" if apertura > hoy else ""
@@ -252,7 +261,7 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
             </li>"""
 
 
-def ficha_directorio(institucion: dict, historial: dict, simulacros: set) -> str:
+def ficha_directorio(institucion: dict, historial: dict, simulacros: set, puntajes: dict) -> str:
     institucion_id = institucion["id"]
     siglas = escape(institucion["siglas"])
     nombre = escape(institucion["nombre"])
@@ -279,6 +288,8 @@ def ficha_directorio(institucion: dict, historial: dict, simulacros: set) -> str
     practica = ""
     if institucion_id in simulacros:
         practica = f'\n                    <a class="directory-primary" href="/simulacros/#institucion-{institucion_id}" aria-label="Simulacros de {siglas}">Simulacros</a>'
+    if institucion_id in puntajes:
+        practica += f'\n                    <a class="directory-primary" href="/puntajes/#{institucion_id}">Puntajes de {siglas}</a>'
     return f"""
             <li class="{clase_item}" id="universidad-{institucion_id}" data-region="{region}" data-siglas="{siglas}">
                 <div class="directory-heading">
@@ -307,7 +318,14 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
         examen = date.fromisoformat(noticia["fecha_examen"])
         mes = MESES[examen.month - 1]
         dias = str(examen.day)
-        if "primera_jornada" in noticia:
+        if noticia.get("jornadas"):
+            jornadas = [date.fromisoformat(dia) for dia in noticia["jornadas"]]
+            mismo_mes = all(dia.month == examen.month for dia in jornadas)
+            partes = [str(dia.day) if mismo_mes else f"{dia.day} {MESES[dia.month - 1][:3]}." for dia in jornadas]
+            dias = ", ".join(partes[:-1]) + " y " + partes[-1]
+            if not mismo_mes:
+                mes = ""
+        elif "primera_jornada" in noticia:
             inicio = date.fromisoformat(noticia["primera_jornada"])
             dias = f"{inicio.day}–{examen.day}" if inicio.month == examen.month else f"{inicio.day} {MESES[inicio.month - 1][:3]} – {examen.day}"
         identificador = f'noticia-{noticia["slug"]}'
@@ -315,9 +333,11 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
         foto = foto_noticia(noticia, "front-photo", "(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px")
         miniatura = escape(imagen_noticia(noticia, miniatura=True))
         modalidad = escape(noticia["modalidad"])
+        clase_fecha = " story-ticket--multiple" if len(dias) > 5 else ""
+        fecha_corta = f"{dias} {mes[:3]}." if mes else dias
         paneles.append(f"""                    <article class="front-slide" id="{identificador}" data-exam="{examen.isoformat()}" data-institucion="{codigo}"{oculto}>
                         {foto}
-                        <div class="story-ticket">
+                        <div class="story-ticket{clase_fecha}">
                             <span>Examen</span>
                             <time datetime="{examen.isoformat()}"><strong>{dias}</strong><span>{mes} {examen.year}</span></time>
                         </div>
@@ -334,7 +354,7 @@ def portada_noticias(noticias: list, instituciones: dict) -> tuple[str, str]:
         indice.append(f"""                    <li>
                         <a class="edition-link" href="{ruta}" data-story-select="{identificador}">
                             <img src="{miniatura}" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>{siglas}</b><time datetime="{examen.isoformat()}">{dias} {mes[:3]}.</time></span>
+                            <span class="edition-label"><b>{siglas}</b><time datetime="{examen.isoformat()}">{fecha_corta}</time></span>
                         </a>
                     </li>""")
     return "\n".join(paneles), "\n".join(indice)
@@ -345,10 +365,9 @@ def mostrar_puntaje(valor: str) -> str:
     return f"{decimal:.3f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
-def portada_puntajes(instituciones: dict) -> str:
-    fichas = json.loads((RAIZ / "data/puntajes-portada.json").read_text(encoding="utf-8"))
+def portada_puntajes(instituciones: dict, fichas: dict) -> str:
     paneles = []
-    for posicion, ficha in enumerate(fichas):
+    for posicion, ficha in enumerate(fichas.values()):
         institucion = instituciones[ficha["institucion"]]
         nombre = escape(ficha["nombre"])
         proceso = escape(ficha["proceso"])
@@ -371,7 +390,10 @@ def portada_puntajes(instituciones: dict) -> str:
 {filas}
                                 </tbody>
                             </table>
-                            <footer class="score-source">{fuente}</footer>
+                            <footer class="score-source">
+                                <a href="/puntajes/#{institucion['id']}">Puntajes por carrera de {escape(institucion['siglas'])}</a>
+                                {fuente}
+                            </footer>
                         </article>""")
     return "\n".join(paneles)
 
@@ -380,6 +402,7 @@ def main(ahora=None):
     ahora = ahora or ahora_lima()
     hoy = ahora.date().isoformat()
     datos = cargar_calendario()
+    puntajes = cargar_puntajes()
     registro = cargar_padron()
     instituciones = {item["id"]: item for item in registro["universidades"]}
     historial = cargar_historial()
@@ -439,7 +462,7 @@ def main(ahora=None):
         .replace("{{PROXIMOS_COUNT}}", str(len(proximos)))
         .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
         .replace("{{NOTICIAS}}", noticias)
-        .replace("{{PUNTAJES}}", portada_puntajes(instituciones))
+        .replace("{{PUNTAJES}}", portada_puntajes(instituciones, puntajes))
         .replace("{{INDICE_NOTICIAS}}", indice_noticias)
         .replace("{{OCULTAR_PORTADA}}", "" if vigentes else " hidden")
         .replace("{{OCULTAR_SIN_NOTICIAS}}", " hidden" if vigentes else "")
@@ -447,7 +470,7 @@ def main(ahora=None):
         .replace("{{EVENTOS_PASADOS}}", "\n".join(reversed(archivo)))
         .replace("{{OCULTAR_ARCHIVO}}", "" if archivo else " hidden")
         .replace("{{OCULTAR_SIN_EVENTOS}}", " hidden" if proximos else "")
-        .replace("{{DIRECTORIO}}", "\n".join(ficha_directorio(entrada, historial, simulacros) for entrada in directorio))
+        .replace("{{DIRECTORIO}}", "\n".join(ficha_directorio(entrada, historial, simulacros, puntajes) for entrada in directorio))
         .replace("{{REGIONES}}", opciones)
         .replace("{{NACIONALES}}", str(nacionales))
         .replace("{{TOTAL_DIRECTORIO}}", str(len(directorio)))

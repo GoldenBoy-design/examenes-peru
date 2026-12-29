@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-24",
+  "revision": "2026-12-29",
   "eventos": [
     {
       "institucion": "uncp",
@@ -78,6 +78,10 @@
       "institucion": "unalm",
       "fecha": "2026-12-06",
       "proceso": "Admisión 2027-I · Escolar, traslados externos y graduados o titulados",
+      "inscripcion": {
+        "fin": "2026-11-27"
+      },
+      "cronograma": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/ExamenesAdmision2027IDICFEB.png",
       "fuente": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027FINAL_V25_11_2026_Web.pdf",
       "nota": "La modalidad escolar incluye a quienes egresaron de cuarto o cursan quinto de secundaria en 2026."
     },
@@ -260,7 +264,7 @@
         "inicio": "2026-11-02",
         "fin": "2026-12-28"
       },
-      "nota": "El último día de pago al banco es el 26 de diciembre.",
+      "nota": "El plazo para pagar en el banco terminó el 26 de diciembre.",
       "fuente": "https://www.unica.edu.pe/transparencia/buscador/sistema/upload/archivos/2026/10/21/RR-1811-2026.pdf"
     },
     {
@@ -356,6 +360,17 @@
     },
     {
       "institucion": "uni",
+      "fecha": "2027-02-17",
+      "proceso": "Admisión 2027-1 · Examen especial de traslado externo, titulados y graduados",
+      "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-01-30"
+      },
+      "nota": "Incluye a postulantes de universidades no licenciadas. Coincide con la prueba de Matemática del examen general."
+    },
+    {
+      "institucion": "uni",
       "fecha": "2027-02-19",
       "proceso": "Admisión 2027-1 · Examen general, tercera prueba de Física y Química",
       "fuente": "https://admision.uni.edu.pe/admision-2027-1.html",
@@ -367,15 +382,27 @@
     },
     {
       "institucion": "unap",
+      "fecha": "2027-02-11",
+      "proceso": "Admisión 2027 · Segunda fase, modalidades especiales en filiales",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-filiales",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-09"
+      },
+      "ubicacion": "Filiales de la UNAP · Loreto",
+      "nota": "La inscripción es presencial en cada filial. Para egresados de colegios de alto rendimiento (COAR), la fecha de examen está por confirmar."
+    },
+    {
+      "institucion": "unap",
       "fecha": "2027-02-13",
       "proceso": "Admisión 2027 · Segunda fase, examen general en filiales",
-      "fuente": "https://portal.unapiquitos.edu.pe/wp-content/uploads/2026/09/RR-1256-2026-UNAP.pdf",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-filiales",
       "inscripcion": {
         "inicio": "2027-01-04",
         "fin": "2027-02-05"
       },
       "ubicacion": "Filiales de la UNAP · Loreto",
-      "nota": "Plazo para rezagados del 8 al 9 de febrero. Revisa las sedes en el anexo."
+      "nota": "Plazo para rezagados del 8 al 9 de febrero. Confirma el local con tu filial."
     },
     {
       "institucion": "unitru",
@@ -387,6 +414,17 @@
       },
       "nota": "Para las modalidades de premios de excelencia, discapacidad, deportistas y víctimas de la violencia.",
       "fuente": "https://admisionunt.info/index.php/cronograma"
+    },
+    {
+      "institucion": "unap",
+      "fecha": "2027-02-21",
+      "proceso": "Admisión 2027 · Segunda fase, modalidades especiales en Iquitos",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-15"
+      },
+      "nota": "Pueblos indígenas, Educación Física e Idiomas Extranjeros requieren solicitud hasta el 5 de febrero y evaluaciones previas antes de completar la inscripción."
     },
     {
       "institucion": "untrm",
@@ -402,14 +440,23 @@
       "institucion": "pucp",
       "fecha": "2027-02-21",
       "proceso": "Admisión 2027-1 · Evaluación del Talento",
-      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante"
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/evaluacion-del-talento-r-0",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "Para egresados de secundaria. La PUCP anunció los resultados para el 22 de febrero."
     },
     {
       "institucion": "unalm",
       "fecha": "2027-02-28",
       "proceso": "Admisión 2027-I · Ordinario y otras modalidades",
-      "fuente": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027FINAL_V25_11_2026_Web.pdf",
-      "nota": "Traslados externos y graduados o titulados dependen de las vacantes que queden tras el examen de diciembre."
+      "inscripcion": {
+        "fin": "2027-02-16"
+      },
+      "fuente": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027_V28FEB_FINAL.pdf",
+      "etiqueta_fuente": "Ver cuadro de vacantes",
+      "cronograma": "https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/ExamenesAdmision2027IDICFEB.png",
+      "nota": "El cuadro de febrero incluye 259 vacantes ordinarias, 26 de traslado externo y 10 para graduados o titulados. Revisa las plazas disponibles por carrera."
     },
     {
       "institucion": "unitru",
@@ -425,7 +472,7 @@
       "institucion": "unap",
       "fecha": "2027-03-07",
       "proceso": "Admisión 2027 · Segunda fase, examen general en Iquitos",
-      "fuente": "https://portal.unapiquitos.edu.pe/wp-content/uploads/2026/09/RR-1256-2026-UNAP.pdf",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos",
       "inscripcion": {
         "inicio": "2027-01-04",
         "fin": "2027-02-24"
@@ -748,7 +795,8 @@
         "fin": "2026-12-04"
       },
       "nota": "Para postulantes debidamente inscritos en el examen del 13 de diciembre, salvo los separados del proceso. Sin pago adicional.",
-      "fuente": "https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas"
+      "fuente": "https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas",
+      "resultados": "https://noticias.unapiquitos.edu.pe/publicacion/resultados-del-examen-de-admision-modalidad-general-i-fase-2027-2"
     },
     {
       "institucion": "unap",
@@ -784,6 +832,288 @@
       "nota": "Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.",
       "fuente": "https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html",
       "etiqueta_fuente": "Ver fechas publicadas"
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-01-25",
+      "proceso": "Admisión 2027-1 · Inicio de evaluaciones de Traslado Externo",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/traslado-externo",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "Estudios Generales evalúa del 25 al 29 de enero. Las demás unidades tienen plazo hasta el 5 de febrero. Consulta tu turno en el manual del postulante."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-01-25",
+      "proceso": "Admisión 2027-1 · Inicio de entrevistas para hijos y cónyuges de funcionarios internacionales",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-01-18"
+      },
+      "nota": "Pago hasta el 19 de enero. Las evaluaciones terminan el 29 de enero en Estudios Generales y el 5 de febrero en las demás unidades."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-01-30",
+      "proceso": "Admisión 2027-1 · Ingreso Adulto, prueba presencial",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/ingreso-adulto",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "Para egresados de secundaria de 25 años a más que postulan a Estudios Generales Letras. La entrevista virtual será el 6 de febrero."
+    },
+    {
+      "institucion": "unsaac",
+      "fecha": "2027-01-30",
+      "proceso": "CEPRU UNSAAC 2027 · Primer parcial del ciclo intensivo",
+      "fuente": "https://cepru.unsaac.edu.pe/ciclo-intensivo/",
+      "inscripcion": {
+        "inicio": "2026-11-09",
+        "fin": "2026-12-31"
+      },
+      "nota": "El plazo corresponde a la matrícula del ciclo, que empieza el 4 de enero. El examen es presencial incluso para quienes estudian en línea."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027-1 · Rendimiento Superior para egresados",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/admision-por-rendimiento-superior",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "Para egresados de 2024, 2025 o 2026. Verifica si tu colegio figura en la lista de la PUCP y qué nivel de rendimiento debes acreditar."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027-1 · Alto Desempeño y Primeros Puestos",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/alto-desempeno-y-primeros-puestos",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "Para el primer y segundo puesto de la promoción o quienes acrediten décimo o quinto superior, según la carrera. Ambos grupos rinden la misma evaluación."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027-1 · Arquitectura, segunda convocatoria",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/admision-arquitectura",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "La evaluación académica vale el 40 % y la de potencial, el 60 %. Ambas se rinden el mismo día."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-07",
+      "proceso": "Admisión 2027-1 · Especialidades Artísticas, evaluación académica",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/especialidades-artisticas-0",
+      "inscripcion": {
+        "abierta_al": "2026-12-29"
+      },
+      "nota": "Los postulantes aptos pasan a la evaluación artística y de creación, programada del 15 al 19 de febrero."
+    },
+    {
+      "institucion": "unitru",
+      "fecha": "2027-02-17",
+      "proceso": "Admisión 2027-II · Inicio de evaluaciones de traslados y segunda profesión",
+      "fuente": "https://admisionunt.info/index.php/cronograma",
+      "inscripcion": {
+        "inicio": "2027-01-18",
+        "fin": "2027-01-30"
+      },
+      "nota": "Las evaluaciones van del 17 al 19 de febrero. Confirma qué día te corresponde con la UNT."
+    },
+    {
+      "institucion": "unsaac",
+      "fecha": "2027-02-27",
+      "proceso": "CEPRU UNSAAC 2027 · Segundo parcial del ciclo intensivo",
+      "fuente": "https://cepru.unsaac.edu.pe/ciclo-intensivo/",
+      "inscripcion": {
+        "inicio": "2026-11-09",
+        "fin": "2026-12-31"
+      },
+      "nota": "Solo para matriculados en el ciclo intensivo. Las vacantes de ingreso directo se asignan por orden de mérito."
+    },
+    {
+      "institucion": "undc",
+      "fecha": "2027-03-07",
+      "proceso": "Admisión 2027-I · Examen extraordinario",
+      "fuente": "https://admision.undc.edu.pe/",
+      "inscripcion": {
+        "abierta_al": "2026-12-29",
+        "fin": "2027-03-04"
+      }
+    },
+    {
+      "institucion": "unia",
+      "fecha": "2027-03-07",
+      "proceso": "Admisión 2027-I · Extraordinario y ordinario descentralizado",
+      "fuente": "https://resoluciones.unia.edu.pe/archivo/resolucion-rectoral-n-273-2026-unia-r/ver",
+      "ubicacion": "Sedes descentralizadas de la UNIA",
+      "nota": "Inscripción desde el 4 de enero. Confirma el cierre con Admisión porque la resolución indica una fecha posterior al examen. El plazo extemporáneo figura del 1 al 3 de marzo."
+    },
+    {
+      "institucion": "undc",
+      "fecha": "2027-03-14",
+      "proceso": "Admisión 2027-I · Examen ordinario",
+      "fuente": "https://admision.undc.edu.pe/",
+      "inscripcion": {
+        "abierta_al": "2026-12-29",
+        "fin": "2027-03-11"
+      }
+    },
+    {
+      "institucion": "unia",
+      "fecha": "2027-03-21",
+      "proceso": "Admisión 2027-I · Examen ordinario central",
+      "fuente": "https://resoluciones.unia.edu.pe/archivo/resolucion-rectoral-n-273-2026-unia-r/ver",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-03-15"
+      },
+      "nota": "La inscripción extemporánea está prevista del 16 al 18 de marzo."
+    },
+    {
+      "institucion": "une",
+      "fecha": "2027-05-28",
+      "proceso": "Admisión 2027 · La Cantuta, pruebas psicológica, de aptitud y de exonerados",
+      "fuente": "https://www.une.edu.pe/transparencia/informacion/resoluciones-varias/2026/Resolucion-3372-2026-R-UNE.pdf",
+      "inscripcion": {
+        "inicio": "2027-02-01",
+        "fin": "2027-05-26"
+      },
+      "nota": "La prueba psicológica corresponde a Inicial y Primaria. Rinden aptitud los postulantes a Educación Artística, Educación Intercultural Bilingüe, Inglés y Educación Física."
+    },
+    {
+      "institucion": "une",
+      "fecha": "2027-05-30",
+      "proceso": "Admisión 2027 · La Cantuta, prueba general de pregrado",
+      "fuente": "https://www.une.edu.pe/transparencia/informacion/resoluciones-varias/2026/Resolucion-3372-2026-R-UNE.pdf",
+      "inscripcion": {
+        "inicio": "2027-02-01",
+        "fin": "2027-05-26"
+      },
+      "nota": "La UNE programó la publicación de resultados para el 31 de mayo y la entrega de constancias del 14 al 30 de junio."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-01-31",
+      "proceso": "CEPRE 2027-IB · Primer examen",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "nota": "Para matriculados en el ciclo que empieza el 4 de enero. La entrega de carnés está prevista del 25 al 28 de enero."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-02-28",
+      "proceso": "CEPRE 2027-IB · Segundo examen",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "nota": "Para estudiantes del ciclo preuniversitario. La UNTRM programó las constancias de ingreso del 3 al 5 de marzo."
+    },
+    {
+      "institucion": "uniq",
+      "fecha": "2027-03-07",
+      "proceso": "Admisión 2027-I · Examen extraordinario",
+      "fuente": "https://admi.uniq.edu.pe/?page_id=129",
+      "inscripcion": {
+        "inicio": "2027-02-08",
+        "fin": "2027-03-04"
+      },
+      "nota": "Inscripción en la Dirección de Admisión de Quillabamba o en distritos con convenio vigente."
+    },
+    {
+      "institucion": "uniq",
+      "fecha": "2027-03-14",
+      "proceso": "Admisión 2027-I · Examen ordinario",
+      "fuente": "https://admi.uniq.edu.pe/?page_id=129",
+      "inscripcion": {
+        "inicio": "2027-02-15",
+        "fin": "2027-03-11"
+      },
+      "nota": "La UNIQ prevé sedes en el campus de Quillabamba y en distritos con convenio que cumplan los requisitos de su reglamento."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-05-30",
+      "proceso": "CEPRE 2027-II · Primer examen",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "nota": "Para estudiantes del ciclo preuniversitario que inicia el 5 de abril. Entrega de carnés del 24 al 27 de mayo."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-06-27",
+      "proceso": "Admisión 2027-II · Examen extraordinario",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "inscripcion": {
+        "inicio": "2027-05-31",
+        "fin": "2027-06-24"
+      },
+      "nota": "Constancias de ingreso previstas para el 1 y 2 de julio."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-07-04",
+      "proceso": "CEPRE 2027-II · Examen final",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "nota": "Evaluación del centro preuniversitario. Las pruebas ordinarias se rinden el 11 y 18 de julio, según el bloque."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-07-11",
+      "proceso": "Admisión 2027-II · Examen ordinario, bloque 1",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "inscripcion": {
+        "inicio": "2027-06-21",
+        "fin": "2027-07-10"
+      },
+      "nota": "La UNTRM programó la entrega de constancias del primer bloque del 14 al 16 de julio."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-07-18",
+      "proceso": "Admisión 2027-II · Examen ordinario, bloque 2",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "inscripcion": {
+        "inicio": "2027-06-21",
+        "fin": "2027-07-17"
+      },
+      "nota": "La UNTRM programó la entrega de constancias del segundo bloque del 21 al 27 de julio."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-10-24",
+      "proceso": "CEPRE 2028-IA · Primer examen",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "nota": "Este ciclo comienza el 13 de septiembre de 2027. La entrega de carnés será del 18 al 21 de octubre."
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-11-21",
+      "proceso": "Admisión para quinto de secundaria · Primer bloque",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "inscripcion": {
+        "inicio": "2027-10-25",
+        "fin": "2027-11-20"
+      }
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-11-28",
+      "proceso": "Admisión para quinto de secundaria · Segundo bloque",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "inscripcion": {
+        "inicio": "2027-10-25",
+        "fin": "2027-11-27"
+      }
+    },
+    {
+      "institucion": "untrm",
+      "fecha": "2027-12-12",
+      "proceso": "CEPRE 2028-IA · Examen final",
+      "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
+      "nota": "Corresponde al ciclo de ingreso 2028-IA que se dicta de septiembre a diciembre de 2027."
     }
   ]
 }

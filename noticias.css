@@ -282,6 +282,7 @@
 }
 .story-ticket time { display: grid; color: var(--cover-accent); line-height: 1.12; text-transform: none; letter-spacing: 0; }
 .story-ticket time strong { font: 700 clamp(1.9rem, 3.6vw, 2.85rem)/1 var(--serif); letter-spacing: -.04em; }
+.story-ticket--multiple time strong { font-size: clamp(1.15rem, 2.3vw, 1.8rem); }
 .story-ticket time span { margin-top: 4px; font-size: 0.78rem; color: #f2f4f8; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -299,7 +300,8 @@
 }
 .edition-list {
     flex: 1;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(162px, 100%), 1fr));
     align-items: stretch;
     gap: 8px;
     list-style: none;
@@ -307,7 +309,7 @@
     margin: 0;
     padding: 2px;
 }
-.edition-list li { flex: 1 1 0; min-width: 0; }
+.edition-list li { min-width: 0; }
 .edition-link {
     display: flex;
     align-items: center;
@@ -341,7 +343,7 @@
 }
 .edition-label { display: grid; gap: 2px; }
 .edition-label b { font-size: 0.83rem; color: var(--navy); }
-.edition-label time { white-space: nowrap; color: var(--muted); }
+.edition-label time { color: var(--muted); }
 
 .front-controls {
     flex: 0 0 auto;
@@ -371,7 +373,6 @@
 .front-toggle.is-paused > span:first-child { height: 10px; border-width: 5px 0 5px 9px; border-style: solid; border-color: transparent transparent transparent currentColor; }
 
 .front-empty { padding: 16px 0 24px; border-bottom: 1px solid var(--line); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ===========================
    NEWS INDEX & ARTICLES
@@ -656,7 +657,7 @@
     .front-story-meta .institution-logo { flex-basis: 42px; width: 42px; height: 42px; }
     .story-ticket { right: auto; left: 14px; min-width: 0; padding: 6px 10px 8px; }
     .story-ticket time strong { font-size: 1.8rem; }
-    .edition-list { gap: 5px; }
+    .edition-list { grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 5px; }
     .edition-link { display: grid; gap: 4px; justify-items: center; padding: 4px 4px 8px; text-align: center; }
     .edition-link img { width: 100%; height: clamp(30px, 9vw, 48px); }
     .news-index, .news-article-grid, .news-related ul, .month-layout { grid-template-columns: 1fr; }

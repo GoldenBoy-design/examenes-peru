@@ -7,6 +7,10 @@ const openToggle = document.getElementById('open-only');
 const dateOrder = document.getElementById('date-order');
 const calendarSearch = document.getElementById('calendar-search');
 const calendarCount = document.getElementById('calendar-count');
+const calendarMore = document.getElementById('calendar-more');
+const calendarPageSize = 12;
+let calendarLimit = calendarPageSize;
+let calendarOrderKey;
 const calendarEmpty = document.getElementById('calendar-empty');
 const calendarSummary = document.getElementById('calendar-summary');
 const calendarToday = document.getElementById('calendar-today');
@@ -14,10 +18,6 @@ const showInstitutes = document.getElementById('show-institutes');
 const institutesPanel = document.getElementById('calendar-institutes');
 const instituteFilters = document.getElementById('calendar-institute-filters');
 const events = [...calendarEvents.children, ...pastEvents.children];
-
-function searchable(text) {
-    return text.toLocaleLowerCase('es-PE').normalize('NFD').replace(/\p{M}/gu, '');
-}
 
 // Si el usuario escribe «UNI», no debe coincidir con «Universidad» o «UNICA».
 const acronyms = new Set([...document.querySelectorAll('#directory-list [data-siglas]')]
@@ -29,24 +29,13 @@ function matchesSearch(query, acronym, text) {
 }
 
 function orderCalendar(today) {
+    const key = today + dateOrder.value;
+    if (key === calendarOrderKey) return;
+    calendarOrderKey = key;
     const direction = dateOrder.value === 'desc' ? -1 : 1;
     const ordered = [...events].sort((a, b) => direction * a.dataset.fecha.localeCompare(b.dataset.fecha));
     calendarEvents.append(...ordered.filter(event => event.dataset.fecha >= today));
     pastEvents.append(...ordered.filter(event => event.dataset.fecha < today));
-}
-
-function peruDateTime() {
-    const formatter = new Intl.DateTimeFormat('en', {
-        timeZone: 'America/Lima',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23'
-    });
-    const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
-    return { date: [parts.year, parts.month, parts.day].join('-'), time: `${parts.hour}:${parts.minute}` };
 }
 
 function daysBetween(isoStart, isoEnd) {
@@ -93,6 +82,7 @@ function updateCalendar() {
     openToggle.disabled = institutes;
     calendarCount.hidden = institutes;
     if (institutes) {
+        calendarMore.hidden = true;
         calendarEvents.hidden = true;
         calendarArchive.hidden = true;
         calendarEmpty.hidden = true;
@@ -124,7 +114,7 @@ function updateCalendar() {
 
         const { apertura, cierre, horaCierre, tipo } = event.dataset;
         const expired = cierre && (cierre < today || (cierre === today && horaCierre && horaCierre <= now));
-        const open = Boolean(apertura && cierre && apertura <= today && !expired && !past);
+        const open = Boolean(apertura && apertura <= today && (cierre || apertura === today) && !expired && !past);
         const registration = event.querySelector('.registration-state');
         registration.querySelector('span').textContent = open ? 'Inscripciones abiertas' :
             expired ? 'Plazo vencido' :
@@ -142,7 +132,15 @@ function updateCalendar() {
     const visibleEvents = [...calendarEvents.children].filter(event => !event.hidden);
     const visible = visibleEvents.length;
     updateSummary(today, visibleEvents);
-    calendarCount.textContent = visible === 1 ? '1 fecha próxima' : `${visible} fechas próximas`;
+    // Mantener juntas todas las modalidades que coinciden el mismo día.
+    while (calendarLimit < visible && visibleEvents[calendarLimit - 1].dataset.fecha === visibleEvents[calendarLimit].dataset.fecha) {
+        calendarLimit++;
+    }
+    for (const event of visibleEvents.slice(calendarLimit)) event.hidden = true;
+    calendarMore.hidden = visible <= calendarLimit;
+    calendarMore.textContent = `Ver más fechas (${Math.max(0, visible - calendarLimit)} restantes)`;
+    calendarCount.textContent = visible === 1 ? '1 fecha próxima' :
+        (visible > calendarLimit ? `Mostrando ${calendarLimit} de ${visible} fechas próximas` : `${visible} fechas próximas`);
     calendarEvents.hidden = !visible;
     calendarArchive.hidden = [...pastEvents.children].every(event => event.hidden);
     calendarEmpty.hidden = Boolean(visible);
@@ -156,12 +154,28 @@ showInstitutes.addEventListener('change', () => {
     calendarQueries[previous] = calendarSearch.value;
     calendarSearch.value = calendarQueries[current];
     calendarSearch.placeholder = showInstitutes.checked
-        ? 'Busca por instituto, ciudad o código' : 'Busca por institución o ciudad';
+        ? 'Instituto, ciudad o código' : 'Institución o ciudad';
 });
-if (showInstitutes.checked) calendarSearch.placeholder = 'Busca por instituto, ciudad o código';
+if (showInstitutes.checked) calendarSearch.placeholder = 'Instituto, ciudad o código';
 
-controls.addEventListener('change', updateCalendar);
-calendarSearch.addEventListener('input', updateCalendar);
+calendarMore.addEventListener('click', () => {
+    const firstNew = calendarLimit;
+    calendarLimit += calendarPageSize;
+    updateCalendar();
+    const card = calendarEvents.querySelectorAll('.event:not([hidden])')[firstNew];
+    if (card) {
+        card.tabIndex = -1;
+        card.focus();
+    }
+});
+function resetCalendar() {
+    calendarLimit = calendarPageSize;
+    updateCalendar();
+}
+controls.addEventListener('change', event => {
+    if (event.target !== calendarSearch) resetCalendar();
+});
+calendarSearch.addEventListener('input', resetCalendar);
 controls.hidden = false;
 updateCalendar();
 document.addEventListener('visibilitychange', () => {

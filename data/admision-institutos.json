@@ -5,7 +5,7 @@
     "formacion": "Tecnológica",
     "departamento": "Lima",
     "ubicacion": "Independencia, Lima (sede central) y sedes en el país",
-    "periodo": "Inscripciones abiertas",
+    "periodo": "Según la sede",
     "proceso": "Admisión a carreras técnicas",
     "nota": "Consulta el cierre y las vacantes de tu carrera en el calendario oficial por sede.",
     "plazos": [
@@ -22,6 +22,7 @@
       "nombre": "Instituto Argentina",
       "fecha": "2027-03",
       "proceso": "Examen de admisión 2027",
+      "nota": "La inscripción cuesta S/ 130. El instituto ofrece turnos diurno y nocturno y aún no detalla el día de la prueba.",
       "fuente": "https://istpargentina.edu.pe/admision/",
       "logo": "/logos/institutos/0337915.png"
     },
@@ -50,9 +51,11 @@
     },
     "1065572": {
       "nombre": "Instituto Carlos Cueto Fernandini",
-      "fecha": "2026-03-29",
-      "proceso": "Examen de admisión 2026",
-      "fuente": "https://carloscueto.llapantech.com/admision/"
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027",
+      "nota": "El instituto ofrece nueve programas. Para acreditar la secundaria acepta el certificado de estudios o la constancia de logros de aprendizaje, en original y copia.",
+      "fuente": "https://carloscueto.edu.pe/wp/admision/",
+      "etiqueta": "Ver requisitos y modalidades"
     },
     "1065291": {
       "nombre": "Instituto Público Huaycán",
@@ -78,9 +81,11 @@
     },
     "1124601": {
       "nombre": "Centro de Formación en Turismo (CENFOTUR)",
-      "proceso": "Admisión a carreras de turismo y gastronomía",
-      "fuente": "https://www.gob.pe/es/institucion/cenfotur/tema/5587-admision",
-      "etiqueta": "Consultar admisión"
+      "periodo": "Ingreso directo",
+      "proceso": "Admisión 2027-I · Gastronomía Peruana e Internacional",
+      "nota": "Matrícula hasta el 12 de marzo de 2027, sin examen. Las clases empiezan el 15 de marzo. La entrevista psicopedagógica posterior es obligatoria y no eliminatoria.",
+      "fuente": "https://aprendeturismo.cenfotur.edu.pe/FILES/9/page_cartilla_gpi_2027_1_compressed.pdf#page=7",
+      "etiqueta": "Ver fechas y requisitos (PDF)"
     },
     "1124957": {
       "nombre": "IES Público Chancay",
@@ -94,7 +99,7 @@
       "nombre": "Instituto Público Chivay",
       "fecha": "2027-03-22",
       "proceso": "Examen de admisión 2027-II",
-      "nota": "El comunicado de Secretaría Académica indica que el examen comienza a las 10:00 a. m.",
+      "nota": "El examen empieza a las 10:00 a. m. Hay 35 vacantes para Administración de Centros de Cómputo y otras 35 para Administración de Servicios de Hostelería y Restaurantes.",
       "fuente": "https://www.iestpchivay.edu.pe/admision-matriculas/admision-2027.html",
       "logo": "/logos/institutos/0891838.png"
     },
@@ -102,6 +107,7 @@
       "nombre": "Instituto Público Olmos",
       "fecha": "2027-04",
       "proceso": "Examen de admisión 2027",
+      "nota": "El examen será un domingo de abril. La convocatoria indica un costo de inscripción de S/ 200 y aún no precisa el día.",
       "fuente": "https://istpolmos.edu.pe/admision/"
     },
     "1180363": {
@@ -121,6 +127,7 @@
       "nombre": "Instituto Fray Ángel J. Azagra Murillo",
       "periodo": "Por confirmar",
       "proceso": "Admisión 2027-I",
+      "nota": "La inscripción es presencial en Puerto Bermúdez. Lleva copia de tu DNI vigente, certificado de secundaria y comprobante de pago.",
       "fuente": "https://fajam.edu.pe/admision/",
       "etiqueta": "Consultar admisión"
     },
@@ -131,6 +138,110 @@
       "nota": "Inscripciones previstas entre enero y marzo. El instituto aún no precisa el día del examen.",
       "fuente": "https://iestpasm.edu.pe/admision/",
       "logo": "/logos/institutos/1065499.png"
+    },
+    "1101641": {
+      "nombre": "Instituto Señor de la Divina Misericordia",
+      "fecha": "2027-03-31",
+      "proceso": "Admisión 2027-I · Arquitectura de Plataformas y Servicios de Tecnologías de la Información",
+      "nota": "El cronograma de esta carrera en Ocros fija el cierre de inscripciones para el 29 de marzo.",
+      "fuente": "https://www.isdm.edu.pe/admision.php"
+    },
+    "0606541": {
+      "nombre": "Instituto Tecnológico Público Cajamarca",
+      "fecha": "2027-04-04",
+      "proceso": "Examen ordinario de admisión 2027",
+      "nota": "Inscripciones hasta el 2 de abril. El examen presencial empieza a las 8:00 a. m. Preséntate a las 7:30 a. m. con tu DNI y ficha de inscripción.",
+      "fuente": "https://iestpcajamarca.edu.pe/exaordinario"
+    },
+    "1214147": {
+      "nombre": "Instituto Héroes de Sierra Lumi",
+      "ubicacion": "Comas, Concepción, Junín",
+      "fecha": "2027-04-04",
+      "proceso": "Examen de admisión 2027",
+      "nota": "Inscripciones del 5 de febrero al 2 de abril. El instituto publica la lista de postulantes aptos el 2 de abril y los resultados el día del examen.",
+      "fuente": "https://iestphersil.edu.pe/admision-2025/"
+    },
+    "1042571": {
+      "nombre": "Instituto Narciso Villanueva Manzo",
+      "fecha": "2027-04-04",
+      "proceso": "Examen ordinario de admisión 2027-I",
+      "nota": "El plazo para postular a Producción Agropecuaria o Explotación Minera en Conchucos vence el 3 de abril.",
+      "fuente": "https://iesnarcisovillanuevamanzo.edu.pe/"
+    },
+    "1180405": {
+      "nombre": "Instituto Señor de Chocán",
+      "fecha": "2027-04-06",
+      "proceso": "Examen ordinario de admisión 2027",
+      "nota": "El derecho de examen cuesta S/ 150 para Enfermería Técnica y S/ 100 para las otras cuatro carreras.",
+      "fuente": "https://iestpsrdechocan.edu.pe/admision.html"
+    },
+    "0688051": {
+      "nombre": "Instituto Tecnológico Público Huancavelica",
+      "fecha": "2027-04",
+      "proceso": "Examen de admisión 2027",
+      "nota": "El instituto anuncia el mes del examen para sus siete programas de estudio. Aún falta precisar el día.",
+      "fuente": "https://iestph.edu.pe/",
+      "etiqueta": "Ver anuncio del instituto"
+    },
+    "1065218": {
+      "nombre": "Instituto Tecnológico Público Oyón",
+      "ubicacion": "Oyón, Lima",
+      "fecha": "2027-04",
+      "proceso": "Examen de admisión 2027",
+      "nota": "El instituto prevé el examen para la segunda o tercera semana de abril. Recibe inscripciones desde enero hasta el día de la prueba, por correo o en Urpay.",
+      "fuente": "https://portal.iestpoyon.edu.pe/servicios/proceso-de-admision-2027/"
+    },
+    "0753962": {
+      "nombre": "Instituto Tecnológico Público Abancay",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027 · Examen ordinario y exoneración",
+      "nota": "Hay 40 vacantes por programa. El portal menciona dos cierres para la inscripción ordinaria, el 28 y el 30 de marzo. Confirma el plazo con Secretaría General antes del día 28.",
+      "fuente": "https://iestpabancay.edu.pe/admision-2024/",
+      "etiqueta": "Ver vacantes y requisitos"
+    },
+    "1145002": {
+      "nombre": "Instituto Público Paucar del Sarasara",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027 · Examen, exoneración e ingreso extraordinario",
+      "nota": "De las 55 vacantes, 47 se cubren por examen. Hay 26 para Desarrollo de Sistemas de Información y 21 para Enfermería Técnica en esta modalidad.",
+      "fuente": "https://iestpsarasara.edu.pe/admision-2025/",
+      "etiqueta": "Ver cuadro de vacantes"
+    },
+    "1128156": {
+      "nombre": "Instituto Jorge Basadre Grohman",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027-I",
+      "nota": "El instituto recibe los expedientes en la oficina de Admisión. Si terminaste la secundaria en Educación Básica Alternativa, la UGEL debe visar tu certificado de estudios.",
+      "fuente": "https://iestpjorgebasadregrohman.edu.pe/admision/",
+      "etiqueta": "Ver modalidades y requisitos"
+    },
+    "1096924": {
+      "nombre": "Instituto Pedagógico Público de Picota",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027 · Educación Inicial y Educación Secundaria, especialidad Comunicación",
+      "nota": "El 31 de diciembre de 2026 termina la inscripción al centro de preparación. El instituto aún debe publicar las fechas del examen y las vacantes.",
+      "fuente": "https://pedagogicopicota.edu.pe/admision/",
+      "etiqueta": "Consultar admisión y preparación"
+    },
+    "1081157": {
+      "nombre": "Instituto Francisco Vigo Caballero",
+      "periodo": "Fechas tentativas",
+      "proceso": "Admisión 2027-I · Examen ordinario y extraordinario",
+      "nota": "El instituto publicó un cronograma preliminar para Uchiza. Confirma las fechas antes de viajar.",
+      "plazos": [
+        "Para el examen ordinario del 4 de abril, se prevén inscripciones del 20 de enero al 31 de marzo.",
+        "Para primeros puestos y casos especiales, se prevén inscripciones del 15 de enero al 15 de marzo y evaluación el 21 de marzo."
+      ],
+      "fuente": "https://iestpfranciscovigocaballero.edu.pe/admision-y-matricula/examen-de-admision",
+      "etiqueta": "Ver cronograma proyectado"
+    },
+    "0412189": {
+      "nombre": "Instituto Pedagógico Público Huaraz",
+      "periodo": "Por confirmar",
+      "proceso": "Admisión 2027-I · Exoneración por el ciclo prepedagógico SEFOC",
+      "nota": "Se requiere un promedio mínimo de 14 y alcanzar una vacante por orden de mérito. La exoneración cubre solo la prueba escrita. La entrevista situacional sigue siendo obligatoria.",
+      "fuente": "https://iespphuaraz.edu.pe/sefoc/",
+      "etiqueta": "Ver condiciones del SEFOC"
     }
   }
 }

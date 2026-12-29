@@ -119,7 +119,7 @@ def render_header(activa: str = "", skip_target: str = "#contenido") -> str:
     enlaces = [
         ("/#calendario", "Calendario", "calendario", False),
         ("/#directorio", "Universidades", "universidades", False),
-        ("/?vista=institutos#calendario", "Institutos", "institutos", False),
+        ("/institutos/", "Institutos", "institutos", False),
         ("/noticias/", "Noticias", "noticias", False),
         ("/historial/", "Historial", "historial", False),
         ("/guia-preparacion-examen-admision-peru/", "Guía", "guia", False),
@@ -183,7 +183,9 @@ def render_footer() -> str:
                 <ul>
                     <li><a href="/#calendario">Calendario de convocatorias</a></li>
                     <li><a href="/#por-mes">Exámenes por mes</a></li>
-                    <li><a href="/#directorio">Directorio SUNEDU (53 universidades)</a></li>
+                    <li><a href="/#directorio">Directorio de universidades</a></li>
+                    <li><a href="/institutos/">Admisión en institutos</a></li>
+                    <li><a href="/puntajes/">Puntajes mínimos y máximos</a></li>
                     <li><a href="/historial/">Historial de admisión</a></li>
                     <li><a href="/noticias/">Noticias de admisión</a></li>
                 </ul>
