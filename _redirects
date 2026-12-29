@@ -1,1 +1,8 @@
 # /institutos/ dispone de una página propia. El filtro antiguo sigue en portada.
+
+# El sitio se sirve desde la raíz del repositorio. Las funciones se invocan
+# por /.netlify/functions/ o por su ruta configurada, nunca por /netlify/.
+/netlify/*     /404.html  404!
+/scripts/*     /404.html  404!
+/templates/*   /404.html  404!
+/supabase/*    /404.html  404!
