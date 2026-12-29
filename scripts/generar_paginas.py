@@ -758,9 +758,9 @@ def generar_noticias(hoy=None) -> tuple:
         clase_estado = " is-archive" if pasada else ""
         inscripcion = noticia.get("inscripcion") or {}
         estado_html = (
-            f'<p class="news-status{clase_estado}" data-exam="{noticia["fecha_examen"]}" '
+            f'<div class="news-status{clase_estado}" data-exam="{noticia["fecha_examen"]}" '
             f'data-start="{inscripcion.get("inicio") or ""}" data-end="{inscripcion.get("fin") or ""}" '
-            f'data-results="{int(bool(noticia.get("resultados")))}" data-nosnippet>{estado}</p>'
+            f'data-results="{int(bool(noticia.get("resultados")))}" data-nosnippet>{estado}</div>'
         )
         marcado = {
             "@context": "https://schema.org", "@type": "NewsArticle",

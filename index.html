@@ -72,10 +72,10 @@
             <section class="calendar" id="calendario" aria-labelledby="calendar-title">
                 <header class="calendar-heading">
                     <h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1>
-                    <p class="review-date">Universidades nacionales y PUCP · Actualizado el <time datetime="2026-12-29">29 de diciembre de 2026</time></p>
+                    <p class="review-date">Fechas, sedes e inscripciones de universidades nacionales y la PUCP. <span data-nosnippet>Actualizado el <time datetime="2026-12-29">29 de diciembre de 2026</time>.</span></p>
                     <div id="calendar-summary">
                         <h2 class="sr-only">Exámenes de admisión de hoy y próximas fechas por universidad</h2>
-                        <p class="calendar-today" id="calendar-today"><strong><time datetime="2026-12-30">30 de diciembre de 2026</time></strong> · UNICA<br><strong><time datetime="2027-01-10">10 de enero de 2027</time></strong> · UNAP, UNP, UNSA, UNT</p>
+                        <div class="calendar-today" id="calendar-today" data-nosnippet><strong><time datetime="2026-12-30">30 de diciembre de 2026</time></strong> · UNICA<br><strong><time datetime="2027-01-10">10 de enero de 2027</time></strong> · UNAP, UNP, UNSA, UNT</div>
                         <nav class="calendar-months" id="por-mes" aria-label="Calendario de admisión por mes"><a href="/calendario/diciembre-2026/">Diciembre 2026</a><a href="/calendario/enero-2027/">Enero 2027</a><a href="/calendario/febrero-2027/">Febrero 2027</a><a href="/calendario/marzo-2027/">Marzo 2027</a><a href="/calendario/mayo-2027/">Mayo 2027</a></nav>
                     </div>
                     <div class="calendar-links">
@@ -2029,6 +2029,7 @@
             </li>
                 </ul>
                 <button type="button" class="calendar-controls calendar-more" id="calendar-more" aria-controls="calendar-events" hidden>Ver más fechas</button>
+                <div data-nosnippet>
                 <details class="calendar-archive" id="calendar-archive">
                     <summary>Consultar fechas pasadas</summary>
                     <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
@@ -2681,6 +2682,7 @@
             </li>
                     </ul>
                 </details>
+                </div>
                 <section id="calendar-institutes" aria-labelledby="calendar-institutes-title" hidden>
                     <h2 id="calendar-institutes-title">Admisión en institutos públicos y SENATI</h2>
                     <p class="section-copy">Consulta los plazos por sede o abre el <a href="/institutos/">calendario de admisión de institutos</a>.</p>

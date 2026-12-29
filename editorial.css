@@ -491,18 +491,23 @@ h1 {
 }
 .planner-controls {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     margin-top: 14px;
 }
 .planner-controls label {
     display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     font-size: 0.83rem;
     font-weight: 700;
     color: var(--navy);
 }
+.planner-controls label[for="plan-focus"] { grid-column: 1 / -1; }
 .planner-controls input, .planner-controls select {
+    width: 100%;
+    min-width: 0;
     min-height: 42px;
     padding: 8px 11px;
     border: 1px solid var(--border-strong);

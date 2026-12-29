@@ -35,10 +35,10 @@
             <section class="calendar" id="calendario" aria-labelledby="calendar-title">
                 <header class="calendar-heading">
                     <h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1>
-                    <p class="review-date">Universidades nacionales y PUCP · Actualizado el {{FECHA_REVISION}}</p>
+                    <p class="review-date">Fechas, sedes e inscripciones de universidades nacionales y la PUCP. <span data-nosnippet>Actualizado el {{FECHA_REVISION}}.</span></p>
                     <div id="calendar-summary">
                         <h2 class="sr-only">Exámenes de admisión de hoy y próximas fechas por universidad</h2>
-                        <p class="calendar-today" id="calendar-today">{{RESUMEN_FECHAS}}</p>
+                        <div class="calendar-today" id="calendar-today" data-nosnippet>{{RESUMEN_FECHAS}}</div>
                         <nav class="calendar-months" id="por-mes" aria-label="Calendario de admisión por mes">{{MESES}}</nav>
                     </div>
                     <div class="calendar-links">
@@ -82,12 +82,14 @@
 {{EVENTOS}}
                 </ul>
                 <button type="button" class="calendar-controls calendar-more" id="calendar-more" aria-controls="calendar-events" hidden>Ver más fechas</button>
+                <div data-nosnippet>
                 <details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
                     <summary>Consultar fechas pasadas</summary>
                     <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
 {{EVENTOS_PASADOS}}
                     </ul>
                 </details>
+                </div>
                 <section id="calendar-institutes" aria-labelledby="calendar-institutes-title" hidden>
                     <h2 id="calendar-institutes-title">Admisión en institutos públicos y SENATI</h2>
                     <p class="section-copy">Consulta los plazos por sede o abre el <a href="/institutos/">calendario de admisión de institutos</a>.</p>
