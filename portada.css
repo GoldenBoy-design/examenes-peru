@@ -1,0 +1,360 @@
+/* Portada del calendario. El resto del sitio comparte chrome.css e inicio.css. */
+body {background:#f2f5f9}
+.edicion h1, .edicion h2 {color:inherit;font-weight:700}
+.edicion .who h3 {font-weight:700}
+.edicion header .brand {line-height:1.45}
+.edicion header a:hover {color:white}
+.edicion #scores h2 a {color:inherit}
+.edicion header .login {display:inline-flex;gap:6px;align-items:center}
+.edicion #por-mes {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
+.edicion #por-mes a {background:#fff;color:#1a4977;border:1px solid #d9e3ed;padding:7px 10px;border-radius:8px;font-size:.87rem;font-weight:600}
+.edicion #calendar-archive {margin-top:16px;background:#fff;border:1px solid #dae4eb;border-radius:12px;padding:14px}
+.edicion #calendar-archive summary {font-weight:600;color:#234566}
+.edicion .score-slide {display:block; padding:10px}
+.edicion .score-slide header,.edicion .score-slide footer {background:white;color:var(--ink);padding:10px}
+.edicion #calendar-past-events {display:block}
+.edicion .recover {margin:15px 0}
+.edicion .score-switch[hidden] {display:none}
+.edicion .who h3 > a {color:inherit}
+.edicion .who h3 > a:hover {text-decoration:underline}
+.edicion #scores .university p {color:#e4eaf3}
+.edicion .tools select, .edicion .search input {font-family:inherit}
+.edicion .tools select {display:block}
+.edicion .empty a, .edicion .details a {overflow-wrap:anywhere}
+#directory-more {display:block;margin:22px auto 0;font:600 .96rem/1.5 "Segoe UI",Arial,sans-serif;padding:11px 24px;border:1px solid #c1d2de;border-radius:9px;cursor:pointer;background:#fff;color:var(--ink)}
+#directory-more[hidden] {display:none}
+#directorio {background:#edf2f8}
+.edicion { --ink:#122642; --muted:#52647a; --red:#ae2338; --green:#176347; --rule:#dfe5ed; --paper:#f4f6f9; --blue:#1d4b85 }
+.edicion * { box-sizing:border-box }
+.edicion { margin:0; background:var(--paper); font:16px/1.45 "Segoe UI",Arial,sans-serif; color:var(--ink) }
+.edicion button, .edicion select, .edicion input { font:inherit; color:inherit }
+.edicion button, .edicion a, .edicion summary, .edicion select, .edicion input[type=range] { cursor:pointer }
+.edicion a { color:var(--blue); text-decoration:none }
+.edicion a:hover { text-decoration:underline }
+.edicion button { border:0; background:none; padding:0 }
+.edicion h1, .edicion h2, .edicion h3, .edicion p { margin:0 }
+.edicion h1, .edicion h2, .edicion .brand { font-family:Georgia,serif }
+.edicion h2 { font-size:1.52rem; line-height:1.15; letter-spacing:-.03em }
+.edicion a:focus-visible, .edicion button:focus-visible, .edicion summary:focus-visible, .edicion input:focus-visible, .edicion select:focus-visible { outline:3px solid #cc8e24; outline-offset:3px }
+.edicion svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.edicion [hidden] { display:none!important }
+.edicion .wrap { width:min(1160px,92%); margin:auto }
+.edicion header { background:var(--ink); color:white }
+.edicion header .wrap, .edicion nav, .edicion .brand, .edicion .between, .edicion .search, .edicion .kinds, .edicion .title, .edicion .quick, .edicion .tools { display:flex; align-items:center; gap:16px }
+.edicion .between, .edicion header .wrap, .edicion .title, .edicion .quick { justify-content:space-between }
+.edicion header .wrap { min-height:71px }
+.edicion .brand { color:#fff; gap:9px; font-weight:bold; font-size:1.31rem; letter-spacing:-.04em }
+.edicion .brand img { width:39px }
+.edicion header nav { gap:clamp(18px,2.6vw,36px) }
+.edicion header nav a { color:#e8ecf3; font-size:.91rem; font-weight:600 }
+.edicion header .login { border:1px solid #718198; border-radius:8px; padding:7px 15px; color:#fff }
+.edicion header .here { color:#ffda90 }
+.edicion .menu { display:none }
+.edicion .title { margin:34px 0 22px }
+.edicion h1 { font-size:clamp(1.9rem,3.4vw,2.85rem); line-height:1.07; letter-spacing:-.04em; text-wrap:balance }
+.edicion .title p { color:var(--muted); font-size:.88rem; margin-top:10px }
+.edicion .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,30%); gap:26px; align-items:start }
+.edicion .layout>*, .edicion .info { min-width:0 }
+.edicion .paper { background:white; border:1px solid var(--rule); border-radius:16px }
+.edicion .searchbox { padding:16px 22px 0; border-bottom:1px solid var(--rule) }
+.edicion .kinds { gap:24px }
+.edicion .kinds button { font-size:.97rem; font-weight:650; color:var(--muted); border-bottom:3px solid transparent; padding:4px 0 12px }
+.edicion .kinds button[aria-pressed=true] { color:var(--ink); border-color:var(--red) }
+.edicion .search { margin:17px 0 12px; gap:10px }
+.edicion .search label { flex:1; min-width:0; position:relative; display:flex; align-items:center }
+.edicion .search label svg { position:absolute; left:15px; color:var(--muted) }
+.edicion input[type=search], .edicion select { min-width:0; border-radius:9px; border:1px solid #bbc8d9; background:white; min-height:45px; padding:0 11px; width:100% }
+.edicion input[type=search] { padding-left:44px }
+.edicion input::placeholder { color:#65778c }
+.edicion .filter { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 17px; min-height:45px; color:white; background:var(--ink); font-size:.94rem; font-weight:600; border-radius:9px }
+.edicion .filter:hover { background:var(--blue) }
+.edicion .tools { padding:5px 0 12px; flex-wrap:wrap; font-size:.88rem }
+.edicion .tools label { flex:1 1 145px }
+.edicion .tools select { margin-top:5px; font-size:1rem; min-height:38px }
+.edicion .quick { font-size:.9rem; padding-bottom:15px; flex-wrap:wrap; gap:8px }
+.edicion label:has([type=checkbox]) { display:inline-flex; align-items:center; gap:7px; cursor:pointer; min-height:30px }
+.edicion input[type=checkbox] { accent-color:var(--green); width:18px; height:18px; margin:0 }
+.edicion .quiet { color:var(--blue); font-weight:600 }
+.edicion .meta { padding:12px 22px; background:#f8fafd; font-size:.84rem; color:var(--muted); gap:6px; flex-wrap:wrap }
+.edicion { --ink:#102948; --muted:#4e627b; --red:#b4223b; --green:#106844; --blue:#194879; --rule:#dce4ed; --paper:#f2f5f9 }
+.edicion { font-family:"Segoe UI",Arial,sans-serif }
+.edicion .wrap { width:min(1216px,93%) }
+.edicion header .wrap { min-height:68px }
+.edicion header .brand { font-size:1.42rem; gap:10px }
+.edicion header .brand img { width:41px }
+.edicion header nav { gap:clamp(18px,2.45vw,36px); align-self:stretch }
+.edicion header .here { display:flex; position:relative; align-items:center; align-self:stretch }
+.edicion header .here:after { content:""; position:absolute; background:#f4c463; height:3px; bottom:0; left:0; right:0 }
+.edicion .title { margin:0; min-height:130px; position:relative }
+.edicion .title>div { padding:25px 0; z-index:1 }
+.edicion .title h1 { font-size:clamp(1.95rem,3.12vw,2.54rem); letter-spacing:-.042em }
+.edicion .title p { margin-top:11px; font-size:.92rem }
+.edicion .escudos { position:relative; isolation:isolate; display:block; flex:0 0 31%; aspect-ratio:400/130; container-type:inline-size }
+.edicion .escudos .papeleria { position:absolute; inset:0; width:100%; height:100%; stroke:none; overflow:visible; pointer-events:none }
+.edicion .escudos .recorte { position:absolute; top:20%; width:20.5%; height:69%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1cqw; background:#fff; color:var(--ink); border:1px solid #d6e0eb; border-radius:1.4cqw; box-shadow:0 .6cqw .7cqw #122c4a12,0 1.2cqw 2.2cqw #172f511c; font:700 clamp(10px,3.12cqw,12px)/1.15 "Segoe UI",Arial,sans-serif; letter-spacing:-.02em; transform:rotate(var(--giro)) }
+.edicion .escudos .recorte img { display:block; width:77%; height:63%; object-fit:contain; pointer-events:none }
+.edicion .escudos [data-escudo="uni"] { left:19%; --giro:-10deg }
+.edicion .escudos [data-escudo="unmsm"] { left:39.65%; top:10%; height:74%; width:21%; --giro:1deg; z-index:1 }
+.edicion .escudos [data-escudo="pucp"] { left:60.5%; --giro:10deg }
+.edicion .escudos [data-escudo="pucp"] img { width:61%; height:auto; aspect-ratio:1; border-radius:50% }
+.edicion .escudos .recorte:is(:hover,:focus-visible) { z-index:2; text-decoration:none; transform:translateY(-1.35cqw) rotate(0); box-shadow:0 1.3cqw 3cqw #1738592a; border-color:#9baec9 }
+
+@media(prefers-reduced-motion:no-preference){.edicion .escudos .recorte { transition:transform .19s ease-out,box-shadow .19s ease-out }
+}.edicion .layout { grid-template-columns:minmax(0,1fr) 32%; gap:clamp(20px,2vw,30px) }
+.edicion .paper, .edicion article { box-shadow:0 2px 4px #19365d08 }
+.edicion .agenda { min-width:0 }
+.edicion .searchbox { padding:0 20px 16px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:15px 17px; align-items:center }
+.edicion .kinds { gap:24px; grid-column:1/-1; border-bottom:1px solid var(--rule); padding-right:105px }
+.edicion .kinds button, .edicion .quick a { display:inline-flex; align-items:center; gap:8px }
+.edicion .kinds button { margin-bottom:-1px; padding:16px 0 13px; font-weight:650; font-size:1rem }
+.edicion .kinds button[aria-pressed=true] svg { color:var(--red) }
+.edicion .searchbox { position:relative }
+.edicion .quick #all, .edicion .quick #clear { position:absolute; top:16px; right:20px }
+.edicion .quick a svg { width:17px }
+.edicion .quick { padding:0; justify-content:flex-end; font-size:.89rem }
+.edicion .quick label { font-weight:500 }
+.edicion .search { margin:0; min-width:0 }
+.edicion .search input[type=search] { min-height:46px; background:#f9fbfe }
+.edicion .search input[type=search]:focus { background:white }
+.edicion .search .filter { background:#ebf1fa; color:#153b66; border:1px solid #cdd9e8 }
+.edicion .search .filter:hover, .edicion .search .filter[aria-expanded=true] { background:var(--ink); color:white; border-color:var(--ink) }
+.edicion .tools { grid-column:1/-1; grid-row:3; border-top:1px solid var(--rule); padding:14px 0 0; align-items:end }
+.edicion .tools label:has([type=checkbox]) { min-height:38px }
+.edicion .meta { padding:14px 4px 11px; background:transparent; font-size:.88rem }
+.edicion #list { display:grid; gap:14px }
+.edicion article { display:grid; align-items:center; grid-template-columns:94px minmax(0,1fr) 157px; gap:16px 22px; background:#fff; border:1px solid var(--rule); border-radius:16px; padding:20px 22px }
+.edicion article:hover, .edicion article:focus-within { border-color:#aec1d7; box-shadow:0 4px 13px #19365d0e }
+.edicion .date { position:relative; display:block; text-align:center; border:1px solid #d3ddea; border-radius:11px; box-shadow:0 3px 0 #edf1f6; background:white; line-height:1.2; font-variant-numeric:tabular-nums }
+.edicion .month { display:block; background:var(--red); border-radius:10px 10px 0 0; color:#fff; padding:8px 1px 6px; font-weight:650; font-size:.87rem; margin:-1px -1px 0 }
+.edicion .month:before, .edicion .month:after { content:""; position:absolute; top:-5px; width:4px; height:10px; background:#344764; border-radius:5px; box-shadow:0 1px 0 1px #fff9 }
+.edicion .month:before { left:20% }
+.edicion .month:after { right:20% }
+.edicion .date strong { display:block; font:700 2.17rem/1.1 'Segoe UI',Arial,sans-serif; letter-spacing:-.045em; margin:5px 0 3px }
+.edicion .date small { display:block; color:var(--muted); font-size:.79rem; font-weight:550; margin:0 0 8px }
+.edicion .date .uncertain { padding:10px 5px 8px; font-size:.8rem; display:grid; justify-items:center; gap:6px; line-height:1.25 }
+.edicion .uncertain svg { width:25px; height:25px; color:var(--blue) }
+.edicion .unknown .month { background:var(--blue) }
+.edicion .unknown:not(:has(.month)) { background:#f3f7fc; color:var(--blue); font-weight:600; box-shadow:none }
+.edicion .who { display:flex; align-items:center; gap:12px }
+.edicion .who img, .edicion .emblem { width:46px; height:46px; object-fit:contain; flex:none }
+.edicion .emblem { display:grid; place-items:center; border-radius:50%; background:#eaf0f8; color:#395d88 }
+.edicion .emblem svg { width:25px; height:25px }
+.edicion .who h3 { font-size:1.27rem; line-height:1.22; letter-spacing:-.02em }
+.edicion .who h3.institute { font-size:1.09rem }
+.edicion .who small { display:block; font-size:.87rem; margin-top:3px; font-weight:400; letter-spacing:0; color:var(--muted); line-height:1.35 }
+.edicion .info>p { font-size:1rem; font-weight:550; line-height:1.4; margin:11px 0 10px }
+.edicion .facts, .edicion .state, .edicion .place, .edicion .detail-actions, .edicion .detail-actions a, .edicion .save-date { display:flex; align-items:center }
+.edicion .facts { gap:7px 14px; flex-wrap:wrap }
+.edicion .state, .edicion .place { gap:5px; font-size:.83rem; line-height:1.4 }
+.edicion .place { color:var(--muted) }
+.edicion .place svg, .edicion .state svg, .edicion .save-date svg { width:16px; height:16px }
+.edicion .state { padding:4px 9px; border-radius:7px; font-weight:600; color:#495a70; background:#edf1f5 }
+.edicion .state.open { color:#086443; background:#dcf5e9 }
+.edicion .state.wait { color:#86520a; background:#fff1d4 }
+.edicion .state.soon { color:#245181; background:#e8f1ff }
+.edicion .actions { display:flex; flex-direction:column; align-items:stretch; gap:5px }
+.edicion .source, .edicion .expand, .edicion .more { display:inline-flex; align-items:center; justify-content:center; gap:7px; font-weight:650; min-height:42px; font-size:.9rem }
+.edicion .source { color:#fff; background:#163b67; border-radius:9px; text-align:center; padding:8px 9px; line-height:1.3 }
+.edicion .cta-word { display:block }
+.edicion .cta-word:first-letter { text-transform:uppercase }
+.edicion .source .verb { display:none }
+
+@media(min-width:1151px){.edicion .source .verb { display:inline }
+}.edicion .source:hover { background:#09264c; text-decoration:none }
+.edicion .source svg, .edicion .expand svg { width:16px; height:16px; stroke-width:2 }
+.edicion .expand { color:var(--blue); font-weight:600; font-size:.89rem; min-height:36px }
+.edicion .expand:hover { text-decoration:underline }
+.edicion .expand[aria-expanded=true] svg { transform:rotate(180deg) }
+.edicion .details { grid-column:1/-1; border-top:1px solid var(--rule); padding:15px 0 0; color:var(--muted); font-size:.93rem; line-height:1.55 }
+.edicion .details strong { color:var(--ink) }
+.edicion .details p+p { margin-top:5px }
+.edicion .detail-actions { flex-wrap:wrap; gap:10px 24px; margin-top:10px }
+.edicion .detail-actions a, .edicion .save-date { gap:7px; min-height:38px; color:var(--blue); font-weight:650 }
+.edicion .save-date:hover { text-decoration:underline }
+.edicion .more, .edicion .empty { width:100%; background:#fff; border:1px solid #d4dfec; border-radius:12px; margin-top:14px; min-height:50px; color:var(--blue) }
+.edicion .more:hover { background:#e8f0fa }
+.edicion .empty { padding:26px; text-align:center }
+.edicion .empty strong { color:var(--ink) }
+.edicion .empty p { margin:8px 0 12px; font-size:.95rem }
+.edicion .empty a { font-weight:650; text-decoration:underline }
+.edicion .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.edicion .compact, .edicion .month b, .edicion .mobile { display:none }
+.edicion aside { display:grid; gap:20px; min-width:0 }
+.edicion aside section { min-width:0; padding:20px }
+.edicion #scores { padding:0; border:0; overflow:hidden; background:#fff; box-shadow:0 2px 5px #19365d0c,0 0 0 1px var(--rule) }
+.edicion .score-head, .edicion .score-switch, .edicion .university, .edicion .score-foot, .edicion .dots, .edicion #career, .edicion .side-link { display:flex; align-items:center }
+.edicion .score-head, .edicion .score-foot { justify-content:space-between; gap:8px }
+.edicion .score-head, .edicion .university { background:var(--ink); color:white }
+.edicion .score-head { padding:15px 19px 0 }
+.edicion .score-head h2 { font-size:clamp(1.19rem,1.75vw,1.45rem); line-height:1.18 }
+.edicion .score-switch { gap:3px; flex:none }
+.edicion .score-switch button { width:31px; height:32px; border-radius:8px; color:#fff; display:grid; place-items:center }
+.edicion .score-switch button:first-child { color:#f7d080 }
+.edicion .score-switch button:hover { background:#ffffff20 }
+.edicion .score-switch button svg { stroke-width:2; width:19px; height:19px }
+.edicion #slides { display:grid; overflow:hidden; touch-action:pan-y pinch-zoom }
+.edicion .slide { grid-area:1/1; min-width:0; display:grid; grid-template-rows:auto 1fr; background:white }
+.edicion .slide[aria-hidden=true] { visibility:hidden }
+.edicion .university { gap:14px; padding:14px 20px 18px; min-height:100px }
+.edicion .university .crest { display:grid; place-items:center; background:#fff; border-radius:12px; padding:5px; width:62px; height:62px; flex:none }
+.edicion .crest img { width:100%; height:100%; object-fit:contain; min-height:0; min-width:0; max-width:52px; max-height:52px }
+.edicion .university .crest.wide { width:clamp(82px,7.5vw,100px) }
+.edicion .crest.wide img { max-width:100% }
+
+@media(min-width:961px) and (min-height:880px){.edicion aside { position:sticky; top:16px }
+}.edicion .university h3 { font-size:1.2rem; letter-spacing:-.012em; line-height:1.25; color:#ffda91 }
+.edicion .university p { font-size:.845rem; color:#e4eaf3; line-height:1.4; margin-top:4px }
+.edicion .grades { padding:5px 20px 0 }
+.edicion table { width:100%; height:100%; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.89rem }
+.edicion th:first-child { width:52% }
+.edicion th, .edicion td { text-align:right; padding:10px 0 10px 10px; border-bottom:1px solid var(--rule); line-height:1.32; white-space:nowrap }
+.edicion th { font-size:.84rem; color:var(--muted); font-weight:600 }
+.edicion th:first-child, .edicion td:first-child { text-align:left; padding-left:0; white-space:normal }
+.edicion td:nth-child(2) { color:var(--green); font-weight:650 }
+.edicion .score-foot { padding:13px 20px 15px }
+.edicion .dots { gap:5px }
+.edicion .dots span { display:block; border-radius:6px; width:6px; height:6px; background:#c4d0df }
+.edicion .dots .selected { width:18px; background:var(--red) }
+.edicion #career, .edicion .side-link { font-weight:650; font-size:.9rem; gap:6px; color:var(--blue); min-height:30px }
+.edicion #career svg, .edicion .side-link svg { width:17px; height:17px }
+.edicion .side-link { margin-top:10px }
+.edicion .headline { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid var(--rule); font-size:.93rem; color:var(--ink); line-height:1.4; font-weight:650 }
+.edicion .headline img { width:88px; height:64px; object-fit:cover; border-radius:8px }
+
+
+@media(max-width:1150px) and (min-width:961px){.edicion .wrap { width:95% }
+.edicion .layout { grid-template-columns:minmax(0,1fr) 328px; gap:18px }
+.edicion article { padding:17px 15px; grid-template-columns:78px minmax(0,1fr) 132px; column-gap:14px }
+.edicion .source { font-size:.84rem; gap:4px; padding:6px }
+.edicion .month { font-size:.79rem }
+.edicion .searchbox { padding-inline:15px; gap:13px }
+.edicion .quick { font-size:.82rem }
+.edicion .score-head { padding-inline:14px }
+.edicion .score-switch { gap:1px }
+.edicion .score-switch button { width:29px }
+.edicion .university { gap:10px; padding-inline:14px; min-height:117px }
+.edicion .university h3 { font-size:1.08rem }
+.edicion .grades, .edicion .score-foot { padding-inline:15px }
+.edicion .who small { font-size:.82rem }
+.edicion .who h3 { font-size:1.15rem }
+.edicion .info>p { font-size:.95rem }
+.edicion .kinds { gap:15px }
+.edicion .kinds button { font-size:.94rem }
+.edicion .facts { gap:7px 9px }
+
+}
+@media(max-width:960px){.edicion .layout { grid-template-columns:100% }
+.edicion aside { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start }
+.edicion .mobile { display:flex; gap:18px; margin-top:10px; font-size:.9rem; font-weight:600 }
+.edicion .menu { display:flex; align-items:center; gap:5px; color:white }
+.edicion header .wrap { flex-wrap:wrap; min-height:58px; gap:0 }
+.edicion header nav { display:none; width:100%; flex-direction:column; align-items:flex-start; padding:10px 0 18px; gap:15px }
+.edicion header nav.on { display:flex }
+.edicion header .here:after { display:none }
+.edicion header .brand { font-size:1.15rem }
+.edicion header .brand img { width:33px }
+.edicion .title { min-height:0 }
+.edicion .title>div { padding:22px 0 16px }
+.edicion .escudos { display:none }
+.edicion .score-head h2 { font-size:1.3rem }
+
+}
+@media(max-width:790px){.edicion .layout { gap:18px }
+.edicion aside { grid-template-columns:100% }
+.edicion .searchbox { padding-inline:14px }
+.edicion .kinds { gap:16px }
+.edicion .kinds button { font-size:.91rem }
+.edicion .quick { font-size:.8rem }
+.edicion .quick #all, .edicion .quick #clear { right:14px }
+.edicion article { padding:15px; column-gap:14px; grid-template-columns:80px minmax(0,1fr) 138px }
+.edicion .info>p { font-size:.93rem }
+.edicion .who h3 { font-size:1.12rem }
+.edicion .who img, .edicion .emblem { height:40px; width:40px }
+.edicion .who small { font-size:.83rem }
+.edicion .source { font-size:.85rem }
+.edicion .month { font-size:.79rem }
+
+}
+@media(max-width:660px){.edicion .wrap { width:calc(100% - 28px) }
+.edicion .paper, .edicion article { border-radius:13px }
+.edicion .searchbox { display:flex; flex-direction:column; gap:0; align-items:stretch; padding:0 13px }
+.edicion .kinds { gap:19px; border:0; padding-right:0 }
+.edicion .kinds button { font-size:.89rem; padding:13px 0 8px }
+.edicion .kinds svg, .edicion .quick #all svg { display:none }
+.edicion .search { margin:12px 0 5px; gap:7px }
+.edicion .search .filter { padding:0 11px; font-size:.84rem; gap:5px; color:white; background:var(--ink); border:0 }
+.edicion .search label svg { left:10px; width:16px }
+.edicion .search input[type=search] { padding-left:32px; padding-right:5px; min-height:45px; background:white }
+.edicion .quick { font-size:.82rem; padding:4px 0 9px; justify-content:space-between }
+.edicion .quick #clear, .edicion .quick #all { position:static }
+.edicion .meta { padding:10px 3px; font-size:.77rem }
+.edicion .title p { font-size:.81rem; margin-top:7px }
+.edicion .title h1 { font-size:clamp(1.53rem,6.9vw,1.85rem) }
+.edicion .mobile { margin-top:9px; font-size:.86rem }
+.edicion .tools { gap:8px; padding:8px 0; border:none }
+.edicion .tools label { flex:1 1 124px }
+.edicion #list { gap:10px }
+.edicion article { grid-template-columns:58px minmax(0,1fr); gap:10px 13px; padding:16px 13px 12px; align-items:start }
+.edicion .date { margin-top:4px; border-radius:9px }
+.edicion .month b { display:inline; font-weight:650 }
+.edicion .month { padding:6px 0 4px; font-size:.78rem; border-radius:8px 8px 0 0 }
+.edicion .month span, .edicion .date small span, .edicion .who small, .edicion .facts .place { display:none }
+.edicion .date strong { font-size:1.68rem }
+.edicion .date small { font-size:.76rem; margin-bottom:6px }
+.edicion .date .uncertain { font-size:.77rem }
+.edicion .who { gap:8px }
+.edicion .who img, .edicion .emblem { height:35px; width:35px }
+.edicion .who h3, .edicion .who h3.institute { font-size:1.03rem }
+.edicion .who h3.institute { font-size:.94rem }
+.edicion .compact { display:block; font-weight:400; letter-spacing:0 }
+.edicion .place { font-size:.78rem; margin-top:3px; gap:4px }
+.edicion .place svg { width:13px; height:13px }
+.edicion .info>p { font-size:.9rem; margin:7px 0 }
+.edicion .state { font-size:.765rem; padding:3px 7px; line-height:1.25 }
+.edicion .state svg { width:14px; height:14px }
+.edicion .actions { grid-column:2; flex-direction:row; align-items:center; justify-content:space-between; gap:6px }
+.edicion .source, .edicion .expand { font-size:.815rem; min-height:39px; gap:5px }
+.edicion .source { padding:7px 12px }
+.edicion .expand { padding:0 3px }
+.edicion .details { padding-top:11px; font-size:.88rem }
+.edicion .score-head { padding-inline:15px }
+.edicion .score-head h2 { font-size:1.32rem }
+.edicion .score-switch button { height:36px; width:32px }
+.edicion .university, .edicion .grades, .edicion .score-foot { padding-inline:16px }
+.edicion .university { min-height:115px }
+.edicion .university h3 { font-size:1.1rem }
+.edicion .headline { font-size:.9rem }
+
+}
+@media(max-width:370px){.edicion .actions { grid-column:1/-1 }
+.edicion .filter .word { display:none }
+.edicion .filter { min-width:44px }
+.edicion .meta { font-size:.71rem }
+.edicion .kinds { gap:14px }
+.edicion .kinds button { font-size:.82rem }
+.edicion .score-head h2 { font-size:1.1rem }
+.edicion .score-head { padding-inline:12px }
+.edicion .score-switch { gap:1px }
+.edicion .score-switch button { width:28px }
+.edicion .university { min-height:124px; gap:11px }
+.edicion .university .crest { width:52px; height:52px }
+.edicion .university .crest.wide { width:74px }
+.edicion .university h3 { font-size:1rem }
+.edicion .university p { font-size:.78rem }
+.edicion .university, .edicion .grades, .edicion .score-foot { padding-inline:12px }
+.edicion table { font-size:.82rem }
+.edicion td, .edicion th { padding-left:6px }
+.edicion .headline img { width:72px }
+.edicion #career { font-size:.83rem }
+
+}
+
+.edicion .score-head h2 {color:white}
+.edicion .event-detail h3 a {color:#122642}
+.edicion .event-date time {display:block}
+.edicion .event-detail .institution-logo {flex-shrink:0}
+.edicion .date .month {line-height:1.2}
+.edicion span[data-nosnippet] {line-height:inherit}
+.edicion .quick input[type="checkbox"] {flex:none}
+.edicion .tools label {min-width:0}
+@media (max-width:540px){.edicion #calendar-archive {padding:10px}.edicion .directory-actions{flex-wrap:wrap}}

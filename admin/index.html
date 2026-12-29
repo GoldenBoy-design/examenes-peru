@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <meta name="referrer" content="same-origin">
+    <title>Administración | Exámenes Perú</title>
+    <link rel="icon" href="/logos/favicon.svg">
+    <link rel="stylesheet" href="/chrome.css">
+    <link rel="stylesheet" href="/admin/panel.css">
+    <script src="/admin/panel.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="masthead">
+            <a class="brand" href="/">
+                <img class="brand-logo" src="/logos/logo.svg" width="40" height="40" alt="">
+                <span class="brand-name">Exámenes Perú</span>
+            </a>
+            <button id="salir" hidden>Cerrar sesión</button>
+        </div>
+    </header>
+    <main>
+        <p id="aviso" role="status">Comprobando la sesión…</p>
+        <section id="acceso" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg>
+            <h1>Administración</h1>
+            <p>Acceso privado a las estadísticas de Exámenes Perú.</p>
+            <form id="login" method="post" action="/admin/sesion">
+                <label for="usuario">Usuario</label>
+                <input id="usuario" autocomplete="username" required maxlength="64" autocapitalize="none" spellcheck="false">
+                <label for="clave">Contraseña</label>
+                <input id="clave" type="password" autocomplete="current-password" required maxlength="256">
+                <p id="error" role="alert" hidden></p>
+                <button type="submit" id="entrar">Ingresar al panel</button>
+            </form>
+        </section>
+        <section id="actividad" hidden>
+            <div class="fila">
+                <div>
+                    <h1>Visitas en tiempo real</h1>
+                    <p id="consulta"></p>
+                </div>
+                <button id="actualizar">Actualizar</button>
+            </div>
+            <div id="sin-datos" hidden>
+                <h2>Aún no hay visitas registradas</h2>
+                <p>Los datos aparecerán cuando alguien visite el sitio y su navegador confirme la cookie de sesión.</p>
+            </div>
+            <div id="reporte" hidden>
+                <dl>
+                    <div><dt>Viendo el sitio ahora</dt><dd id="activas"></dd><dd>Sesiones en los últimos 45 s</dd></div>
+                    <div><dt>Sesiones en la última hora</dt><dd id="hora"></dd><dd id="cobertura"></dd></div>
+                    <div><dt>Máximo simultáneo</dt><dd id="pico"></dd><dd id="momento"></dd></div>
+                </dl>
+                <div class="historial">
+                    <div class="fila">
+                        <h2>Máximos por hora</h2>
+                        <select id="dia" aria-label="Día de consulta"></select>
+                    </div>
+                    <table>
+                        <thead><tr><th scope="col">Hora de Lima</th><th scope="col">Sesiones activas</th></tr></thead>
+                        <tbody id="filas"></tbody>
+                    </table>
+                    <p id="sin-picos" hidden>No hay señales en los últimos siete días.</p>
+                </div>
+                <p class="nota">Incluye visitas sin iniciar sesión. Las pestañas del mismo navegador cuentan una sola vez. Una persona puede usar varios dispositivos. El panel de administración queda excluido.</p>
+            </div>
+        </section>
+        <noscript>Activa JavaScript para iniciar sesión.</noscript>
+    </main>
+</body>
+</html>

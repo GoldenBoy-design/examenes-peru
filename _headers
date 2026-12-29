@@ -1,3 +1,10 @@
+/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store
+  Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff
+
 /templates/*
   X-Robots-Tag: noindex
 

@@ -22,112 +22,113 @@
 {{FONTS}}
     <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/inicio.css">
-    <link rel="stylesheet" href="/noticias.css">
     <script src="/site.js" defer></script>
-    <script src="/calendario-institutos.js" defer></script>
+    <link rel="stylesheet" href="/portada.css">
     <script src="/calendario.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
-{{HEADER}}
-    <main id="portada">
-        <div class="shell primary-grid">
-            <section class="calendar" id="calendario" aria-labelledby="calendar-title">
-                <header class="calendar-heading">
-                    <h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1>
-                    <p class="review-date">Fechas, sedes e inscripciones de universidades nacionales y la PUCP. <span data-nosnippet>Actualizado el {{FECHA_REVISION}}.</span></p>
-                    <div id="calendar-summary">
-                        <h2 class="sr-only">Exámenes de admisión de hoy y próximas fechas por universidad</h2>
-                        <div class="calendar-today" id="calendar-today" data-nosnippet>{{RESUMEN_FECHAS}}</div>
-                        <nav class="calendar-months" id="por-mes" aria-label="Calendario de admisión por mes">{{MESES}}</nav>
-                    </div>
-                    <div class="calendar-links">
-                        <a href="/puntajes/">Puntajes mínimos y máximos por carrera</a>
-                        <a href="#front-news-title">Noticias de admisión</a>
-                    </div>
-                </header>
-                <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
-                    <div class="calendar-search-wrap">
-                        <label class="sr-only" for="calendar-search">Buscar fechas por institución, ciudad o modalidad</label>
-                        <input type="search" id="calendar-search" placeholder="Institución o ciudad">
-                    </div>
-                    <label class="calendar-controls calendar-order" for="date-order">Orden
-                        <select id="date-order" aria-controls="calendar-events institute-events">
-                            <option value="asc">Más próxima primero</option>
-                            <option value="desc">Más lejana primero</option>
-                        </select>
-                    </label>
-                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
-                    <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
-                    <label class="calendar-controls"><input type="checkbox" id="show-institutes" aria-controls="calendar-institutes"> Institutos y SENATI</label>
-                    <div class="calendar-institute-filters" id="calendar-institute-filters" hidden>
-                        <label class="calendar-controls calendar-order">Departamento
-                            <select id="institute-region" aria-controls="institute-events">
-                                <option value="">Todos</option>
-                            </select>
-                        </label>
-                        <label class="calendar-controls calendar-order">Formación
-                            <select id="institute-kind" aria-controls="institute-events">
-                                <option value="">Todas</option>
-                                <option>Tecnológica</option>
-                                <option>Pedagógica</option>
-                                <option>Artística</option>
-                            </select>
-                        </label>
-                    </div>
-                </div>
-                <div data-nosnippet><p id="calendar-count" class="calendar-count" role="status">{{PROXIMOS_COUNT}} fechas próximas</p></div>
-                <p id="calendar-empty" class="calendar-empty"{{OCULTAR_SIN_EVENTOS}}>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a>.</p>
-                <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
+<a class="skip-link" href="#portada">Ir al contenido</a>
+<div class="edicion"><header><div class="wrap"><a href="/" class="brand"><img alt="" src="/logos/logo.svg" width="41" height="41">Exámenes Perú</a><button class="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menú</button><nav id="nav"><a class="here" aria-current="page" href="#calendario">Calendario</a><a href="/puntajes/">Puntajes</a><a href="/noticias/">Noticias</a><a href="/historial/">Universidades</a><a href="/simulacros/">Simulacros</a><a data-auth-nav class="login" href="/acceso/">Ingresar</a></nav></div></header></div>
+<main id="portada"><div class="edicion"><div class="wrap">
+<div class="title" id="calendario"><div><h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1><p>Calendario actualizado el <time id="revision" datetime="{{REVISION_ISO}}">{{FECHA_REVISION}}</time></p>
+<div class="mobile"><a href="/puntajes/" id="to-grades">Puntajes por carrera</a><a href="/noticias/">Noticias</a></div></div>
+<nav class="escudos" aria-label="Admisión por universidad">
+    <svg class="papeleria" aria-hidden="true" focusable="false" viewBox="0 0 400 130">
+        <g transform="rotate(-8 122 69)">
+            <path fill="#d9e7f6" d="M43 32h144v76H43l3-5-3-3 3-4-3-5 3-3-3-4 3-5-3-3 3-5-3-4 3-5-3-4 3-5-3-4 3-5-3-4 3-4z"/>
+            <path stroke="#bdd3e9" stroke-width="1.2" d="M54 32v76m12-76v76m12-76v76m12-76v76m12-76v76m12-76v76M45 42h140M45 54h140M45 66h140M45 78h140M45 90h140M45 102h140"/>
+        </g>
+        <path d="M19 99q-4-20 8-22t3 12q-2 5-9 3M39 95q12 10 31 1m257 17q25 4 49-12" fill="none" stroke="#92b0d3" stroke-dasharray="3 4"/>
+        <!-- Birrete -->
+        <g transform="translate(3 26) rotate(-15 44 25)">
+            <path fill="#132e52" d="M17 19h54v21q-25 16-54 0Z"/>
+            <path fill="#375c87" d="M18 27q14 7 30 10v10q-18 0-30-8Z"/>
+            <path fill="#112a4a" d="M0 19 44 2l45 17v3L44 40 0 22Z"/>
+            <path fill="#294d7c" d="M0 19 44 1l45 18-45 17Z"/>
+            <path stroke="#f7c35d" stroke-width="2.6" d="M44 18 9 25v20"/>
+            <ellipse fill="#ffda81" cx="44" cy="18" rx="4" ry="2.5"/>
+            <path fill="#e6a537" d="M5 55 7 44h4l3 11Q9 59 5 55Z"/>
+            <circle cx="9" cy="43" r="3.5" fill="#fec75b"/>
+        </g>
+        <!-- Hoja de respuestas -->
+        <g transform="rotate(15 330 67)" stroke-width="1.45">
+            <rect width="75" height="83" x="278" y="19" rx="4" fill="#fff" stroke="#c8d7e6"/>
+            <path fill="#a7c7e4" d="M279 23q0-3 3-3h67q3 0 3 3v10h-73Z"/>
+            <path stroke="#5e83a9" d="M307 26h26m7 0h6"/>
+            <path stroke="#89a3bf" d="M311 44h5m-5 13h5m-5 13h5m-5 13h5"/>
+            <g stroke="#7897b9">
+                <circle cx="325" cy="44" r="3.1"/><circle cx="336" cy="44" r="3.1" fill="#294973"/>
+                <circle cx="325" cy="57" r="3.1" fill="#294973"/><circle cx="336" cy="57" r="3.1"/>
+                <circle cx="325" cy="70" r="3.1"/><circle cx="336" cy="70" r="3.1"/>
+                <circle cx="325" cy="83" r="3.1"/><circle cx="336" cy="83" r="3.1" fill="#294973"/>
+            </g>
+        </g>
+        <!-- Lápiz -->
+        <g transform="translate(378 23) rotate(32)">
+            <rect width="15" height="84" rx="3" fill="#e89b2c"/>
+            <path fill="#ffcf5c" d="M0 10h10v74H0Z"/>
+            <path fill="#e78a80" d="M0 12V4q0-4 4-4h7q4 0 4 4v8Z"/>
+            <path fill="#adc1d5" d="M0 11h15v9H0Z"/>
+            <path stroke="#6686a6" stroke-width="1.5" d="M0 13h15M0 18h15"/>
+            <path fill="#f3d3a3" d="M0 83q3-5 5 0 2-5 5 0 2-5 5 0L7.5 101Z"/>
+            <path fill="#172e4c" d="m4.5 94 3 7 3-7Z"/>
+            <path stroke="#ffe59a" d="M3 24v53"/>
+        </g>
+        <g fill="#c78d29"><path d="M86 5q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Zm297 68q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/></g>
+        <path stroke="#b82d42" stroke-width="2.3" d="m67 114 7-7m-7 0 7 7M299 13l7-6m-7 0 7 6"/>
+    </svg>
+    <a class="recorte" data-escudo="uni" href="/uni/" aria-label="Admisión de la UNI"><img src="/logos/uni.png" alt="">UNI</a>
+    <a class="recorte" data-escudo="unmsm" href="/san-marcos/" aria-label="Admisión de San Marcos"><img src="/logos/unmsm.png" alt="">UNMSM</a>
+    <a class="recorte" data-escudo="pucp" href="/pucp/" aria-label="Admisión de la PUCP"><img src="/logos/pucp.png" alt="">PUCP</a>
+</nav></div>
+<div class="layout"><section class="agenda" aria-label="Buscar fechas">
+<div class="paper searchbox" id="calendar-controls" hidden>
+<div class="kinds" role="group" aria-label="Tipo de institución"><button aria-pressed="true" id="univ">Universidades</button><button id="tech" aria-pressed="false">Institutos y SENATI</button></div>
+<div class="search"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="query" type="search" aria-label="Buscar institución, ciudad o modalidad" placeholder="Universidad o ciudad"></label>
+<button class="filter" id="filter" aria-expanded="false" aria-controls="filters" aria-label="Filtros"><svg viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg><span class="word">Filtros</span><span id="filtercount" hidden></span></button></div>
+<div class="tools" id="filters" hidden>
+<label>Mes<select id="month"></select></label><label>Región<select id="department"></select></label><label>Orden<select id="order"><option value="1">Próximas primero</option><option value="-1">Últimas primero</option></select></label>
+<label id="formation" hidden>Formación<select id="kind"><option value="">Todas</option><option>Tecnológica</option><option>Pedagógica</option><option>Artística</option></select></label>
+<label id="pub"><input type="checkbox" id="public">Solo públicas</label></div>
+<div class="quick"><label id="active"><input type="checkbox" id="open">Inscripciones abiertas</label><label hidden id="exact"><input type="checkbox" id="day">Con día confirmado</label>
+<button id="clear" class="quiet" hidden>Limpiar</button><a class="quiet" id="all" href="/#directorio">Directorio</a></div></div>
+<div class="meta between"><span id="count" role="status" data-nosnippet>{{PROXIMOS_COUNT}} evaluaciones</span></div>
+<div id="list">
+    <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
 {{EVENTOS}}
-                </ul>
-                <button type="button" class="calendar-controls calendar-more" id="calendar-more" aria-controls="calendar-events" hidden>Ver más fechas</button>
-                <div data-nosnippet>
-                <details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
-                    <summary>Consultar fechas pasadas</summary>
-                    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
+    </ul>
+</div>
+<button id="more" class="more" hidden>Ver más fechas</button>
+<nav id="por-mes" aria-label="Calendario de admisión por mes">{{MESES}}</nav>
+<details class="calendar-archive" data-nosnippet id="calendar-archive"{{OCULTAR_ARCHIVO}}>
+    <summary>Consultar fechas pasadas</summary>
+    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
 {{EVENTOS_PASADOS}}
-                    </ul>
-                </details>
-                </div>
-                <section id="calendar-institutes" aria-labelledby="calendar-institutes-title" hidden>
-                    <h2 id="calendar-institutes-title">Admisión en institutos públicos y SENATI</h2>
-                    <p class="section-copy">Consulta los plazos por sede o abre el <a href="/institutos/">calendario de admisión de institutos</a>.</p>
-                    <p id="institute-status" class="calendar-count" role="status"></p>
-                    <ul class="events" id="institute-events" aria-label="Institutos públicos y SENATI" role="list"></ul>
-                    <button type="button" class="calendar-controls institute-more" id="institute-more" hidden>Ver más institutos</button>
-                </section>
-            </section>
-
-            <aside class="prep" aria-label="Puntajes y preparación">
-                <section class="admission-scores" id="puntajes" aria-labelledby="scores-heading">
-                    <header class="admission-scores-heading">
-                        <h2 id="scores-heading"><a href="/puntajes/">Puntajes de ingreso</a></h2>
-                        <p>Máximo y mínimo entre quienes obtuvieron vacante, con hasta tres decimales.</p>
-                    </header>
-                    <div class="score-controls" id="score-controls" role="group" aria-label="Controles de puntajes" hidden>
-                        <button type="button" id="score-prev" aria-label="Universidad anterior" aria-controls="score-slides"><span aria-hidden="true">←</span></button>
-                        <span id="score-position"></span>
-                        <button type="button" id="score-next" aria-label="Universidad siguiente" aria-controls="score-slides"><span aria-hidden="true">→</span></button>
-                        <button type="button" id="score-toggle" aria-controls="score-slides">Pausar</button>
-                    </div>
-                    <p class="sr-only" id="score-announcement" aria-live="polite" aria-atomic="true"></p>
-                    <div id="score-slides">
+    </ul>
+</details>
+<noscript><p class="recover"><a href="/institutos/">Ver todas las convocatorias de institutos y SENATI</a></p></noscript>
+</section>
+<aside id="puntajes"><section id="scores" class="paper" aria-roledescription="carrusel" aria-labelledby="score-title">
+ <div class="score-head">
+  <h2 id="score-title"><a href="/puntajes/">Puntajes de ingreso</a></h2>
+  <div class="score-switch" hidden>
+   <button id="toggle-score" aria-controls="slides"></button>
+   <button id="prev-score" aria-label="Universidad anterior" title="Universidad anterior" aria-controls="slides"></button>
+   <button id="next-score" aria-label="Universidad siguiente" title="Universidad siguiente" aria-controls="slides"></button>
+  </div>
+ </div>
+ <div id="slides">
 {{PUNTAJES}}
-                    </div>
-                    <a class="score-all" href="/puntajes/">Ver mínimos y máximos por carrera →</a>
-                </section>
-                <div class="checklist">
-                    <h3>Antes de elegir una fecha</h3>
-                    <ol class="steps">
-                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
-                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
-                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
-                    </ol>
-                </div>
-            </aside>
-        </div>
-
+ </div>
+ <div class="score-foot">
+  <div class="dots" aria-hidden="true" id="dots"></div>
+  <span id="position" class="sr-only" role="status"></span>
+  <a id="career" href="/puntajes/">Puntajes por carrera</a>
+ </div>
+</section>
+<section class="paper"><h2 id="front-news-title">Noticias de admisión</h2>{{TITULARES}}<a class="side-link" href="/noticias/">Todas las noticias →</a></section></aside></div></div></div>
+<script id="datos-portada" type="application/json">{{DATOS_PORTADA}}</script>
         <div class="shell front-page">
             <section class="guides-section" aria-labelledby="guides-title">
                 <div class="guides-heading">
@@ -142,33 +143,6 @@
                 </div>
             </section>
 
-            <section class="front-news" aria-labelledby="front-news-title">
-                <header class="front-news-heading">
-                    <h2 id="front-news-title">Próximos exámenes destacados</h2>
-                    <a href="/noticias/">Todas las noticias <span aria-hidden="true">↗</span></a>
-                </header>
-                <div id="front-feature"{{OCULTAR_PORTADA}}>
-                    <div id="front-slides">
-{{NOTICIAS}}
-                    </div>
-                    <div class="front-navigation">
-                        <ul class="edition-list" id="front-edition" aria-label="Universidades destacadas">
-{{INDICE_NOTICIAS}}
-                        </ul>
-                        <div class="front-controls" id="front-controls" aria-label="Controles de noticias destacadas" role="group" hidden>
-                            <button type="button" id="front-prev" aria-label="Noticia anterior"><span aria-hidden="true">←</span></button>
-                            <span id="front-position" class="front-position"></span>
-                            <button type="button" id="front-next" aria-label="Noticia siguiente"><span aria-hidden="true">→</span></button>
-                            <button type="button" id="front-toggle" class="front-toggle"><span aria-hidden="true"></span><span>Pausar rotación</span></button>
-                        </div>
-                    </div>
-                    <p class="sr-only" id="front-announcement" role="status"></p>
-                </div>
-                <div class="front-empty" id="front-empty"{{OCULTAR_SIN_NOTICIAS}}>
-                    <p>Consulta las fechas más recientes en el calendario de convocatorias.</p>
-                    <a href="#calendario">Ver calendario <span aria-hidden="true">↓</span></a>
-                </div>
-            </section>
         </div>
 
         <div class="shell highlight-grid">
@@ -223,6 +197,7 @@
                 <ul class="directory-list" id="directory-list" role="list">
 {{DIRECTORIO}}
                 </ul>
+                <button type="button" id="directory-more" aria-controls="directory-list" hidden>Ver más universidades</button>
             </div>
         </section>
     </main>

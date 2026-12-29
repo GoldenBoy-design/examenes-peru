@@ -1,4 +1,9 @@
 (() => {
+    // Medición de sesiones independiente de las cuentas de postulantes.
+    if (/^https?:$/.test(location.protocol) && !location.pathname.startsWith('/admin/')) {
+        import('/presencia.js').catch(() => {});
+    }
+
     // 1. Responsive mobile menu toggle (progressive enhancement)
     const toggle = document.querySelector('[data-nav-toggle]');
     const nav = document.getElementById('site-nav');
@@ -83,7 +88,13 @@
             const first = (preview.nombre || preview.email.split('@')[0]).trim();
             const initials = (first[0] + ((preview.apellido || first)[0] || '')).toUpperCase();
             link.href = '/mi-cuenta/';
-            link.innerHTML = `<span class="nav-avatar" aria-hidden="true">${initials}</span><span>${first.slice(0, 12)}</span>`;
+            const avatar = document.createElement('span');
+            avatar.className = 'nav-avatar';
+            avatar.setAttribute('aria-hidden', 'true');
+            avatar.textContent = initials;
+            const name = document.createElement('span');
+            name.textContent = first.slice(0, 12);
+            link.replaceChildren(avatar, name);
             link.setAttribute('aria-label', `Abrir mi panel de postulante (${first})`);
         } else {
             link.href = '/acceso/';

@@ -15,9 +15,10 @@ from pathlib import Path
 from unicodedata import combining, normalize
 from urllib.parse import urlsplit
 
+from datos_portada import datos_portada
 from componentes import (
     ADSENSE, ANALYTICS, DOMINIO, FAVICONS_HTML, FONTS_HTML, GUIAS_DESTACADAS,
-    HISTORIALES_PROPIOS, render_footer, render_header,
+    HISTORIALES_PROPIOS, render_footer,
 )
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -374,7 +375,7 @@ def portada_puntajes(instituciones: dict, fichas: dict) -> str:
         oculto = " hidden" if posicion else ""
         filas = "\n".join(
             f'                                    <tr><th scope="row">{escape(carrera["nombre"])}</th>'
-            f'<td>{mostrar_puntaje(carrera["maximo"])}</td><td>{mostrar_puntaje(carrera["minimo"])}</td></tr>'
+            f'<td>{mostrar_puntaje(carrera["minimo"])}</td><td>{mostrar_puntaje(carrera["maximo"])}</td></tr>'
             for carrera in ficha["carreras"]
         )
         fuente = enlace_oficial(ficha["fuente"], "Ver resultados oficiales", ficha["nombre"])
@@ -385,7 +386,7 @@ def portada_puntajes(instituciones: dict, fichas: dict) -> str:
                             </header>
                             <table class="score-table">
                                 <caption class="sr-only">Puntajes históricos de ingreso en {nombre}</caption>
-                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
                                 <tbody>
 {filas}
                                 </tbody>
@@ -435,11 +436,10 @@ def main(ahora=None):
     )
     opciones = "\n".join(f'                            <option value="{escape(region)}">{escape(region)}</option>' for region in regiones)
     nacionales = sum(u["tipo"] == "publica" for u in directorio)
-    vigentes = sorted(
-        (noticia for noticia in cargar_noticias() if noticia["fecha_examen"] >= hoy),
-        key=lambda noticia: (-date.fromisoformat(noticia["publicado"]).toordinal(), noticia["fecha_examen"]),
-    )
-    noticias, indice_noticias = portada_noticias(vigentes, instituciones)
+    carga, titulares = datos_portada()
+    for evento in carga["universities"]:
+        evento["historial"] = ruta_historial(evento["institucion"], historial)
+    datos_json = json.dumps(carga, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     proximos, archivo = [], []
     for evento in eventos:
         destino = proximos if evento["fecha"] >= hoy else archivo
@@ -451,25 +451,21 @@ def main(ahora=None):
         .replace("{{DESCRIPCION}}", escape(descripcion))
         .replace("{{ESTRUCTURADOS}}", datos_calendario("/", titulo, descripcion, meses))
         .replace("{{MESES}}", enlaces_meses)
-        .replace("{{RESUMEN_FECHAS}}", resumen_fechas(futuros, instituciones))
         .replace("{{ADSENSE}}", ADSENSE)
         .replace("{{ANALYTICS}}", ANALYTICS)
         .replace("{{FAVICONS}}", FAVICONS_HTML)
         .replace("{{FONTS}}", FONTS_HTML)
-        .replace("{{HEADER}}", render_header(activa="inicio", skip_target="#portada"))
         .replace("{{FOOTER}}", render_footer())
         .replace("{{GUIAS_UNIVERSIDADES}}", guias_destacadas_html())
         .replace("{{PROXIMOS_COUNT}}", str(len(proximos)))
         .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
-        .replace("{{NOTICIAS}}", noticias)
+        .replace("{{REVISION_ISO}}", datos["revision"])
+        .replace("{{TITULARES}}", titulares)
+        .replace("{{DATOS_PORTADA}}", datos_json)
         .replace("{{PUNTAJES}}", portada_puntajes(instituciones, puntajes))
-        .replace("{{INDICE_NOTICIAS}}", indice_noticias)
-        .replace("{{OCULTAR_PORTADA}}", "" if vigentes else " hidden")
-        .replace("{{OCULTAR_SIN_NOTICIAS}}", " hidden" if vigentes else "")
         .replace("{{EVENTOS}}", "\n".join(proximos))
         .replace("{{EVENTOS_PASADOS}}", "\n".join(reversed(archivo)))
         .replace("{{OCULTAR_ARCHIVO}}", "" if archivo else " hidden")
-        .replace("{{OCULTAR_SIN_EVENTOS}}", " hidden" if proximos else "")
         .replace("{{DIRECTORIO}}", "\n".join(ficha_directorio(entrada, historial, simulacros, puntajes) for entrada in directorio))
         .replace("{{REGIONES}}", opciones)
         .replace("{{NACIONALES}}", str(nacionales))

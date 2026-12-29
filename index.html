@@ -33,89 +33,80 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/chrome.css">
     <link rel="stylesheet" href="/inicio.css">
-    <link rel="stylesheet" href="/noticias.css">
     <script src="/site.js" defer></script>
-    <script src="/calendario-institutos.js" defer></script>
+    <link rel="stylesheet" href="/portada.css">
     <script src="/calendario.js" defer></script>
     <script src="/portada.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#portada">Ir al contenido</a>
-    <header class="site-header">
-        <div class="shell masthead">
-            <a class="brand" href="/" aria-current="page">
-                <img class="brand-logo" src="/logos/logo.svg" alt="" width="40" height="40">
-                <span class="brand-text">
-                    <span class="brand-name">Exámenes Perú</span>
-                    <span class="brand-tagline">Admisión Universitaria</span>
-                </span>
-            </a>
-            <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-                <span>Menú</span>
-            </button>
-            <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
-                <a href="#calendario">Calendario</a>
-                <a href="#directorio">Universidades</a>
-                <a href="/institutos/">Institutos</a>
-                <a href="/noticias/">Noticias</a>
-                <a href="/historial/">Historial</a>
-                <a href="/guia-preparacion-examen-admision-peru/">Guía</a>
-                <a href="/contacto/">Contacto</a>
-                <a href="/simulacros/" class="nav-cta">Simulacros</a>
-                <a href="/acceso/" class="nav-auth" data-auth-nav>Ingresar</a>
-            </nav>
-        </div>
-    </header>
-    <main id="portada">
-        <div class="shell primary-grid">
-            <section class="calendar" id="calendario" aria-labelledby="calendar-title">
-                <header class="calendar-heading">
-                    <h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1>
-                    <p class="review-date">Fechas, sedes e inscripciones de universidades nacionales y la PUCP. <span data-nosnippet>Actualizado el <time datetime="2026-12-29">29 de diciembre de 2026</time>.</span></p>
-                    <div id="calendar-summary">
-                        <h2 class="sr-only">Exámenes de admisión de hoy y próximas fechas por universidad</h2>
-                        <div class="calendar-today" id="calendar-today" data-nosnippet><strong><time datetime="2026-12-30">30 de diciembre de 2026</time></strong> · UNICA<br><strong><time datetime="2027-01-10">10 de enero de 2027</time></strong> · UNAP, UNP, UNSA, UNT</div>
-                        <nav class="calendar-months" id="por-mes" aria-label="Calendario de admisión por mes"><a href="/calendario/diciembre-2026/">Diciembre 2026</a><a href="/calendario/enero-2027/">Enero 2027</a><a href="/calendario/febrero-2027/">Febrero 2027</a><a href="/calendario/marzo-2027/">Marzo 2027</a><a href="/calendario/mayo-2027/">Mayo 2027</a></nav>
-                    </div>
-                    <div class="calendar-links">
-                        <a href="/puntajes/">Puntajes mínimos y máximos por carrera</a>
-                        <a href="#front-news-title">Noticias de admisión</a>
-                    </div>
-                </header>
-                <div class="calendar-filters" id="calendar-controls" aria-label="Filtros del calendario" role="group" hidden>
-                    <div class="calendar-search-wrap">
-                        <label class="sr-only" for="calendar-search">Buscar fechas por institución, ciudad o modalidad</label>
-                        <input type="search" id="calendar-search" placeholder="Institución o ciudad">
-                    </div>
-                    <label class="calendar-controls calendar-order" for="date-order">Orden
-                        <select id="date-order" aria-controls="calendar-events institute-events">
-                            <option value="asc">Más próxima primero</option>
-                            <option value="desc">Más lejana primero</option>
-                        </select>
-                    </label>
-                    <label class="calendar-controls"><input type="checkbox" id="public-only"> Solo públicas</label>
-                    <label class="calendar-controls"><input type="checkbox" id="open-only"> Inscripciones abiertas</label>
-                    <label class="calendar-controls"><input type="checkbox" id="show-institutes" aria-controls="calendar-institutes"> Institutos y SENATI</label>
-                    <div class="calendar-institute-filters" id="calendar-institute-filters" hidden>
-                        <label class="calendar-controls calendar-order">Departamento
-                            <select id="institute-region" aria-controls="institute-events">
-                                <option value="">Todos</option>
-                            </select>
-                        </label>
-                        <label class="calendar-controls calendar-order">Formación
-                            <select id="institute-kind" aria-controls="institute-events">
-                                <option value="">Todas</option>
-                                <option>Tecnológica</option>
-                                <option>Pedagógica</option>
-                                <option>Artística</option>
-                            </select>
-                        </label>
-                    </div>
-                </div>
-                <div data-nosnippet><p id="calendar-count" class="calendar-count" role="status">80 fechas próximas</p></div>
-                <p id="calendar-empty" class="calendar-empty" hidden>No hay próximas fechas con esta selección. Consulta los portales en el <a href="#directorio">directorio de universidades</a>.</p>
-                <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
+<a class="skip-link" href="#portada">Ir al contenido</a>
+<div class="edicion"><header><div class="wrap"><a href="/" class="brand"><img alt="" src="/logos/logo.svg" width="41" height="41">Exámenes Perú</a><button class="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menú</button><nav id="nav"><a class="here" aria-current="page" href="#calendario">Calendario</a><a href="/puntajes/">Puntajes</a><a href="/noticias/">Noticias</a><a href="/historial/">Universidades</a><a href="/simulacros/">Simulacros</a><a data-auth-nav class="login" href="/acceso/">Ingresar</a></nav></div></header></div>
+<main id="portada"><div class="edicion"><div class="wrap">
+<div class="title" id="calendario"><div><h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1><p>Calendario actualizado el <time id="revision" datetime="2026-12-29"><time datetime="2026-12-29">29 de diciembre de 2026</time></time></p>
+<div class="mobile"><a href="/puntajes/" id="to-grades">Puntajes por carrera</a><a href="/noticias/">Noticias</a></div></div>
+<nav class="escudos" aria-label="Admisión por universidad">
+    <svg class="papeleria" aria-hidden="true" focusable="false" viewBox="0 0 400 130">
+        <g transform="rotate(-8 122 69)">
+            <path fill="#d9e7f6" d="M43 32h144v76H43l3-5-3-3 3-4-3-5 3-3-3-4 3-5-3-3 3-5-3-4 3-5-3-4 3-5-3-4 3-5-3-4 3-4z"/>
+            <path stroke="#bdd3e9" stroke-width="1.2" d="M54 32v76m12-76v76m12-76v76m12-76v76m12-76v76m12-76v76M45 42h140M45 54h140M45 66h140M45 78h140M45 90h140M45 102h140"/>
+        </g>
+        <path d="M19 99q-4-20 8-22t3 12q-2 5-9 3M39 95q12 10 31 1m257 17q25 4 49-12" fill="none" stroke="#92b0d3" stroke-dasharray="3 4"/>
+        <!-- Birrete -->
+        <g transform="translate(3 26) rotate(-15 44 25)">
+            <path fill="#132e52" d="M17 19h54v21q-25 16-54 0Z"/>
+            <path fill="#375c87" d="M18 27q14 7 30 10v10q-18 0-30-8Z"/>
+            <path fill="#112a4a" d="M0 19 44 2l45 17v3L44 40 0 22Z"/>
+            <path fill="#294d7c" d="M0 19 44 1l45 18-45 17Z"/>
+            <path stroke="#f7c35d" stroke-width="2.6" d="M44 18 9 25v20"/>
+            <ellipse fill="#ffda81" cx="44" cy="18" rx="4" ry="2.5"/>
+            <path fill="#e6a537" d="M5 55 7 44h4l3 11Q9 59 5 55Z"/>
+            <circle cx="9" cy="43" r="3.5" fill="#fec75b"/>
+        </g>
+        <!-- Hoja de respuestas -->
+        <g transform="rotate(15 330 67)" stroke-width="1.45">
+            <rect width="75" height="83" x="278" y="19" rx="4" fill="#fff" stroke="#c8d7e6"/>
+            <path fill="#a7c7e4" d="M279 23q0-3 3-3h67q3 0 3 3v10h-73Z"/>
+            <path stroke="#5e83a9" d="M307 26h26m7 0h6"/>
+            <path stroke="#89a3bf" d="M311 44h5m-5 13h5m-5 13h5m-5 13h5"/>
+            <g stroke="#7897b9">
+                <circle cx="325" cy="44" r="3.1"/><circle cx="336" cy="44" r="3.1" fill="#294973"/>
+                <circle cx="325" cy="57" r="3.1" fill="#294973"/><circle cx="336" cy="57" r="3.1"/>
+                <circle cx="325" cy="70" r="3.1"/><circle cx="336" cy="70" r="3.1"/>
+                <circle cx="325" cy="83" r="3.1"/><circle cx="336" cy="83" r="3.1" fill="#294973"/>
+            </g>
+        </g>
+        <!-- Lápiz -->
+        <g transform="translate(378 23) rotate(32)">
+            <rect width="15" height="84" rx="3" fill="#e89b2c"/>
+            <path fill="#ffcf5c" d="M0 10h10v74H0Z"/>
+            <path fill="#e78a80" d="M0 12V4q0-4 4-4h7q4 0 4 4v8Z"/>
+            <path fill="#adc1d5" d="M0 11h15v9H0Z"/>
+            <path stroke="#6686a6" stroke-width="1.5" d="M0 13h15M0 18h15"/>
+            <path fill="#f3d3a3" d="M0 83q3-5 5 0 2-5 5 0 2-5 5 0L7.5 101Z"/>
+            <path fill="#172e4c" d="m4.5 94 3 7 3-7Z"/>
+            <path stroke="#ffe59a" d="M3 24v53"/>
+        </g>
+        <g fill="#c78d29"><path d="M86 5q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Zm297 68q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/></g>
+        <path stroke="#b82d42" stroke-width="2.3" d="m67 114 7-7m-7 0 7 7M299 13l7-6m-7 0 7 6"/>
+    </svg>
+    <a class="recorte" data-escudo="uni" href="/uni/" aria-label="Admisión de la UNI"><img src="/logos/uni.png" alt="">UNI</a>
+    <a class="recorte" data-escudo="unmsm" href="/san-marcos/" aria-label="Admisión de San Marcos"><img src="/logos/unmsm.png" alt="">UNMSM</a>
+    <a class="recorte" data-escudo="pucp" href="/pucp/" aria-label="Admisión de la PUCP"><img src="/logos/pucp.png" alt="">PUCP</a>
+</nav></div>
+<div class="layout"><section class="agenda" aria-label="Buscar fechas">
+<div class="paper searchbox" id="calendar-controls" hidden>
+<div class="kinds" role="group" aria-label="Tipo de institución"><button aria-pressed="true" id="univ">Universidades</button><button id="tech" aria-pressed="false">Institutos y SENATI</button></div>
+<div class="search"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="query" type="search" aria-label="Buscar institución, ciudad o modalidad" placeholder="Universidad o ciudad"></label>
+<button class="filter" id="filter" aria-expanded="false" aria-controls="filters" aria-label="Filtros"><svg viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg><span class="word">Filtros</span><span id="filtercount" hidden></span></button></div>
+<div class="tools" id="filters" hidden>
+<label>Mes<select id="month"></select></label><label>Región<select id="department"></select></label><label>Orden<select id="order"><option value="1">Próximas primero</option><option value="-1">Últimas primero</option></select></label>
+<label id="formation" hidden>Formación<select id="kind"><option value="">Todas</option><option>Tecnológica</option><option>Pedagógica</option><option>Artística</option></select></label>
+<label id="pub"><input type="checkbox" id="public">Solo públicas</label></div>
+<div class="quick"><label id="active"><input type="checkbox" id="open">Inscripciones abiertas</label><label hidden id="exact"><input type="checkbox" id="day">Con día confirmado</label>
+<button id="clear" class="quiet" hidden>Limpiar</button><a class="quiet" id="all" href="/#directorio">Directorio</a></div></div>
+<div class="meta between"><span id="count" role="status" data-nosnippet>80 evaluaciones</span></div>
+<div id="list">
+    <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
 
             <li class="event" data-fecha="2026-12-30" data-tipo="publica"
                 data-nombre="Universidad Nacional San Luis Gonzaga" data-region="Ica"
@@ -2027,12 +2018,13 @@
                     <a class="official-link" href="https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf" aria-label="Ver convocatoria oficial de UNTRM">Ver convocatoria oficial</a>
                 </div>
             </li>
-                </ul>
-                <button type="button" class="calendar-controls calendar-more" id="calendar-more" aria-controls="calendar-events" hidden>Ver más fechas</button>
-                <div data-nosnippet>
-                <details class="calendar-archive" id="calendar-archive">
-                    <summary>Consultar fechas pasadas</summary>
-                    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
+    </ul>
+</div>
+<button id="more" class="more" hidden>Ver más fechas</button>
+<nav id="por-mes" aria-label="Calendario de admisión por mes"><a href="/calendario/diciembre-2026/">Diciembre 2026</a><a href="/calendario/enero-2027/">Enero 2027</a><a href="/calendario/febrero-2027/">Febrero 2027</a><a href="/calendario/marzo-2027/">Marzo 2027</a><a href="/calendario/mayo-2027/">Mayo 2027</a></nav>
+<details class="calendar-archive" data-nosnippet id="calendar-archive">
+    <summary>Consultar fechas pasadas</summary>
+    <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
 
             <li class="event" data-fecha="2026-12-27" data-tipo="publica"
                 data-nombre="Universidad Nacional de la Amazonía Peruana" data-region="Loreto"
@@ -2680,32 +2672,20 @@
                     <a class="official-link" href="https://uncp.edu.pe/noticia_uncp/unos-9300-postulantes-rendiran-examen-de-admision-de-primera-seleccion-en-la-uncp/" aria-label="Ver convocatoria oficial de UNCP">Ver convocatoria oficial</a>
                 </div>
             </li>
-                    </ul>
-                </details>
-                </div>
-                <section id="calendar-institutes" aria-labelledby="calendar-institutes-title" hidden>
-                    <h2 id="calendar-institutes-title">Admisión en institutos públicos y SENATI</h2>
-                    <p class="section-copy">Consulta los plazos por sede o abre el <a href="/institutos/">calendario de admisión de institutos</a>.</p>
-                    <p id="institute-status" class="calendar-count" role="status"></p>
-                    <ul class="events" id="institute-events" aria-label="Institutos públicos y SENATI" role="list"></ul>
-                    <button type="button" class="calendar-controls institute-more" id="institute-more" hidden>Ver más institutos</button>
-                </section>
-            </section>
-
-            <aside class="prep" aria-label="Puntajes y preparación">
-                <section class="admission-scores" id="puntajes" aria-labelledby="scores-heading">
-                    <header class="admission-scores-heading">
-                        <h2 id="scores-heading"><a href="/puntajes/">Puntajes de ingreso</a></h2>
-                        <p>Máximo y mínimo entre quienes obtuvieron vacante, con hasta tres decimales.</p>
-                    </header>
-                    <div class="score-controls" id="score-controls" role="group" aria-label="Controles de puntajes" hidden>
-                        <button type="button" id="score-prev" aria-label="Universidad anterior" aria-controls="score-slides"><span aria-hidden="true">←</span></button>
-                        <span id="score-position"></span>
-                        <button type="button" id="score-next" aria-label="Universidad siguiente" aria-controls="score-slides"><span aria-hidden="true">→</span></button>
-                        <button type="button" id="score-toggle" aria-controls="score-slides">Pausar</button>
-                    </div>
-                    <p class="sr-only" id="score-announcement" aria-live="polite" aria-atomic="true"></p>
-                    <div id="score-slides">
+    </ul>
+</details>
+<noscript><p class="recover"><a href="/institutos/">Ver todas las convocatorias de institutos y SENATI</a></p></noscript>
+</section>
+<aside id="puntajes"><section id="scores" class="paper" aria-roledescription="carrusel" aria-labelledby="score-title">
+ <div class="score-head">
+  <h2 id="score-title"><a href="/puntajes/">Puntajes de ingreso</a></h2>
+  <div class="score-switch" hidden>
+   <button id="toggle-score" aria-controls="slides"></button>
+   <button id="prev-score" aria-label="Universidad anterior" title="Universidad anterior" aria-controls="slides"></button>
+   <button id="next-score" aria-label="Universidad siguiente" title="Universidad siguiente" aria-controls="slides"></button>
+  </div>
+ </div>
+ <div id="slides">
                         <article class="score-slide">
                             <header class="score-university">
                                 <span class="institution-logo"><img src="/logos/unmsm.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
@@ -2713,14 +2693,14 @@
                             </header>
                             <table class="score-table">
                                 <caption class="sr-only">Puntajes históricos de ingreso en San Marcos</caption>
-                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">Medicina Humana</th><td>1776,75</td><td>1404,5</td></tr>
-                                    <tr><th scope="row">Derecho</th><td>1446,75</td><td>1168,125</td></tr>
-                                    <tr><th scope="row">Psicología</th><td>1304</td><td>1070,625</td></tr>
-                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>1590,625</td><td>1104,75</td></tr>
-                                    <tr><th scope="row">Administración</th><td>1473,5</td><td>982</td></tr>
-                                    <tr><th scope="row">Enfermería</th><td>1337,125</td><td>988,25</td></tr>
+                                    <tr><th scope="row">Medicina Humana</th><td>1404,5</td><td>1776,75</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>1168,125</td><td>1446,75</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>1070,625</td><td>1304</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>1104,75</td><td>1590,625</td></tr>
+                                    <tr><th scope="row">Administración</th><td>982</td><td>1473,5</td></tr>
+                                    <tr><th scope="row">Enfermería</th><td>988,25</td><td>1337,125</td></tr>
                                 </tbody>
                             </table>
                             <footer class="score-source">
@@ -2735,14 +2715,14 @@
                             </header>
                             <table class="score-table">
                                 <caption class="sr-only">Puntajes históricos de ingreso en Federico Villarreal</caption>
-                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">Medicina</th><td>500</td><td>407,982</td></tr>
-                                    <tr><th scope="row">Derecho</th><td>428,487</td><td>336,217</td></tr>
-                                    <tr><th scope="row">Psicología</th><td>409,243</td><td>223,191</td></tr>
-                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>500</td><td>243,695</td></tr>
-                                    <tr><th scope="row">Arquitectura</th><td>500</td><td>284,956</td></tr>
-                                    <tr><th scope="row">Ingeniería Industrial</th><td>489,748</td><td>243,695</td></tr>
+                                    <tr><th scope="row">Medicina</th><td>407,982</td><td>500</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>336,217</td><td>428,487</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>223,191</td><td>409,243</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>243,695</td><td>500</td></tr>
+                                    <tr><th scope="row">Arquitectura</th><td>284,956</td><td>500</td></tr>
+                                    <tr><th scope="row">Ingeniería Industrial</th><td>243,695</td><td>489,748</td></tr>
                                 </tbody>
                             </table>
                             <footer class="score-source">
@@ -2757,13 +2737,13 @@
                             </header>
                             <table class="score-table">
                                 <caption class="sr-only">Puntajes históricos de ingreso en UNI</caption>
-                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">Ingeniería Civil</th><td>553,2</td><td>501,4</td></tr>
-                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>514,2</td><td>471,5</td></tr>
-                                    <tr><th scope="row">Ingeniería Industrial</th><td>481,2</td><td>409,5</td></tr>
-                                    <tr><th scope="row">Ingeniería Mecatrónica</th><td>558</td><td>529,9</td></tr>
-                                    <tr><th scope="row">Ingeniería de Software</th><td>535,8</td><td>467,4</td></tr>
+                                    <tr><th scope="row">Ingeniería Civil</th><td>501,4</td><td>553,2</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>471,5</td><td>514,2</td></tr>
+                                    <tr><th scope="row">Ingeniería Industrial</th><td>409,5</td><td>481,2</td></tr>
+                                    <tr><th scope="row">Ingeniería Mecatrónica</th><td>529,9</td><td>558</td></tr>
+                                    <tr><th scope="row">Ingeniería de Software</th><td>467,4</td><td>535,8</td></tr>
                                     <tr><th scope="row">Ciencia de la Computación</th><td>554,4</td><td>554,4</td></tr>
                                 </tbody>
                             </table>
@@ -2779,14 +2759,14 @@
                             </header>
                             <table class="score-table">
                                 <caption class="sr-only">Puntajes históricos de ingreso en UNSAAC</caption>
-                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">Medicina Humana</th><td>19,75</td><td>19,25</td></tr>
-                                    <tr><th scope="row">Ingeniería Civil</th><td>19,25</td><td>18,5</td></tr>
-                                    <tr><th scope="row">Derecho</th><td>19</td><td>17,75</td></tr>
-                                    <tr><th scope="row">Psicología</th><td>18,25</td><td>15,2</td></tr>
-                                    <tr><th scope="row">Odontología</th><td>18,6</td><td>13,75</td></tr>
-                                    <tr><th scope="row">Ingeniería Informática y de Sistemas</th><td>19</td><td>15,2</td></tr>
+                                    <tr><th scope="row">Medicina Humana</th><td>19,25</td><td>19,75</td></tr>
+                                    <tr><th scope="row">Ingeniería Civil</th><td>18,5</td><td>19,25</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>17,75</td><td>19</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>15,2</td><td>18,25</td></tr>
+                                    <tr><th scope="row">Odontología</th><td>13,75</td><td>18,6</td></tr>
+                                    <tr><th scope="row">Ingeniería Informática y de Sistemas</th><td>15,2</td><td>19</td></tr>
                                 </tbody>
                             </table>
                             <footer class="score-source">
@@ -2801,14 +2781,14 @@
                             </header>
                             <table class="score-table">
                                 <caption class="sr-only">Puntajes históricos de ingreso en San Agustín de Arequipa</caption>
-                                <thead><tr><th scope="col">Carrera</th><th scope="col">Máx.</th><th scope="col">Mín.</th></tr></thead>
+                                <thead><tr><th scope="col">Carrera</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row">Medicina</th><td>92,282</td><td>77,572</td></tr>
-                                    <tr><th scope="row">Ingeniería Civil</th><td>78,15</td><td>68,581</td></tr>
-                                    <tr><th scope="row">Derecho</th><td>75,676</td><td>61,79</td></tr>
-                                    <tr><th scope="row">Psicología</th><td>72,145</td><td>56,133</td></tr>
-                                    <tr><th scope="row">Ingeniería Industrial</th><td>74,512</td><td>62,679</td></tr>
-                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>84,918</td><td>73,643</td></tr>
+                                    <tr><th scope="row">Medicina</th><td>77,572</td><td>92,282</td></tr>
+                                    <tr><th scope="row">Ingeniería Civil</th><td>68,581</td><td>78,15</td></tr>
+                                    <tr><th scope="row">Derecho</th><td>61,79</td><td>75,676</td></tr>
+                                    <tr><th scope="row">Psicología</th><td>56,133</td><td>72,145</td></tr>
+                                    <tr><th scope="row">Ingeniería Industrial</th><td>62,679</td><td>74,512</td></tr>
+                                    <tr><th scope="row">Ingeniería de Sistemas</th><td>73,643</td><td>84,918</td></tr>
                                 </tbody>
                             </table>
                             <footer class="score-source">
@@ -2816,20 +2796,15 @@
                                 <a class="official-link" href="https://www.unsa.edu.pe/wp-content/uploads/2022/11/reportes_ingresantes_cpuq2027R-PARA-IMAGENRR.pdf" aria-label="Ver resultados oficiales de San Agustín de Arequipa">Ver resultados oficiales</a>
                             </footer>
                         </article>
-                    </div>
-                    <a class="score-all" href="/puntajes/">Ver mínimos y máximos por carrera →</a>
-                </section>
-                <div class="checklist">
-                    <h3>Antes de elegir una fecha</h3>
-                    <ol class="steps">
-                        <li><strong>Compara modalidades.</strong> Universidades como la UNAC o la UNT publican fechas distintas para el examen general, escolar o centro preuniversitario.</li>
-                        <li><strong>Anota tres plazos.</strong> Guarda el cierre de pago bancario, el cierre del registro virtual y el día del examen.</li>
-                        <li><strong>Confirma la sede.</strong> Conserva tu constancia y vuelve a revisar el aviso oficial antes de salir.</li>
-                    </ol>
-                </div>
-            </aside>
-        </div>
-
+ </div>
+ <div class="score-foot">
+  <div class="dots" aria-hidden="true" id="dots"></div>
+  <span id="position" class="sr-only" role="status"></span>
+  <a id="career" href="/puntajes/">Puntajes por carrera</a>
+ </div>
+</section>
+<section class="paper"><h2 id="front-news-title">Noticias de admisión</h2><a class="headline" href="/noticias/uni-admision-2027-1-costos-becas-y-examen/"><img src="/imagenes/noticias/uni-640.webp" alt=""><span>Cuánto cuesta postular a la UNI y hasta cuándo puedes pedir una beca</span></a><a class="headline" href="/noticias/pucp-evaluacion-del-talento-febrero-2027/"><img src="/imagenes/noticias/unac-640.webp" alt=""><span>Simulacro PUCP a mitad de precio para postulantes por Evaluación del Talento</span></a><a class="headline" href="/noticias/agraria-la-molina-vacantes-ordinario-febrero-2027/"><img src="/imagenes/noticias/uncp-640.webp" alt=""><span>La Agraria La Molina ofrece 259 vacantes por examen ordinario</span></a><a class="side-link" href="/noticias/">Todas las noticias →</a></section></aside></div></div></div>
+<script id="datos-portada" type="application/json">{"universities":[{"institucion":"unica","fecha":"2026-12-30","proceso":"Admisión de pregrado 2026-II · Ica, Chincha y Nasca","inscripcion":{"inicio":"2026-11-02","fin":"2026-12-28"},"nota":"El plazo para pagar en el banco terminó el 26 de diciembre.","fuente":"https://www.unica.edu.pe/transparencia/buscador/sistema/upload/archivos/2026/10/21/RR-1811-2026.pdf","name":"UNICA","full":"Universidad Nacional San Luis Gonzaga","city":"Ica","zone":"Ica","publica":true,"historial":""},{"institucion":"unap","fecha":"2027-01-10","proceso":"Profesionalización docente 2027 · Modalidad general reprogramada, Iquitos","inscripcion":{"inicio":"2026-10-01","fin":"2026-12-15"},"nota":"Para docentes no titulados y auxiliares de educación. El Consejo Universitario reprogramó la evaluación prevista para el 20 de diciembre.","fuente":"https://noticias.unapiquitos.edu.pe/publicacion/unap-anula-examen-de-admision-programa-nueva-evaluacion-para-el-27-de-diciembre-y-adopta-medidas-legales-ante-irregularidades-detectadas","name":"UNAP","full":"Universidad Nacional de la Amazonía Peruana","city":"Iquitos, Loreto","zone":"Loreto","publica":true,"historial":"/unap/"},{"institucion":"unp","fecha":"2027-01-10","proceso":"Admisión 2027-I · Examen general ordinario","fuente":"https://www.unp.edu.pe/transparenciaunp/download/resuniversitaria/2026/328-CU-2026FEDEERRATAS.pdf","nota":"Fecha indicada en la fe de erratas del calendario. Consulta la inscripción en Admisión UNP.","name":"UNP","full":"Universidad Nacional de Piura","city":"Piura","zone":"Piura","publica":true,"historial":""},{"institucion":"unsa","fecha":"2027-01-10","proceso":"CEPRUNSA 2027, II fase · Evaluación previa","fuente":"https://admision.unsa.edu.pe/cronograma-de-admision-2027/","inscripcion":{"inicio":"2026-10-12","fin":"2026-11-06"},"nota":"Para participantes del ciclo CEPRUNSA II que postulan a carreras con prueba vocacional, como Arquitectura y Artes.","name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"unitru","fecha":"2027-01-10","proceso":"CEPUNT II · Tercer examen sumativo","fuente":"https://admisionunt.info/index.php/cronograma","nota":"Evaluación presencial del centro preuniversitario en Trujillo.","name":"UNT","full":"Universidad Nacional de Trujillo","city":"Trujillo, La Libertad","zone":"La Libertad","publica":true,"historial":"/unt/"},{"institucion":"unapuno","fecha":"2027-01-16","proceso":"Admisión 2027-I · Examen general Primera Oportunidad, primera etapa","fuente":"https://admision.unap.edu.pe/","inscripcion":{"inicio":"2027-01-04","fin":"2027-01-12"},"nota":"Para egresados de secundaria de 2026. Preinscripción virtual del 28 de diciembre al 12 de enero e inscripción presencial del 4 al 12 de enero.","name":"UNA Puno","full":"Universidad Nacional del Altiplano","city":"Puno","zone":"Puno","publica":true,"historial":""},{"institucion":"unapuno","fecha":"2027-01-17","proceso":"Admisión 2027-I · Examen general Primera Oportunidad, segunda etapa","fuente":"https://admision.unap.edu.pe/","inscripcion":{"inicio":"2027-01-04","fin":"2027-01-12"},"nota":"Solo para quienes clasifiquen en la primera etapa del 16 de enero. La universidad prevé publicar los resultados el día 17.","name":"UNA Puno","full":"Universidad Nacional del Altiplano","city":"Puno","zone":"Puno","publica":true,"historial":""},{"institucion":"unjbg","fecha":"2027-01-17","proceso":"Admisión 2027-I · Fase I","fuente":"https://www.admision.unjbg.edu.pe/fase1","inscripcion":{"inicio":"2026-11-30","fin":"2027-01-02"},"nota":"Para egresados de secundaria de 2025 y 2026. Requiere registro biométrico.","name":"UNJBG","full":"Universidad Nacional Jorge Basadre Grohmann","city":"Tacna","zone":"Tacna","publica":true,"historial":"/historial/#unjbg"},{"institucion":"uns","fecha":"2027-01-24","proceso":"Admisión 2027 · Fase II · Ingresos especiales","fuente":"https://es.scribd.com/document/1076840056/Prospecto-2027-Final","inscripcion":{"inicio":"2026-11-02","fin":"2027-01-21"},"nota":"Fecha del prospecto de la UNS (página 37, copia pública).","name":"UNS","full":"Universidad Nacional del Santa","city":"Santa, Áncash","zone":"Áncash","publica":true,"historial":""},{"institucion":"unsa","fecha":"2027-01-24","proceso":"CEPRUNSA 2027, II fase · Evaluación de conocimientos","fuente":"https://admision.unsa.edu.pe/cronograma-de-admision-2027/","inscripcion":{"inicio":"2026-10-12","fin":"2026-11-06"},"nota":"Para inscritos en el ciclo del centro preuniversitario. El examen ordinario de la segunda fase es el 14 de marzo.","name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"pucp","fecha":"2027-01-25","proceso":"Admisión 2027-1 · Inicio de evaluaciones de Traslado Externo","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/traslado-externo","inscripcion":{"abierta_al":"2026-12-29"},"nota":"Estudios Generales evalúa del 25 al 29 de enero. Las demás unidades tienen plazo hasta el 5 de febrero. Consulta tu turno en el manual del postulante.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"pucp","fecha":"2027-01-25","proceso":"Admisión 2027-1 · Inicio de entrevistas para hijos y cónyuges de funcionarios internacionales","fuente":"https://admision.pucp.edu.pe/guia-del-postulante","inscripcion":{"inicio":"2027-01-04","fin":"2027-01-18"},"nota":"Pago hasta el 19 de enero. Las evaluaciones terminan el 29 de enero en Estudios Generales y el 5 de febrero en las demás unidades.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"pucp","fecha":"2027-01-30","proceso":"Admisión 2027-1 · Ingreso Adulto, prueba presencial","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/ingreso-adulto","inscripcion":{"abierta_al":"2026-12-29"},"nota":"Para egresados de secundaria de 25 años a más que postulan a Estudios Generales Letras. La entrevista virtual será el 6 de febrero.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"unsaac","fecha":"2027-01-30","proceso":"CEPRU UNSAAC 2027 · Primer parcial del ciclo intensivo","fuente":"https://cepru.unsaac.edu.pe/ciclo-intensivo/","inscripcion":{"inicio":"2026-11-09","fin":"2026-12-31"},"nota":"El plazo corresponde a la matrícula del ciclo, que empieza el 4 de enero. El examen es presencial incluso para quienes estudian en línea.","name":"UNSAAC","full":"Universidad Nacional de San Antonio Abad del Cusco","city":"Cusco","zone":"Cusco","publica":true,"historial":"/unsaac/"},{"institucion":"unheval","fecha":"2027-01-31","proceso":"CEPREVAL 2027 · Primer examen del ciclo C","fuente":"https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361","inscripcion":{"inicio":"2026-12-01","fin":"2026-12-30"},"nota":"La evaluación empieza a las 9:20 a. m.","name":"UNHEVAL","full":"Universidad Nacional Hermilio Valdizán","city":"Huánuco","zone":"Huánuco","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-01-31","proceso":"CEPRE 2027-IB · Primer examen","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","nota":"Para matriculados en el ciclo que empieza el 4 de enero. La entrega de carnés está prevista del 25 al 28 de enero.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"uni","fecha":"2027-02-06","proceso":"CEPRE-UNI 2027-1 · Aptitud vocacional para Arquitectura o Urbanismo","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2026-12-21","fin":"2027-01-25"},"nota":"Esta fecha corresponde al ingreso directo. La prueba vocacional ordinaria es el 13 de febrero.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"pucp","fecha":"2027-02-07","proceso":"Admisión 2027-1 · Rendimiento Superior para egresados","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/admision-por-rendimiento-superior","inscripcion":{"abierta_al":"2026-12-29"},"nota":"Para egresados de 2024, 2025 o 2026. Verifica si tu colegio figura en la lista de la PUCP y qué nivel de rendimiento debes acreditar.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"pucp","fecha":"2027-02-07","proceso":"Admisión 2027-1 · Alto Desempeño y Primeros Puestos","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/alto-desempeno-y-primeros-puestos","inscripcion":{"abierta_al":"2026-12-29"},"nota":"Para el primer y segundo puesto de la promoción o quienes acrediten décimo o quinto superior, según la carrera. Ambos grupos rinden la misma evaluación.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"pucp","fecha":"2027-02-07","proceso":"Admisión 2027-1 · Arquitectura, segunda convocatoria","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/admision-arquitectura","inscripcion":{"abierta_al":"2026-12-29"},"nota":"La evaluación académica vale el 40 % y la de potencial, el 60 %. Ambas se rinden el mismo día.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"pucp","fecha":"2027-02-07","proceso":"Admisión 2027-1 · Especialidades Artísticas, evaluación académica","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/especialidades-artisticas-0","inscripcion":{"abierta_al":"2026-12-29"},"nota":"Los postulantes aptos pasan a la evaluación artística y de creación, programada del 15 al 19 de febrero.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"unas","fecha":"2027-02-07","proceso":"Admisión 2027 · Examen extraordinario por modalidades","fuente":"https://portalweb.unas.edu.pe/sites/default/files/CARTILLA%20DEL%20POSTULANTE%202027%20-%20UNAS.pdf","inscripcion":{},"nota":"Consulta los plazos de inscripción en la fuente oficial.","name":"UNAS","full":"Universidad Nacional Agraria de la Selva","city":"Leoncio Prado, Huánuco","zone":"Huánuco","publica":true,"historial":""},{"institucion":"uni","fecha":"2027-02-07","proceso":"CEPRE-UNI 2027-1 · Examen final de ingreso directo","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2026-12-21","fin":"2027-01-25"},"nota":"Para estudiantes del ciclo CEPRE-UNI 2027-1 que terminaron la secundaria.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"unjbg","fecha":"2027-02-07","proceso":"Admisión 2027-I · Examen extraordinario","fuente":"https://admision.unjbg.edu.pe/extraordinario","inscripcion":{"inicio":"2026-12-28","fin":"2027-01-23"},"nota":"El registro biométrico en Tacna va del 28 al 30 de enero.","name":"UNJBG","full":"Universidad Nacional Jorge Basadre Grohmann","city":"Tacna","zone":"Tacna","publica":true,"historial":"/historial/#unjbg"},{"institucion":"unprg","fecha":"2027-02-07","proceso":"Admisión 2027-I · Extraordinario para egresados de secundaria 2026","fuente":"https://admision.unprg.edu.pe/cronograma","inscripcion":{"inicio":"2027-01-09","fin":"2027-01-28"},"nota":"El plazo de pago va del 6 al 27 de enero. La postulación es virtual.","name":"UNPRG","full":"Universidad Nacional Pedro Ruiz Gallo","city":"Lambayeque","zone":"Lambayeque","publica":true,"historial":""},{"institucion":"unap","fecha":"2027-02-11","proceso":"Admisión 2027 · Segunda fase, modalidades especiales en filiales","fuente":"https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-filiales","inscripcion":{"inicio":"2027-01-04","fin":"2027-02-09"},"ubicacion":"Filiales de la UNAP · Loreto","nota":"La inscripción es presencial en cada filial. Para egresados de colegios de alto rendimiento (COAR), la fecha de examen está por confirmar.","name":"UNAP","full":"Universidad Nacional de la Amazonía Peruana","city":"Filiales de la UNAP · Loreto","zone":"Loreto","publica":true,"historial":"/unap/"},{"institucion":"unap","fecha":"2027-02-13","proceso":"Admisión 2027 · Segunda fase, examen general en filiales","fuente":"https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-filiales","inscripcion":{"inicio":"2027-01-04","fin":"2027-02-05"},"ubicacion":"Filiales de la UNAP · Loreto","nota":"Plazo para rezagados del 8 al 9 de febrero. Confirma el local con tu filial.","name":"UNAP","full":"Universidad Nacional de la Amazonía Peruana","city":"Filiales de la UNAP · Loreto","zone":"Loreto","publica":true,"historial":"/unap/"},{"institucion":"uni","fecha":"2027-02-13","proceso":"Admisión 2027-1 · Aptitud vocacional para Arquitectura o Urbanismo","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2026-12-21","fin":"2027-01-30"},"nota":"El plazo indicado corresponde a la modalidad ordinaria y a primeros puestos. Para otras modalidades, revisa el cronograma de la UNI.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"unasam","fecha":"2027-02-14","proceso":"Admisión 2027-I · Exámenes tipo II y III","fuente":"https://admision.unasam.edu.pe/","inscripcion":{"inicio":"2026-12-16","fin":"2027-02-04"},"nota":"El portal indica inscripción presencial para estas modalidades.","name":"UNASAM","full":"Universidad Nacional Santiago Antúnez de Mayolo","city":"Huaraz, Áncash","zone":"Áncash","publica":true,"historial":"/historial/#unasam"},{"institucion":"unheval","fecha":"2027-02-14","proceso":"Admisión 2027-II · Examen por modalidades","fuente":"https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361","inscripcion":{"inicio":"2027-01-04","fin":"2027-02-10"},"nota":"Los deportistas calificados tienen un cierre especial el 29 de enero.","name":"UNHEVAL","full":"Universidad Nacional Hermilio Valdizán","city":"Huánuco","zone":"Huánuco","publica":true,"historial":""},{"institucion":"unsa","fecha":"2027-02-14","proceso":"Admisión 2027, extraordinario · Evaluación previa","fuente":"https://admision.unsa.edu.pe/cronograma-de-admision-2027/","inscripcion":{"inicio":"2027-01-04","fin":"2027-01-27"},"nota":"Para postulantes del proceso extraordinario cuya carrera exige prueba vocacional. Consulta el horario y el local en tu carné.","name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"unitru","fecha":"2027-02-14","proceso":"Admisión 2027-II · Examen extraordinario","inscripcion":{"inicio":"2026-12-14","fin":"2027-02-06"},"nota":"Para las modalidades de premios de excelencia, discapacidad, deportistas y víctimas de la violencia.","fuente":"https://admisionunt.info/index.php/cronograma","name":"UNT","full":"Universidad Nacional de Trujillo","city":"Trujillo, La Libertad","zone":"La Libertad","publica":true,"historial":"/unt/"},{"institucion":"uni","fecha":"2027-02-15","proceso":"Admisión 2027-1 · Examen general, primera prueba de Aptitud Académica y Humanidades","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2026-12-21","fin":"2027-01-30"},"nota":"Plazo para modalidad ordinaria y primeros puestos. Inscripción extemporánea el 1 y 2 de febrero. Las dos pruebas siguientes son el 17 y 19 de febrero.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"uni","fecha":"2027-02-17","proceso":"Admisión 2027-1 · Examen general, segunda prueba de Matemática","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2026-12-21","fin":"2027-01-30"},"nota":"El plazo corresponde a la modalidad ordinaria y a primeros puestos. El 17 también hay un examen especial con su propio periodo de inscripción.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"uni","fecha":"2027-02-17","proceso":"Admisión 2027-1 · Examen especial de traslado externo, titulados y graduados","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2027-01-04","fin":"2027-01-30"},"nota":"Incluye a postulantes de universidades no licenciadas. Coincide con la prueba de Matemática del examen general.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"unitru","fecha":"2027-02-17","proceso":"Admisión 2027-II · Inicio de evaluaciones de traslados y segunda profesión","fuente":"https://admisionunt.info/index.php/cronograma","inscripcion":{"inicio":"2027-01-18","fin":"2027-01-30"},"nota":"Las evaluaciones van del 17 al 19 de febrero. Confirma qué día te corresponde con la UNT.","name":"UNT","full":"Universidad Nacional de Trujillo","city":"Trujillo, La Libertad","zone":"La Libertad","publica":true,"historial":"/unt/"},{"institucion":"uni","fecha":"2027-02-19","proceso":"Admisión 2027-1 · Examen general, tercera prueba de Física y Química","fuente":"https://admision.uni.edu.pe/admision-2027-1.html","inscripcion":{"inicio":"2026-12-21","fin":"2027-01-30"},"nota":"Última de las tres jornadas del examen general. El plazo indicado corresponde a la modalidad ordinaria y a primeros puestos.","name":"UNI","full":"Universidad Nacional de Ingeniería","city":"Lima","zone":"Lima","publica":true,"historial":"/uni/"},{"institucion":"pucp","fecha":"2027-02-21","proceso":"Admisión 2027-1 · Evaluación del Talento","fuente":"https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/evaluacion-del-talento-r-0","inscripcion":{"abierta_al":"2026-12-29"},"nota":"Para egresados de secundaria. La PUCP anunció los resultados para el 22 de febrero.","name":"PUCP","full":"Pontificia Universidad Católica del Perú","city":"Lima","zone":"Lima","publica":false,"historial":"/pucp/"},{"institucion":"unap","fecha":"2027-02-21","proceso":"Admisión 2027 · Segunda fase, modalidades especiales en Iquitos","fuente":"https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos","inscripcion":{"inicio":"2027-01-04","fin":"2027-02-15"},"nota":"Pueblos indígenas, Educación Física e Idiomas Extranjeros requieren solicitud hasta el 5 de febrero y evaluaciones previas antes de completar la inscripción.","name":"UNAP","full":"Universidad Nacional de la Amazonía Peruana","city":"Iquitos, Loreto","zone":"Loreto","publica":true,"historial":"/unap/"},{"institucion":"unsa","fecha":"2027-02-21","proceso":"Admisión 2027, extraordinario · Evaluación de aptitudes académicas","fuente":"https://admision.unsa.edu.pe/cronograma-de-admision-2027/","inscripcion":{"inicio":"2027-01-04","fin":"2027-01-27"},"nota":"Dirigido a quienes cumplen los requisitos de una modalidad extraordinaria, como primeros puestos o traslado externo. La asignación de vacantes figura para el 23 de febrero.","name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"untrm","fecha":"2027-02-21","proceso":"Admisión 2027-I · Examen extraordinario","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-01-25","fin":"2027-02-18"},"name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"unsaac","fecha":"2027-02-27","proceso":"CEPRU UNSAAC 2027 · Segundo parcial del ciclo intensivo","fuente":"https://cepru.unsaac.edu.pe/ciclo-intensivo/","inscripcion":{"inicio":"2026-11-09","fin":"2026-12-31"},"nota":"Solo para matriculados en el ciclo intensivo. Las vacantes de ingreso directo se asignan por orden de mérito.","name":"UNSAAC","full":"Universidad Nacional de San Antonio Abad del Cusco","city":"Cusco","zone":"Cusco","publica":true,"historial":"/unsaac/"},{"institucion":"unalm","fecha":"2027-02-28","proceso":"Admisión 2027-I · Ordinario y otras modalidades","inscripcion":{"fin":"2027-02-16"},"fuente":"https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/CuadroVacantes_2027_V28FEB_FINAL.pdf","etiqueta_fuente":"Ver cuadro de vacantes","cronograma":"https://cdn2.lamolina.edu.pe/lamolina-admision/website/2027/2027-I/ExamenesAdmision2027IDICFEB.png","nota":"El cuadro de febrero incluye 259 vacantes ordinarias, 26 de traslado externo y 10 para graduados o titulados. Revisa las plazas disponibles por carrera.","name":"UNALM","full":"Universidad Nacional Agraria La Molina","city":"Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"unas","fecha":"2027-02-28","proceso":"Admisión 2027 · Examen ordinario II","fuente":"https://portalweb.unas.edu.pe/sites/default/files/CARTILLA%20DEL%20POSTULANTE%202027%20-%20UNAS.pdf","inscripcion":{},"nota":"Consulta los plazos de inscripción en la fuente oficial.","name":"UNAS","full":"Universidad Nacional Agraria de la Selva","city":"Leoncio Prado, Huánuco","zone":"Huánuco","publica":true,"historial":""},{"institucion":"unasam","fecha":"2027-02-28","proceso":"Admisión 2027-I · Examen ordinario y Medicina Humana","fuente":"https://admision.unasam.edu.pe/","inscripcion":{"inicio":"2026-12-16","fin":"2027-02-17"},"nota":"Inscripción virtual o presencial.","name":"UNASAM","full":"Universidad Nacional Santiago Antúnez de Mayolo","city":"Huaraz, Áncash","zone":"Áncash","publica":true,"historial":"/historial/#unasam"},{"institucion":"unheval","fecha":"2027-02-28","proceso":"CEPREVAL 2027 · Segundo examen del ciclo C","fuente":"https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361","inscripcion":{"inicio":"2026-12-01","fin":"2026-12-30"},"nota":"El examen de aptitudes y actitudes se desarrolla el 1 de marzo.","name":"UNHEVAL","full":"Universidad Nacional Hermilio Valdizán","city":"Huánuco","zone":"Huánuco","publica":true,"historial":""},{"institucion":"uns","fecha":"2027-02-28","proceso":"Admisión 2027 · Fase II · Primer y segundo puesto","fuente":"https://es.scribd.com/document/1076840056/Prospecto-2027-Final","inscripcion":{"inicio":"2026-11-02","fin":"2027-02-24"},"nota":"Fecha del prospecto de la UNS (página 37, copia pública).","name":"UNS","full":"Universidad Nacional del Santa","city":"Santa, Áncash","zone":"Áncash","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-02-28","proceso":"CEPRE 2027-IB · Segundo examen","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","nota":"Para estudiantes del ciclo preuniversitario. La UNTRM programó las constancias de ingreso del 3 al 5 de marzo.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"unitru","fecha":"2027-03-06","proceso":"Admisión 2027-II · Ordinario, áreas A y C","inscripcion":{"inicio":"2026-12-14","fin":"2027-02-20"},"fuente":"https://admisionunt.info/index.php/cronograma","name":"UNT","full":"Universidad Nacional de Trujillo","city":"Trujillo, La Libertad","zone":"La Libertad","publica":true,"historial":"/unt/"},{"institucion":"unap","fecha":"2027-03-07","proceso":"Admisión 2027 · Segunda fase, examen general en Iquitos","fuente":"https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos","inscripcion":{"inicio":"2027-01-04","fin":"2027-02-24"},"nota":"Plazo para rezagados del 25 al 26 de febrero.","name":"UNAP","full":"Universidad Nacional de la Amazonía Peruana","city":"Iquitos, Loreto","zone":"Loreto","publica":true,"historial":"/unap/"},{"institucion":"undc","fecha":"2027-03-07","proceso":"Admisión 2027-I · Examen extraordinario","fuente":"https://admision.undc.edu.pe/","inscripcion":{"abierta_al":"2026-12-29","fin":"2027-03-04"},"name":"UNDC","full":"Universidad Nacional de Cañete","city":"Cañete, Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"unheval","fecha":"2027-03-07","proceso":"Admisión 2027 · Selección General II","fuente":"https://cdn.www.gob.pe/uploads/document/file/9747641/7971415-cronograma-del-proceso-de-admision-2027.pdf?v=1775511361","inscripcion":{"inicio":"2027-01-11","fin":"2027-02-24"},"nota":"En las secciones de la universidad, la inscripción comienza el 8 de febrero.","name":"UNHEVAL","full":"Universidad Nacional Hermilio Valdizán","city":"Huánuco","zone":"Huánuco","publica":true,"historial":""},{"institucion":"unia","fecha":"2027-03-07","proceso":"Admisión 2027-I · Extraordinario y ordinario descentralizado","fuente":"https://resoluciones.unia.edu.pe/archivo/resolucion-rectoral-n-273-2026-unia-r/ver","ubicacion":"Sedes descentralizadas de la UNIA","nota":"Inscripción desde el 4 de enero. Confirma el cierre con Admisión porque la resolución indica una fecha posterior al examen. El plazo extemporáneo figura del 1 al 3 de marzo.","name":"UNIA","full":"Universidad Nacional Intercultural de la Amazonía","city":"Sedes descentralizadas de la UNIA","zone":"Ucayali","publica":true,"historial":""},{"institucion":"uniq","fecha":"2027-03-07","proceso":"Admisión 2027-I · Examen extraordinario","fuente":"https://admi.uniq.edu.pe/?page_id=129","inscripcion":{"inicio":"2027-02-08","fin":"2027-03-04"},"nota":"Inscripción en la Dirección de Admisión de Quillabamba o en distritos con convenio vigente.","name":"UNIQ","full":"Universidad Nacional Intercultural de Quillabamba","city":"Quillabamba, Cusco","zone":"Cusco","publica":true,"historial":""},{"institucion":"unjbg","fecha":"2027-03-07","proceso":"Admisión 2027-I · Fase II","fuente":"https://admision.unjbg.edu.pe/fase2","inscripcion":{"inicio":"2027-01-25","fin":"2027-02-20"},"nota":"Examen simultáneo en Tacna, Jorge Basadre, Tarata y Candarave.","name":"UNJBG","full":"Universidad Nacional Jorge Basadre Grohmann","city":"Tacna","zone":"Tacna","publica":true,"historial":"/historial/#unjbg"},{"institucion":"unsa","fecha":"2027-03-07","proceso":"Admisión 2027, Ordinario II Fase · Evaluación previa de Arquitectura y Artes","fuente":"https://admision.unsa.edu.pe/cronograma-de-admision-2027/","inscripcion":{"inicio":"2027-02-01","fin":"2027-02-26"},"nota":"Prueba de perfil vocacional para Arquitectura, Artes Plásticas y Música. La evaluación de conocimientos es el 14 de marzo.","name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"unitru","fecha":"2027-03-07","proceso":"Admisión 2027-II · Ordinario, áreas B y D","inscripcion":{"inicio":"2026-12-14","fin":"2027-02-20"},"fuente":"https://admisionunt.info/index.php/cronograma","name":"UNT","full":"Universidad Nacional de Trujillo","city":"Trujillo, La Libertad","zone":"La Libertad","publica":true,"historial":"/unt/"},{"institucion":"untrm","fecha":"2027-03-07","proceso":"Admisión 2027-I · Examen ordinario, bloque 1","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-02-22","fin":"2027-03-06"},"name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"undc","fecha":"2027-03-14","proceso":"Admisión 2027-I · Examen ordinario","fuente":"https://admision.undc.edu.pe/","inscripcion":{"abierta_al":"2026-12-29","fin":"2027-03-11"},"name":"UNDC","full":"Universidad Nacional de Cañete","city":"Cañete, Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"uniq","fecha":"2027-03-14","proceso":"Admisión 2027-I · Examen ordinario","fuente":"https://admi.uniq.edu.pe/?page_id=129","inscripcion":{"inicio":"2027-02-15","fin":"2027-03-11"},"nota":"La UNIQ prevé sedes en el campus de Quillabamba y en distritos con convenio que cumplan los requisitos de su reglamento.","name":"UNIQ","full":"Universidad Nacional Intercultural de Quillabamba","city":"Quillabamba, Cusco","zone":"Cusco","publica":true,"historial":""},{"institucion":"unsa","fecha":"2027-03-14","proceso":"Admisión 2027, Ordinario II Fase · Evaluación de conocimientos","inscripcion":{"inicio":"2027-02-01","fin":"2027-02-26"},"nota":"El cronograma fija el 7 de marzo para la evaluación previa de Arquitectura y Artes.","fuente":"https://transparencia.unsa.edu.pe/bitstream/handle/123456789/1776/RCU-0024-2026.pdf?isAllowed=y&sequence=1","name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"untrm","fecha":"2027-03-14","proceso":"Admisión 2027-I · Examen ordinario, bloque 2","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-02-22","fin":"2027-03-13"},"name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"unsa","fecha":"2027-03-20","proceso":"Admisión 2027 · Examen ordinario de filiales, evaluación de conocimientos","ubicacion":"Mollendo, Camaná y El Pedregal · Arequipa","fuente":"https://admision.unsa.edu.pe/cronograma-de-admision-2027/","inscripcion":{"inicio":"2027-03-01","fin":"2027-03-16"},"name":"UNSA","full":"Universidad Nacional de San Agustín","city":"Mollendo, Camaná y El Pedregal · Arequipa","zone":"Arequipa","publica":true,"historial":"/unsa/"},{"institucion":"unaj","fecha":"2027-03-21","proceso":"Ingreso directo 2027-I · Segunda fase del CEPREUNAJ","fuente":"https://www.admision.unaj.edu.pe/cepreunaj?modality=50","inscripcion":{"inicio":"2026-12-01","fin":"2027-01-11","hora_cierre":"16:59"},"nota":"El portal de Admisión indica que la evaluación comienza a las 8:00 a. m.","name":"UNAJ","full":"Universidad Nacional de Juliaca","city":"San Román, Puno","zone":"Puno","publica":true,"historial":"/historial/#unaj"},{"institucion":"unia","fecha":"2027-03-21","proceso":"Admisión 2027-I · Examen ordinario central","fuente":"https://resoluciones.unia.edu.pe/archivo/resolucion-rectoral-n-273-2026-unia-r/ver","inscripcion":{"inicio":"2027-01-04","fin":"2027-03-15"},"nota":"La inscripción extemporánea está prevista del 16 al 18 de marzo.","name":"UNIA","full":"Universidad Nacional Intercultural de la Amazonía","city":"Coronel Portillo, Ucayali","zone":"Ucayali","publica":true,"historial":""},{"institucion":"uns","fecha":"2027-03-21","proceso":"Admisión 2027 · Fase II · Examen preferente","fuente":"https://es.scribd.com/document/1076840056/Prospecto-2027-Final","inscripcion":{"inicio":"2026-11-02","fin":"2027-03-17"},"nota":"Fecha del prospecto de la UNS (página 37, copia pública).","name":"UNS","full":"Universidad Nacional del Santa","city":"Santa, Áncash","zone":"Áncash","publica":true,"historial":""},{"institucion":"unab","fecha":"2027-03-24","proceso":"Admisión 2027-I · Examen extraordinario","inscripcion":{"inicio":"2027-01-19","fin":"2027-03-16"},"nota":"Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.","fuente":"https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html","etiqueta_fuente":"Ver fechas publicadas","name":"UNAB","full":"Universidad Nacional de Barranca","city":"Barranca, Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"uns","fecha":"2027-03-28","proceso":"Admisión 2027 · Fase II · Examen ordinario","fuente":"https://es.scribd.com/document/1076840056/Prospecto-2027-Final","inscripcion":{"inicio":"2026-11-02","fin":"2027-03-24"},"nota":"Fecha del prospecto de la UNS (página 37, copia pública).","name":"UNS","full":"Universidad Nacional del Santa","city":"Santa, Áncash","zone":"Áncash","publica":true,"historial":""},{"institucion":"unab","fecha":"2027-04-04","proceso":"Admisión 2027-I · Examen ordinario","inscripcion":{"inicio":"2027-01-19","fin":"2027-03-28"},"nota":"Fecha difundida por Fórmate. Confirma el cronograma con Admisión UNAB antes de pagar.","fuente":"https://mail.formate.pe/admision-unab-examen-universidad-barranca-11.html","etiqueta_fuente":"Ver fechas publicadas","name":"UNAB","full":"Universidad Nacional de Barranca","city":"Barranca, Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"une","fecha":"2027-05-28","proceso":"Admisión 2027 · La Cantuta, pruebas psicológica, de aptitud y de exonerados","fuente":"https://www.une.edu.pe/transparencia/informacion/resoluciones-varias/2026/Resolucion-3372-2026-R-UNE.pdf","inscripcion":{"inicio":"2027-02-01","fin":"2027-05-26"},"nota":"La prueba psicológica corresponde a Inicial y Primaria. Rinden aptitud los postulantes a Educación Artística, Educación Intercultural Bilingüe, Inglés y Educación Física.","name":"UNE","full":"Universidad Nacional de Educación Enrique Guzmán y Valle","city":"Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"une","fecha":"2027-05-30","proceso":"Admisión 2027 · La Cantuta, prueba general de pregrado","fuente":"https://www.une.edu.pe/transparencia/informacion/resoluciones-varias/2026/Resolucion-3372-2026-R-UNE.pdf","inscripcion":{"inicio":"2027-02-01","fin":"2027-05-26"},"nota":"La UNE programó la publicación de resultados para el 31 de mayo y la entrega de constancias del 14 al 30 de junio.","name":"UNE","full":"Universidad Nacional de Educación Enrique Guzmán y Valle","city":"Lima","zone":"Lima","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-05-30","proceso":"CEPRE 2027-II · Primer examen","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","nota":"Para estudiantes del ciclo preuniversitario que inicia el 5 de abril. Entrega de carnés del 24 al 27 de mayo.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-06-27","proceso":"Admisión 2027-II · Examen extraordinario","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-05-31","fin":"2027-06-24"},"nota":"Constancias de ingreso previstas para el 1 y 2 de julio.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-07-04","proceso":"CEPRE 2027-II · Examen final","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","nota":"Evaluación del centro preuniversitario. Las pruebas ordinarias se rinden el 11 y 18 de julio, según el bloque.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-07-11","proceso":"Admisión 2027-II · Examen ordinario, bloque 1","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-06-21","fin":"2027-07-10"},"nota":"La UNTRM programó la entrega de constancias del primer bloque del 14 al 16 de julio.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-07-18","proceso":"Admisión 2027-II · Examen ordinario, bloque 2","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-06-21","fin":"2027-07-17"},"nota":"La UNTRM programó la entrega de constancias del segundo bloque del 21 al 27 de julio.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-10-24","proceso":"CEPRE 2028-IA · Primer examen","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","nota":"Este ciclo comienza el 13 de septiembre de 2027. La entrega de carnés será del 18 al 21 de octubre.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-11-21","proceso":"Admisión para quinto de secundaria · Primer bloque","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-10-25","fin":"2027-11-20"},"name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-11-28","proceso":"Admisión para quinto de secundaria · Segundo bloque","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","inscripcion":{"inicio":"2027-10-25","fin":"2027-11-27"},"name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""},{"institucion":"untrm","fecha":"2027-12-12","proceso":"CEPRE 2028-IA · Examen final","fuente":"https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf","nota":"Corresponde al ciclo de ingreso 2028-IA que se dicta de septiembre a diciembre de 2027.","name":"UNTRM","full":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","city":"Chachapoyas, Amazonas","zone":"Amazonas","publica":true,"historial":""}],"tech":[{"nombre":"Instituto Argentina","fecha":"2027-03","proceso":"Examen de admisión 2027","nota":"La inscripción cuesta S/ 130. El instituto ofrece turnos diurno y nocturno y aún no detalla el día de la prueba.","fuente":"https://istpargentina.edu.pe/admision/","logo":"/logos/institutos/0337915.png","name":"Instituto Argentina","full":"Argentina","city":"Lima","zone":"Lima","institucion":"0337915","formacion":"Tecnológica"},{"nombre":"Instituto Público Chivay","fecha":"2027-03-22","proceso":"Examen de admisión 2027-II","nota":"El examen empieza a las 10:00 a. m. Hay 35 vacantes para Administración de Centros de Cómputo y otras 35 para Administración de Servicios de Hostelería y Restaurantes.","fuente":"https://www.iestpchivay.edu.pe/admision-matriculas/admision-2027.html","logo":"/logos/institutos/0891838.png","name":"Instituto Público Chivay","full":"Chivay","city":"Chivay, Caylloma, Arequipa","zone":"Arequipa","institucion":"0891838","formacion":"Tecnológica"},{"nombre":"Instituto Señor de la Divina Misericordia","fecha":"2027-03-31","proceso":"Admisión 2027-I · Arquitectura de Plataformas y Servicios de Tecnologías de la Información","nota":"El cronograma de esta carrera en Ocros fija el cierre de inscripciones para el 29 de marzo.","fuente":"https://www.isdm.edu.pe/admision.php","name":"Instituto Señor de la Divina Misericordia","full":"Señor De La Divina Misericordia","city":"Ocros, Áncash","zone":"Áncash","institucion":"1101641","formacion":"Tecnológica"},{"nombre":"Instituto Público Olmos","fecha":"2027-04","proceso":"Examen de admisión 2027","nota":"El examen será un domingo de abril. La convocatoria indica un costo de inscripción de S/ 200 y aún no precisa el día.","fuente":"https://istpolmos.edu.pe/admision/","name":"Instituto Público Olmos","full":"Olmos","city":"Olmos, Lambayeque","zone":"Lambayeque","institucion":"0669515","formacion":"Tecnológica"},{"nombre":"Instituto Arturo Sabroso Montoya","fecha":"2027-04","proceso":"Examen de admisión 2027","nota":"Inscripciones previstas entre enero y marzo. El instituto aún no precisa el día del examen.","fuente":"https://iestpasm.edu.pe/admision/","logo":"/logos/institutos/1065499.png","name":"Instituto Arturo Sabroso Montoya","full":"Arturo Sabroso Montoya","city":"La Victoria, Lima","zone":"Lima","institucion":"1065499","formacion":"Tecnológica"},{"nombre":"Instituto Tecnológico Público Huancavelica","fecha":"2027-04","proceso":"Examen de admisión 2027","nota":"El instituto anuncia el mes del examen para sus siete programas de estudio. Aún falta precisar el día.","fuente":"https://iestph.edu.pe/","etiqueta":"Ver anuncio del instituto","name":"Instituto Tecnológico Público Huancavelica","full":"Huancavelica","city":"Ascension, Huancavelica","zone":"Huancavelica","institucion":"0688051","formacion":"Tecnológica"},{"nombre":"Instituto Tecnológico Público Oyón","ubicacion":"Oyón, Lima","fecha":"2027-04","proceso":"Examen de admisión 2027","nota":"El instituto prevé el examen para la segunda o tercera semana de abril. Recibe inscripciones desde enero hasta el día de la prueba, por correo o en Urpay.","fuente":"https://portal.iestpoyon.edu.pe/servicios/proceso-de-admision-2027/","name":"Instituto Tecnológico Público Oyón","full":"Oyon","city":"Oyón, Lima","zone":"Lima","institucion":"1065218","formacion":"Tecnológica"},{"nombre":"Instituto Tecnológico Público Cajamarca","fecha":"2027-04-04","proceso":"Examen ordinario de admisión 2027","nota":"Inscripciones hasta el 2 de abril. El examen presencial empieza a las 8:00 a. m. Preséntate a las 7:30 a. m. con tu DNI y ficha de inscripción.","fuente":"https://iestpcajamarca.edu.pe/exaordinario","name":"Instituto Tecnológico Público Cajamarca","full":"Cajamarca","city":"Cajamarca","zone":"Cajamarca","institucion":"0606541","formacion":"Tecnológica"},{"nombre":"Instituto Héroes de Sierra Lumi","ubicacion":"Comas, Concepción, Junín","fecha":"2027-04-04","proceso":"Examen de admisión 2027","nota":"Inscripciones del 5 de febrero al 2 de abril. El instituto publica la lista de postulantes aptos el 2 de abril y los resultados el día del examen.","fuente":"https://iestphersil.edu.pe/admision-2025/","name":"Instituto Héroes de Sierra Lumi","full":"Heroes De Sierra Lumi","city":"Comas, Concepción, Junín","zone":"Junín","institucion":"1214147","formacion":"Tecnológica"},{"nombre":"Instituto Narciso Villanueva Manzo","fecha":"2027-04-04","proceso":"Examen ordinario de admisión 2027-I","nota":"El plazo para postular a Producción Agropecuaria o Explotación Minera en Conchucos vence el 3 de abril.","fuente":"https://iesnarcisovillanuevamanzo.edu.pe/","name":"Instituto Narciso Villanueva Manzo","full":"Narciso Villanueva Manzo","city":"Conchucos, Pallasca, Áncash","zone":"Áncash","institucion":"1042571","formacion":"Tecnológica"},{"nombre":"Instituto Señor de Chocán","fecha":"2027-04-06","proceso":"Examen ordinario de admisión 2027","nota":"El derecho de examen cuesta S/ 150 para Enfermería Técnica y S/ 100 para las otras cuatro carreras.","fuente":"https://iestpsrdechocan.edu.pe/admision.html","name":"Instituto Señor de Chocán","full":"Señor De Chocan","city":"Querecotillo, Sullana, Piura","zone":"Piura","institucion":"1180405","formacion":"Tecnológica"},{"nombre":"Instituto Carlos Cueto Fernandini","periodo":"Por confirmar","proceso":"Admisión 2027","nota":"El instituto ofrece nueve programas. Para acreditar la secundaria acepta el certificado de estudios o la constancia de logros de aprendizaje, en original y copia.","fuente":"https://carloscueto.edu.pe/wp/admision/","etiqueta":"Ver requisitos y modalidades","name":"Instituto Carlos Cueto Fernandini","full":"Carlos Cueto Fernandini","city":"Comas, Lima","zone":"Lima","institucion":"1065572","formacion":"Tecnológica"},{"nombre":"Centro de Formación en Turismo (CENFOTUR)","periodo":"Ingreso directo","proceso":"Admisión 2027-I · Gastronomía Peruana e Internacional","nota":"Matrícula hasta el 12 de marzo de 2027, sin examen. Las clases empiezan el 15 de marzo. La entrevista psicopedagógica posterior es obligatoria y no eliminatoria.","fuente":"https://aprendeturismo.cenfotur.edu.pe/FILES/9/page_cartilla_gpi_2027_1_compressed.pdf#page=7","etiqueta":"Ver fechas y requisitos (PDF)","name":"Centro de Formación en Turismo (CENFOTUR)","full":"Centro De Formacion En Turismo - Cenfotur","city":"Barranco, Lima","zone":"Lima","institucion":"1124601","formacion":"Tecnológica"},{"nombre":"IES Público Chancay","periodo":"Por confirmar","proceso":"Admisión 2027","nota":"La página oficial indica que el cronograma está pendiente de confirmación.","fuente":"https://iestpchancay.edu.pe/admision/2027.html","etiqueta":"Consultar admisión","name":"IES Público Chancay","full":"Chancay","city":"Chancay, Huaral, Lima","zone":"Lima","institucion":"1124957","formacion":"Tecnológica"},{"nombre":"Instituto Juan José Farfán Céspedes","periodo":"Agosto a diciembre","proceso":"Admisión 2027 por ingreso directo","nota":"El instituto anuncia la campaña hasta diciembre y exonera del examen a los postulantes de este proceso.","fuente":"https://www.iesjjfc.edu.pe/admision","name":"Instituto Juan José Farfán Céspedes","full":"Juan Jose Farfan Cespedes","city":"Sullana, Piura","zone":"Piura","institucion":"1180363","formacion":"Tecnológica"},{"nombre":"Instituto Fray Ángel J. Azagra Murillo","periodo":"Por confirmar","proceso":"Admisión 2027-I","nota":"La inscripción es presencial en Puerto Bermúdez. Lleva copia de tu DNI vigente, certificado de secundaria y comprobante de pago.","fuente":"https://fajam.edu.pe/admision/","etiqueta":"Consultar admisión","name":"Instituto Fray Ángel J. Azagra Murillo","full":"Fray Angel J. Azagra Murillo","city":"Puerto Bermudez, Oxapampa, Pasco","zone":"Pasco","institucion":"1160191","formacion":"Pedagógica"},{"nombre":"Instituto Tecnológico Público Abancay","periodo":"Por confirmar","proceso":"Admisión 2027 · Examen ordinario y exoneración","nota":"Hay 40 vacantes por programa. El portal menciona dos cierres para la inscripción ordinaria, el 28 y el 30 de marzo. Confirma el plazo con Secretaría General antes del día 28.","fuente":"https://iestpabancay.edu.pe/admision-2024/","etiqueta":"Ver vacantes y requisitos","name":"Instituto Tecnológico Público Abancay","full":"Abancay","city":"Abancay, Apurímac","zone":"Apurímac","institucion":"0753962","formacion":"Tecnológica"},{"nombre":"Instituto Público Paucar del Sarasara","periodo":"Por confirmar","proceso":"Admisión 2027 · Examen, exoneración e ingreso extraordinario","nota":"De las 55 vacantes, 47 se cubren por examen. Hay 26 para Desarrollo de Sistemas de Información y 21 para Enfermería Técnica en esta modalidad.","fuente":"https://iestpsarasara.edu.pe/admision-2025/","etiqueta":"Ver cuadro de vacantes","name":"Instituto Público Paucar del Sarasara","full":"Paucar Del Sarasara","city":"Pausa, Paucar Del Sara Sara, Ayacucho","zone":"Ayacucho","institucion":"1145002","formacion":"Tecnológica"},{"nombre":"Instituto Jorge Basadre Grohman","periodo":"Por confirmar","proceso":"Admisión 2027-I","nota":"El instituto recibe los expedientes en la oficina de Admisión. Si terminaste la secundaria en Educación Básica Alternativa, la UGEL debe visar tu certificado de estudios.","fuente":"https://iestpjorgebasadregrohman.edu.pe/admision/","etiqueta":"Ver modalidades y requisitos","name":"Instituto Jorge Basadre Grohman","full":"Jorge Basadre Grohman","city":"Tambopata, Madre De Dios","zone":"Madre De Dios","institucion":"1128156","formacion":"Tecnológica"},{"nombre":"Instituto Pedagógico Público de Picota","periodo":"Por confirmar","proceso":"Admisión 2027 · Educación Inicial y Educación Secundaria, especialidad Comunicación","nota":"El 31 de diciembre de 2026 termina la inscripción al centro de preparación. El instituto aún debe publicar las fechas del examen y las vacantes.","fuente":"https://pedagogicopicota.edu.pe/admision/","etiqueta":"Consultar admisión y preparación","name":"Instituto Pedagógico Público de Picota","full":"Picota","city":"Picota, San Martín","zone":"San Martín","institucion":"1096924","formacion":"Pedagógica"},{"nombre":"Instituto Francisco Vigo Caballero","periodo":"Fechas tentativas","proceso":"Admisión 2027-I · Examen ordinario y extraordinario","nota":"El instituto publicó un cronograma preliminar para Uchiza. Confirma las fechas antes de viajar.","plazos":["Para el examen ordinario del 4 de abril, se prevén inscripciones del 20 de enero al 31 de marzo.","Para primeros puestos y casos especiales, se prevén inscripciones del 15 de enero al 15 de marzo y evaluación el 21 de marzo."],"fuente":"https://iestpfranciscovigocaballero.edu.pe/admision-y-matricula/examen-de-admision","etiqueta":"Ver cronograma proyectado","name":"Instituto Francisco Vigo Caballero","full":"Francisco Vigo Caballero","city":"Uchiza, Tocache, San Martín","zone":"San Martín","institucion":"1081157","formacion":"Tecnológica"},{"nombre":"Instituto Pedagógico Público Huaraz","periodo":"Por confirmar","proceso":"Admisión 2027-I · Exoneración por el ciclo prepedagógico SEFOC","nota":"Se requiere un promedio mínimo de 14 y alcanzar una vacante por orden de mérito. La exoneración cubre solo la prueba escrita. La entrevista situacional sigue siendo obligatoria.","fuente":"https://iespphuaraz.edu.pe/sefoc/","etiqueta":"Ver condiciones del SEFOC","name":"Instituto Pedagógico Público Huaraz","full":"Huaraz","city":"Independencia, Huaraz, Áncash","zone":"Áncash","institucion":"0412189","formacion":"Pedagógica"},{"codigo":"senati","nombre":"SENATI","formacion":"Tecnológica","departamento":"Lima","ubicacion":"Independencia, Lima (sede central) y sedes en el país","periodo":"Según la sede","proceso":"Admisión a carreras técnicas","nota":"Independencia, Lima: la Escuela Superior anuncia inscripciones abiertas para 2027. El portal aún no indica el cierre. Chimbote, Áncash: cierre indicado para el 3 de febrero a las 8:00 p. m. El calendario de la sede no especifica el año.","plazos":["Independencia, Lima: la Escuela Superior anuncia inscripciones abiertas para 2027. El portal aún no indica el cierre.","Chimbote, Áncash: cierre indicado para el 3 de febrero a las 8:00 p. m. El calendario de la sede no especifica el año."],"fuente":"https://www.senati.edu.pe/admision","etiqueta":"Ver fechas por sede","postulacion":"https://admision.senati.edu.pe/","escuela":"https://escuelasuperior.senati.edu.pe/","name":"SENATI","city":"Independencia, Lima (sede central) y sedes en el país","zone":"Lima","institucion":"senati"}],"logos":{"pucp":"/logos/pucp.png","unab":"/logos/unab.png","unaj":"/logos/unaj.png","unalm":"/logos/unalm.png","unap":"/logos/unap.png","unapuno":"/logos/unapuno.png","unas":"/logos/unas.png","unasam":"/logos/unasam.png","undc":"/logos/undc.png","une":"/logos/une.png","unfv":"/logos/unfv.png","unheval":"/logos/unheval.png","uni":"/logos/uni.png","unia":"/logos/unia.png","unica":"/logos/unica.png","uniq":"/logos/uniq.png","unitru":"/logos/unitru.png","unjbg":"/logos/unjbg.png","unmsm":"/logos/unmsm.png","unp":"/logos/unp.png","unprg":"/logos/unprg.png","uns":"/logos/uns.png","unsa":"/logos/unsa.png","unsaac":"/logos/unsaac.png","untrm":"/logos/untrm.png","0337915":"/logos/institutos/0337915.png","1064971":"/logos/institutos/1064971.png","1065291":"/logos/institutos/1065291.png","0891838":"/logos/institutos/0891838.png","1065499":"/logos/institutos/1065499.png"},"ranges":[{"institucion":"unmsm","nombre":"San Marcos","proceso":"Admisión 2027-I · Escuelas de Lima","fuente":"https://admision.unmsm.edu.pe/Website20271/A/A.html","carreras":[{"nombre":"Medicina Humana","maximo":"1776.750","minimo":"1404.500","ingresantes":55,"fuente":"https://admision.unmsm.edu.pe/Website20271/A/011/results.html"},{"nombre":"Derecho","maximo":"1446.750","minimo":"1168.125","ingresantes":90,"fuente":"https://admision.unmsm.edu.pe/Website20271/A/022/results.html"},{"nombre":"Psicología","maximo":"1304.000","minimo":"1070.625","ingresantes":35,"fuente":"https://admision.unmsm.edu.pe/Website20271/A/181/results.html"},{"nombre":"Ingeniería de Sistemas","maximo":"1590.625","minimo":"1104.750","ingresantes":35,"fuente":"https://admision.unmsm.edu.pe/Website20271/A/201/results.html"},{"nombre":"Administración","maximo":"1473.500","minimo":"982.000","ingresantes":83,"fuente":"https://admision.unmsm.edu.pe/Website20271/A/091/results.html"},{"nombre":"Enfermería","maximo":"1337.125","minimo":"988.250","ingresantes":39,"fuente":"https://admision.unmsm.edu.pe/Website20271/A/013/results.html"}]},{"institucion":"unfv","nombre":"Federico Villarreal","proceso":"Admisión 2026 · Ordinario","fuente":"https://www.unfv.edu.pe/transparencia_estandar/Datos_Generales/Normas_Emitidas/Resoluciones/Consejo_Universitario/2026/Resolucion_R_Nro_6573_2026_CU_UNFV.pdf","carreras":[{"nombre":"Medicina","maximo":"500.00000000","minimo":"407.98245881","ingresantes":74},{"nombre":"Derecho","maximo":"428.48684410","minimo":"336.21711025","ingresantes":60},{"nombre":"Psicología","maximo":"409.24342205","minimo":"223.19079846","ingresantes":142},{"nombre":"Ingeniería de Sistemas","maximo":"500.00000000","minimo":"243.69518376","ingresantes":75},{"nombre":"Arquitectura","maximo":"500.00000000","minimo":"284.95614700","ingresantes":60},{"nombre":"Ingeniería Industrial","maximo":"489.74780735","minimo":"243.69518376","ingresantes":75}]},{"institucion":"uni","nombre":"UNI","proceso":"Ingreso Escolar 2027-1 · Lima y Callao","fuente":"https://puntajes.admision.uni.edu.pe/ien-2027-1-lima-callao.html?publicacion=ien-2027-1-lima-callao","carreras":[{"nombre":"Ingeniería Civil","maximo":"553.200","minimo":"501.400","ingresantes":6},{"nombre":"Ingeniería de Sistemas","maximo":"514.200","minimo":"471.500","ingresantes":5},{"nombre":"Ingeniería Industrial","maximo":"481.200","minimo":"409.500","ingresantes":5},{"nombre":"Ingeniería Mecatrónica","maximo":"558.000","minimo":"529.900","ingresantes":2},{"nombre":"Ingeniería de Software","maximo":"535.800","minimo":"467.400","ingresantes":3},{"nombre":"Ciencia de la Computación","maximo":"554.400","minimo":"554.400","ingresantes":1}]},{"institucion":"unsaac","nombre":"UNSAAC","proceso":"Admisión 2026-II · Ordinario","fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/index.html","carreras":[{"nombre":"Medicina Humana","maximo":"19.75","minimo":"19.25","ingresantes":13,"fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/205_1.html"},{"nombre":"Ingeniería Civil","maximo":"19.25","minimo":"18.50","ingresantes":19,"fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/108_1.html"},{"nombre":"Derecho","maximo":"19.00","minimo":"17.75","ingresantes":25,"fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/403_1.html"},{"nombre":"Psicología","maximo":"18.25","minimo":"15.20","ingresantes":18,"fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/409_1.html"},{"nombre":"Odontología","maximo":"18.60","minimo":"13.75","ingresantes":10,"fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/209_1.html"},{"nombre":"Ingeniería Informática y de Sistemas","maximo":"19.00","minimo":"15.20","ingresantes":25,"fuente":"https://resultados.unsaac.edu.pe/asset/ORD2026II/asset/112_1.html"}]},{"institucion":"unsa","nombre":"San Agustín de Arequipa","proceso":"Admisión 2027 · CPU Quintos, fase I","fuente":"https://www.unsa.edu.pe/wp-content/uploads/2022/11/reportes_ingresantes_cpuq2027R-PARA-IMAGENRR.pdf","carreras":[{"nombre":"Medicina","maximo":"92.28225800","minimo":"77.57172100","ingresantes":13},{"nombre":"Ingeniería Civil","maximo":"78.15030900","minimo":"68.58148600","ingresantes":13},{"nombre":"Derecho","maximo":"75.67569200","minimo":"61.79021500","ingresantes":24},{"nombre":"Psicología","maximo":"72.14458700","minimo":"56.13294600","ingresantes":24},{"nombre":"Ingeniería Industrial","maximo":"74.51194400","minimo":"62.67852400","ingresantes":21},{"nombre":"Ingeniería de Sistemas","maximo":"84.91755700","minimo":"73.64278600","ingresantes":12}]}],"revision":"2026-12-29","schools":[{"s":"UNATEFSIL","n":"Universidad Nacional Tecnológica de Frontera San Ignacio de Loyola","d":"Cajamarca","url":"https://unatefsil.edu.pe/"},{"s":"UNM","n":"Universidad Nacional de Música","d":"Lima","url":"https://www.unm.edu.pe/"},{"s":"UNDAR","n":"Universidad Nacional Daniel Alomía Robles","d":"Huánuco","url":"https://www.gob.pe/undar"},{"s":"UNCA","n":"Universidad Nacional Ciro Alegría","d":"La Libertad","url":"https://admision.unca.edu.pe/"},{"s":"UNPRG","n":"Universidad Nacional Pedro Ruiz Gallo","d":"Lambayeque","url":"https://admision.unprg.edu.pe/"},{"s":"UNICA","n":"Universidad Nacional San Luis Gonzaga","d":"Ica","url":"https://admision.unica.edu.pe/"},{"s":"UNFV","n":"Universidad Nacional Federico Villarreal","d":"Lima","url":"https://www.unfv.edu.pe/"},{"s":"UNAMBA","n":"Universidad Nacional Micaela Bastidas de Apurímac","d":"Apurímac","url":"https://admision.unamba.edu.pe/"},{"s":"UNJFSC","n":"Universidad Nacional José Faustino Sánchez Carrión","d":"Lima","url":"https://unjfsc.edu.pe/admision/"},{"s":"UNAC","n":"Universidad Nacional del Callao","d":"Callao","url":"https://admision.unac.edu.pe/"},{"s":"UNE","n":"Universidad Nacional de Educación Enrique Guzmán y Valle","d":"Lima","url":"https://www.une.edu.pe/admision/"},{"s":"UNTUMBES","n":"Universidad Nacional de Tumbes","d":"Tumbes","url":"https://untumbes.edu.pe/admision/index.php?l=7"},{"s":"UNAMAD","n":"Universidad Nacional Amazónica de Madre de Dios","d":"Madre de Dios","url":"https://admision.unamad.edu.pe/"},{"s":"UNAS","n":"Universidad Nacional Agraria de la Selva","d":"Huánuco","url":"https://admision.unas.edu.pe/"},{"s":"UNDAC","n":"Universidad Nacional Daniel Alcides Carrión","d":"Pasco","url":"https://undac.edu.pe/admision"},{"s":"UNHEVAL","n":"Universidad Nacional Hermilio Valdizán","d":"Huánuco","url":"https://www.unheval.edu.pe/portal/"},{"s":"UNH","n":"Universidad Nacional de Huancavelica","d":"Huancavelica","url":"https://admision.unh.edu.pe/"},{"s":"UNIQ","n":"Universidad Nacional Intercultural de Quillabamba","d":"Cusco","url":"https://admi.uniq.edu.pe/"},{"s":"UNP","n":"Universidad Nacional de Piura","d":"Piura","url":"https://transparencia.unp.edu.pe/admision/calendario"},{"s":"UNSAAC","n":"Universidad Nacional de San Antonio Abad del Cusco","d":"Cusco","url":"https://admision.unsaac.edu.pe/"},{"s":"UNSM","n":"Universidad Nacional de San Martín","d":"San Martín","url":"https://admision.unsm.edu.pe/"},{"s":"UNF","n":"Universidad Nacional de Frontera","d":"Piura","url":"https://www.gob.pe/unf"},{"s":"UNS","n":"Universidad Nacional del Santa","d":"Áncash","url":"https://registro.uns.edu.pe/WebAdmision/"},{"s":"UNCP","n":"Universidad Nacional del Centro del Perú","d":"Junín","url":"https://uncpadmision.edu.pe/"},{"s":"UNAT","n":"Universidad Nacional Autónoma de Tayacaja “Daniel Hernández Morillo”","d":"Huancavelica","url":"https://admision.unat.edu.pe/"},{"s":"UNAP","n":"Universidad Nacional de la Amazonía Peruana","d":"Loreto","url":"https://admision.unapiquitos.edu.pe/"},{"s":"UNASAM","n":"Universidad Nacional Santiago Antúnez de Mayolo","d":"Áncash","url":"https://admision.unasam.edu.pe/"},{"s":"UNACH","n":"Universidad Nacional Autónoma de Chota","d":"Cajamarca","url":"https://admision.unach.edu.pe/"},{"s":"UNU","n":"Universidad Nacional de Ucayali","d":"Ucayali","url":"https://www.unu.edu.pe/portal/index.php/resultado-proceso-admision"},{"s":"UNAAT","n":"Universidad Nacional Autónoma Altoandina de Tarma","d":"Junín","url":"https://www.gob.pe/48598-postular-a-la-universidad-nacional-autonoma-altoandina-de-tarma-unaat"},{"s":"UNIA","n":"Universidad Nacional Intercultural de la Amazonía","d":"Ucayali","url":"https://www.unia.edu.pe/"},{"s":"UNT","n":"Universidad Nacional de Trujillo","d":"La Libertad","url":"https://admisionunt.info/"},{"s":"UNDC","n":"Universidad Nacional de Cañete","d":"Lima","url":"https://admision.undc.edu.pe/"},{"s":"UNSA","n":"Universidad Nacional de San Agustín","d":"Arequipa","url":"https://transparencia.unsa.edu.pe/handle/123456789/38"},{"s":"UNAJ","n":"Universidad Nacional de Juliaca","d":"Puno","url":"https://admision.unaj.edu.pe/"},{"s":"UNIFSLB","n":"Universidad Nacional Intercultural Fabiola Salazar Leguía de Bagua","d":"Amazonas","url":"https://admision.unibagua.edu.pe/inscripcion"},{"s":"UNC","n":"Universidad Nacional de Cajamarca","d":"Cajamarca","url":"https://www.unc.edu.pe/"},{"s":"UNAAA","n":"Universidad Nacional Autónoma de Alto Amazonas","d":"Loreto","url":"https://unaaa.edu.pe/admision/"},{"s":"UNTELS","n":"Universidad Nacional Tecnológica de Lima Sur","d":"Lima","url":"https://www.untels.edu.pe/03admision.aspx"},{"s":"UNJBG","n":"Universidad Nacional Jorge Basadre Grohmann","d":"Tacna","url":"https://www.admision.unjbg.edu.pe/"},{"s":"UNSCH","n":"Universidad Nacional de San Cristóbal de Huamanga","d":"Ayacucho","url":"https://admision.unsch.edu.pe/"},{"s":"UNAB","n":"Universidad Nacional de Barranca","d":"Lima","url":"https://admision.unab.edu.pe/http/dashboard"},{"s":"UNMSM","n":"Universidad Nacional Mayor de San Marcos","d":"Lima","url":"https://admision.unmsm.edu.pe/portal/"},{"s":"UNISCJSA","n":"Universidad Nacional Intercultural de la Selva Central Juan Santos Atahualpa","d":"Junín","url":"https://uniscjsa.edu.pe/cronograma/"},{"s":"UNJ","n":"Universidad Nacional de Jaén","d":"Cajamarca","url":"https://unj.edu.pe/admision-unj/"},{"s":"UNAM","n":"Universidad Nacional de Moquegua","d":"Moquegua","url":"https://admision.unam.edu.pe/"},{"s":"UNA Puno","n":"Universidad Nacional del Altiplano","d":"Puno","url":"https://admision.unap.edu.pe/"},{"s":"UNI","n":"Universidad Nacional de Ingeniería","d":"Lima","url":"https://www.admision.uni.edu.pe/"},{"s":"UNAJMA","n":"Universidad Nacional José María Arguedas","d":"Apurímac","url":"https://admision.unajma.edu.pe/"},{"s":"UNTRM","n":"Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas","d":"Amazonas","url":"https://admision.untrm.edu.pe/"},{"s":"UNAH","n":"Universidad Nacional Autónoma de Huanta","d":"Ayacucho","url":"https://admision.unah.edu.pe/"},{"s":"UNALM","n":"Universidad Nacional Agraria La Molina","d":"Lima","url":"https://www.gob.pe/unalm"},{"s":"PUCP","n":"Pontificia Universidad Católica del Perú","d":"Lima","url":"https://admision.pucp.edu.pe/"}]}</script>
         <div class="shell front-page">
             <section class="guides-section" aria-labelledby="guides-title">
                 <div class="guides-heading">
@@ -2953,229 +2928,6 @@
                 </div>
             </section>
 
-            <section class="front-news" aria-labelledby="front-news-title">
-                <header class="front-news-heading">
-                    <h2 id="front-news-title">Próximos exámenes destacados</h2>
-                    <a href="/noticias/">Todas las noticias <span aria-hidden="true">↗</span></a>
-                </header>
-                <div id="front-feature">
-                    <div id="front-slides">
-                    <article class="front-slide" id="noticia-uni-admision-2027-1-costos-becas-y-examen" data-exam="2027-02-19" data-institucion="uni">
-                        <img class="front-photo" src="/imagenes/noticias/uni.webp" srcset="/imagenes/noticias/uni-640.webp 640w, /imagenes/noticias/uni.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket story-ticket--multiple">
-                            <span>Examen</span>
-                            <time datetime="2027-02-19"><strong>15, 17 y 19</strong><span>febrero 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/uni.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNI · Rímac, Lima</p><p>Admisión 2027-1 · Ordinario</p></div>
-                            </div>
-                            <h3><a href="/noticias/uni-admision-2027-1-costos-becas-y-examen/">Cuánto cuesta postular a la UNI y hasta cuándo puedes pedir una beca</a></h3>
-                            <p class="story-summary">La solicitud de beca vence el 15 de enero, 15 días antes del cierre ordinario. El examen general se divide en tres pruebas, el 15, 17 y 19 de febrero.</p>
-                            <a class="story-link" href="/noticias/uni-admision-2027-1-costos-becas-y-examen/" aria-label="Leer noticia de UNI"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-pucp-evaluacion-del-talento-febrero-2027" data-exam="2027-02-21" data-institucion="pucp" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/unac.webp" srcset="/imagenes/noticias/unac-640.webp 640w, /imagenes/noticias/unac.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-02-21"><strong>21</strong><span>febrero 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/pucp.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>PUCP · Lima</p><p>Admisión 2027-1 · Evaluación del Talento</p></div>
-                            </div>
-                            <h3><a href="/noticias/pucp-evaluacion-del-talento-febrero-2027/">Simulacro PUCP a mitad de precio para postulantes por Evaluación del Talento</a></h3>
-                            <p class="story-summary">Para acceder al descuento del 50 % en el simulacro del 31 de enero, completa la inscripción y el pago de la postulación hasta el día 15.</p>
-                            <a class="story-link" href="/noticias/pucp-evaluacion-del-talento-febrero-2027/" aria-label="Leer noticia de PUCP"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-unsaac-cepru-intensivo-2027-vacantes-y-matricula" data-exam="2027-02-27" data-institucion="unsaac" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/unsaac.webp" srcset="/imagenes/noticias/unsaac-640.webp 640w, /imagenes/noticias/unsaac.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket story-ticket--multiple">
-                            <span>Examen</span>
-                            <time datetime="2027-02-27"><strong>30 ene. y 27 feb.</strong><span> 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unsaac.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNSAAC · Cusco</p><p>CEPRU 2027 · Ciclo intensivo</p></div>
-                            </div>
-                            <h3><a href="/noticias/unsaac-cepru-intensivo-2027-vacantes-y-matricula/">La UNSAAC ofrece 173 vacantes de ingreso directo en el ciclo intensivo</a></h3>
-                            <p class="story-summary">La matrícula cierra el 31 de diciembre. Incluso quienes elijan clases virtuales deberán rendir los dos parciales en persona.</p>
-                            <a class="story-link" href="/noticias/unsaac-cepru-intensivo-2027-vacantes-y-matricula/" aria-label="Leer noticia de UNSAAC"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-agraria-la-molina-vacantes-ordinario-febrero-2027" data-exam="2027-02-28" data-institucion="unalm" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/uncp.webp" srcset="/imagenes/noticias/uncp-640.webp 640w, /imagenes/noticias/uncp.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-02-28"><strong>28</strong><span>febrero 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unalm.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNALM · La Molina, Lima</p><p>Admisión 2027-I · Concurso ordinario</p></div>
-                            </div>
-                            <h3><a href="/noticias/agraria-la-molina-vacantes-ordinario-febrero-2027/">La Agraria La Molina ofrece 259 vacantes por examen ordinario</a></h3>
-                            <p class="story-summary">Agronomía tiene 41 plazas ordinarias y Zootecnia, 33. La inscripción cierra el 16 de febrero y el examen se rinde el domingo 28.</p>
-                            <a class="story-link" href="/noticias/agraria-la-molina-vacantes-ordinario-febrero-2027/" aria-label="Leer noticia de UNALM"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-unsa-ordinario-segunda-fase-marzo-2027" data-exam="2027-03-14" data-institucion="unsa" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/unitru.webp" srcset="/imagenes/noticias/unitru-640.webp 640w, /imagenes/noticias/unitru.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-03-14"><strong>14</strong><span>marzo 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unsa.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNSA · Arequipa</p><p>Admisión 2027 · Ordinario II Fase</p></div>
-                            </div>
-                            <h3><a href="/noticias/unsa-ordinario-segunda-fase-marzo-2027/">La UNSA toma su examen ordinario el 14 de marzo y el de filiales el 20</a></h3>
-                            <p class="story-summary">En Arequipa, quienes postulan a Arquitectura o Artes rinden también una evaluación previa el 7 de marzo. Las inscripciones de la segunda fase empiezan en febrero.</p>
-                            <a class="story-link" href="/noticias/unsa-ordinario-segunda-fase-marzo-2027/" aria-label="Leer noticia de UNSA"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-unjbg-fase-1-tacna-enero-2027" data-exam="2027-01-17" data-institucion="unjbg" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/unac.webp" srcset="/imagenes/noticias/unac-640.webp 640w, /imagenes/noticias/unac.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-01-17"><strong>17</strong><span>enero 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unjbg.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNJBG · Tacna</p><p>Admisión 2027-I · Fase I</p></div>
-                            </div>
-                            <h3><a href="/noticias/unjbg-fase-1-tacna-enero-2027/">La UNJBG cierra el 2 de enero el registro para su examen de Fase I</a></h3>
-                            <p class="story-summary">La Jorge Basadre evaluará a egresados de 2025 y 2026 el domingo 17 de enero. Tacna y Puno tienen fechas distintas para el registro biométrico.</p>
-                            <a class="story-link" href="/noticias/unjbg-fase-1-tacna-enero-2027/" aria-label="Leer noticia de UNJBG"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-unprg-extraordinario-egresados-2026-febrero-2027" data-exam="2027-02-07" data-institucion="unprg" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/unitru.webp" srcset="/imagenes/noticias/unitru-640.webp 640w, /imagenes/noticias/unitru.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-02-07"><strong>7</strong><span>febrero 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unprg.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNPRG · Lambayeque</p><p>Admisión 2027-I · Extraordinario para egresados de 2026</p></div>
-                            </div>
-                            <h3><a href="/noticias/unprg-extraordinario-egresados-2026-febrero-2027/">La UNPRG fija examen en febrero para quienes terminaron el colegio en 2026</a></h3>
-                            <p class="story-summary">La Pedro Ruiz Gallo evaluará a los egresados de secundaria de 2026 el 7 de febrero. El pago vence un día antes que el registro virtual.</p>
-                            <a class="story-link" href="/noticias/unprg-extraordinario-egresados-2026-febrero-2027/" aria-label="Leer noticia de UNPRG"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-unasam-examen-ordinario-medicina-febrero-2027" data-exam="2027-02-28" data-institucion="unasam" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/uncp.webp" srcset="/imagenes/noticias/uncp-640.webp 640w, /imagenes/noticias/uncp.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-02-28"><strong>28</strong><span>febrero 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unasam.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNASAM · Huaraz, Áncash</p><p>Admisión 2027-I · Ordinario y Medicina</p></div>
-                            </div>
-                            <h3><a href="/noticias/unasam-examen-ordinario-medicina-febrero-2027/">La UNASAM ofrece 26 carreras y permite elegir una sola opción</a></h3>
-                            <p class="story-summary">Medicina Humana vuelve a la convocatoria de Huaraz. El registro para el ordinario cierra el 17 de febrero y el examen se rinde el domingo 28.</p>
-                            <a class="story-link" href="/noticias/unasam-examen-ordinario-medicina-febrero-2027/" aria-label="Leer noticia de UNASAM"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    <article class="front-slide" id="noticia-unt-admision-ordinaria-2027-ii" data-exam="2027-03-07" data-institucion="unitru" hidden>
-                        <img class="front-photo" src="/imagenes/noticias/unitru.webp" srcset="/imagenes/noticias/unitru-640.webp 640w, /imagenes/noticias/unitru.webp 1440w" sizes="(max-width: 700px) 94vw, (max-width: 1240px) 92vw, 1144px" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <div class="story-ticket">
-                            <span>Examen</span>
-                            <time datetime="2027-03-07"><strong>6–7</strong><span>marzo 2027</span></time>
-                        </div>
-                        <div class="front-story">
-                            <div class="front-story-meta">
-                                <span class="institution-logo"><img src="/logos/unitru.png" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
-                                <div><p>UNT · La Libertad</p><p>Ordinario 2027-II</p></div>
-                            </div>
-                            <h3><a href="/noticias/unt-admision-ordinaria-2027-ii/">Examen ordinario de la UNT 2027-II por áreas y fechas de inscripción</a></h3>
-                            <p class="story-summary">La UNT recibe inscripciones para el ordinario hasta el 20 de febrero. Las áreas A y C rinden el 6 de marzo y las áreas B y D, el 7.</p>
-                            <a class="story-link" href="/noticias/unt-admision-ordinaria-2027-ii/" aria-label="Leer noticia de UNT"><span>Leer noticia</span><span aria-hidden="true">→</span></a>
-                        </div>
-                    </article>
-                    </div>
-                    <div class="front-navigation">
-                        <ul class="edition-list" id="front-edition" aria-label="Universidades destacadas">
-                    <li>
-                        <a class="edition-link" href="/noticias/uni-admision-2027-1-costos-becas-y-examen/" data-story-select="noticia-uni-admision-2027-1-costos-becas-y-examen">
-                            <img src="/imagenes/noticias/uni-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNI</b><time datetime="2027-02-19">15, 17 y 19 feb.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/pucp-evaluacion-del-talento-febrero-2027/" data-story-select="noticia-pucp-evaluacion-del-talento-febrero-2027">
-                            <img src="/imagenes/noticias/unac-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>PUCP</b><time datetime="2027-02-21">21 feb.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/unsaac-cepru-intensivo-2027-vacantes-y-matricula/" data-story-select="noticia-unsaac-cepru-intensivo-2027-vacantes-y-matricula">
-                            <img src="/imagenes/noticias/unsaac-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNSAAC</b><time datetime="2027-02-27">30 ene. y 27 feb.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/agraria-la-molina-vacantes-ordinario-febrero-2027/" data-story-select="noticia-agraria-la-molina-vacantes-ordinario-febrero-2027">
-                            <img src="/imagenes/noticias/uncp-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNALM</b><time datetime="2027-02-28">28 feb.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/unsa-ordinario-segunda-fase-marzo-2027/" data-story-select="noticia-unsa-ordinario-segunda-fase-marzo-2027">
-                            <img src="/imagenes/noticias/unitru-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNSA</b><time datetime="2027-03-14">14 mar.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/unjbg-fase-1-tacna-enero-2027/" data-story-select="noticia-unjbg-fase-1-tacna-enero-2027">
-                            <img src="/imagenes/noticias/unac-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNJBG</b><time datetime="2027-01-17">17 ene.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/unprg-extraordinario-egresados-2026-febrero-2027/" data-story-select="noticia-unprg-extraordinario-egresados-2026-febrero-2027">
-                            <img src="/imagenes/noticias/unitru-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNPRG</b><time datetime="2027-02-07">7 feb.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/unasam-examen-ordinario-medicina-febrero-2027/" data-story-select="noticia-unasam-examen-ordinario-medicina-febrero-2027">
-                            <img src="/imagenes/noticias/uncp-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNASAM</b><time datetime="2027-02-28">28 feb.</time></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="edition-link" href="/noticias/unt-admision-ordinaria-2027-ii/" data-story-select="noticia-unt-admision-ordinaria-2027-ii">
-                            <img src="/imagenes/noticias/unitru-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-                            <span class="edition-label"><b>UNT</b><time datetime="2027-03-07">6–7 mar.</time></span>
-                        </a>
-                    </li>
-                        </ul>
-                        <div class="front-controls" id="front-controls" aria-label="Controles de noticias destacadas" role="group" hidden>
-                            <button type="button" id="front-prev" aria-label="Noticia anterior"><span aria-hidden="true">←</span></button>
-                            <span id="front-position" class="front-position"></span>
-                            <button type="button" id="front-next" aria-label="Noticia siguiente"><span aria-hidden="true">→</span></button>
-                            <button type="button" id="front-toggle" class="front-toggle"><span aria-hidden="true"></span><span>Pausar rotación</span></button>
-                        </div>
-                    </div>
-                    <p class="sr-only" id="front-announcement" role="status"></p>
-                </div>
-                <div class="front-empty" id="front-empty" hidden>
-                    <p>Consulta las fechas más recientes en el calendario de convocatorias.</p>
-                    <a href="#calendario">Ver calendario <span aria-hidden="true">↓</span></a>
-                </div>
-            </section>
         </div>
 
         <div class="shell highlight-grid">
@@ -4081,6 +3833,7 @@
                 </div>
             </li>
                 </ul>
+                <button type="button" id="directory-more" aria-controls="directory-list" hidden>Ver más universidades</button>
             </div>
         </section>
     </main>
