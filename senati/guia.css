@@ -1,0 +1,50 @@
+.sen-guia { max-width:1080px; margin:auto; color:var(--body); line-height:1.55 }
+.sen-guia [hidden] { display:none !important }
+.sen-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(300px, 34%); gap:clamp(24px,4vw,56px); margin:32px 0 }
+.sen-layout section { scroll-margin-top:94px }
+.sen-layout section + section { margin-top:30px }
+.sen-layout h2 { font-size:clamp(1.5rem,3vw,2rem) }
+.sen-layout aside h2 { font-size:1.42rem }
+.sen-layout h3 { margin-top:18px; font-size:1.08rem }
+.sen-layout p { margin:12px 0 }
+.sen-layout a, .sen-fuente a { color:var(--navy-soft); text-decoration:underline; text-underline-offset:3px }
+.sen-layout a:hover, .sen-fuente a:hover { color:var(--red-dark) }
+.sen-filtros { display:grid; grid-template-columns:minmax(0, 1fr) 8rem; gap:12px }
+.sen-layout label { display:block; font-size:.91rem; font-weight:650; color:var(--navy); min-width:0 }
+.sen-layout input, .sen-layout select {
+    display:block; margin-top:5px; border-radius:8px; border:1px solid var(--border-strong); height:46px;
+    width:100%; padding:0 10px; background:white; color:var(--ink); font:400 1rem var(--sans, sans-serif);
+}
+.sen-contador { display:flex; align-items:center; gap:10px; justify-content:space-between; min-height:44px; font-size:.88rem; color:var(--muted) }
+.sen-contador button { border:none; background:none; font:inherit; font-weight:600; color:var(--red-dark); cursor:pointer; min-height:42px }
+.sen-area { border-top:1px solid var(--line) }
+.sen-area:last-child { border-bottom:1px solid var(--line) }
+.sen-area summary { cursor:pointer; padding:14px 0; color:var(--ink); font-weight:650 }
+.sen-area summary::marker { color:var(--red) }
+.sen-area summary span { float:right; font-weight:500; color:var(--muted); font-variant-numeric:tabular-nums }
+.sen-area ul { margin:0 0 12px; padding:0; list-style:none }
+.sen-area li { display:flex; justify-content:space-between; gap:14px; align-items:baseline; padding:9px 14px; background:white; border-bottom:1px solid var(--paper) }
+.sen-area li span, .sen-fuente { font-size:.86rem; color:var(--muted) }
+.sen-area li span { flex:none }
+#inscripcion { background:var(--pale-gold); border-top:4px solid var(--gold); border-radius:var(--radius-md); padding:22px }
+#inscripcion ol { margin:16px 0; padding-left:1.3rem }
+#inscripcion li { padding:0 0 8px 4px }
+#inscripcion li::marker { color:var(--red-dark); font-weight:700 }
+#inscripcion a { display:block; text-align:center; font-weight:600 }
+#inscripcion .sen-postular { padding:12px; margin-bottom:14px; background:var(--navy); border-radius:8px; color:white; text-decoration:none }
+#inscripcion .sen-postular:hover { background:var(--navy-soft) }
+#lista-sedes { margin:14px 0 }
+#lista-sedes div { display:grid; grid-template-columns:28% 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--line) }
+#lista-sedes dt { font-weight:600; color:var(--navy) }
+#lista-sedes dd { margin:0 }
+@media(max-width:780px) {
+    .sen-layout { grid-template-columns:100%; margin:22px 0 }
+    .sen-guia .month-cover { padding:20px }
+    .sen-guia .month-cover a { padding:7px 10px }
+}
+@media(max-width:520px) {
+    .sen-guia .month-cover h1 { font-size:clamp(1.65rem,7.1vw,2rem); text-wrap:balance }
+    .sen-filtros { grid-template-columns:1fr }
+    .sen-area li { display:grid; gap:2px }
+    #lista-sedes div { grid-template-columns:100%; gap:2px }
+}

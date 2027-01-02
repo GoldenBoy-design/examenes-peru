@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-29",
+  "revision": "2027-01-01",
   "eventos": [
     {
       "institucion": "uncp",
@@ -382,6 +382,50 @@
     },
     {
       "institucion": "unap",
+      "fecha": "2027-02-09",
+      "proceso": "Admisión 2027 · Segunda fase, evaluación de lengua materna y cosmovisión para pueblos indígenas",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-05"
+      },
+      "nota": "El plazo corresponde a la solicitud para esta modalidad. Los postulantes aptos se inscriben en línea del 9 al 15 de febrero."
+    },
+    {
+      "institucion": "unap",
+      "fecha": "2027-02-09",
+      "proceso": "Admisión 2027 · Segunda fase, evaluación médica para Educación Física",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-05"
+      },
+      "nota": "El plazo corresponde a la solicitud para la especialidad. La prueba de aptitud física se realiza el 11 de febrero."
+    },
+    {
+      "institucion": "unap",
+      "fecha": "2027-02-09",
+      "proceso": "Admisión 2027 · Segunda fase, evaluación de aptitud oral para Idiomas Extranjeros",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-05"
+      },
+      "nota": "El plazo corresponde a la solicitud para la especialidad. Tras la prueba de expresión oral (speaking), los postulantes aptos se inscriben en línea del 9 al 15 de febrero."
+    },
+    {
+      "institucion": "unap",
+      "fecha": "2027-02-11",
+      "proceso": "Admisión 2027 · Segunda fase, prueba de aptitud física para Educación Física en Iquitos",
+      "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-iquitos",
+      "inscripcion": {
+        "inicio": "2027-01-04",
+        "fin": "2027-02-05"
+      },
+      "nota": "El plazo corresponde a la solicitud para la especialidad. La evaluación médica es el 9 de febrero. Los postulantes aptos se inscriben en línea del 12 al 15 de febrero."
+    },
+    {
+      "institucion": "unap",
       "fecha": "2027-02-11",
       "proceso": "Admisión 2027 · Segunda fase, modalidades especiales en filiales",
       "fuente": "https://admision.unapiquitos.edu.pe/procesos/admision-2027-ii-filiales",
@@ -442,7 +486,7 @@
       "proceso": "Admisión 2027-1 · Evaluación del Talento",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/evaluacion-del-talento-r-0",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "Para egresados de secundaria. La PUCP anunció los resultados para el 22 de febrero."
     },
@@ -466,7 +510,8 @@
         "inicio": "2026-12-14",
         "fin": "2027-02-20"
       },
-      "fuente": "https://admisionunt.info/index.php/cronograma"
+      "fuente": "https://admisionunt.info/index.php/cronograma",
+      "nota": "Quienes no ingresen por la modalidad de premios de excelencia pueden inscribirse al ordinario del 15 al 20 de febrero de 2027."
     },
     {
       "institucion": "unap",
@@ -487,7 +532,8 @@
         "inicio": "2026-12-14",
         "fin": "2027-02-20"
       },
-      "fuente": "https://admisionunt.info/index.php/cronograma"
+      "fuente": "https://admisionunt.info/index.php/cronograma",
+      "nota": "Quienes no ingresen por la modalidad de premios de excelencia pueden inscribirse al ordinario del 15 al 20 de febrero de 2027."
     },
     {
       "institucion": "untrm",
@@ -637,11 +683,35 @@
       "fecha": "2027-01-17",
       "proceso": "Admisión 2027-I · Fase I",
       "fuente": "https://www.admision.unjbg.edu.pe/fase1",
+      "cronograma": "https://admision.unjbg.edu.pe/reglamento-2027-1.pdf#page=60",
       "inscripcion": {
         "inicio": "2026-11-30",
-        "fin": "2027-01-02"
+        "fin": "2027-01-02",
+        "fin_extemporaneo": "2027-01-05"
       },
-      "nota": "Para egresados de secundaria de 2025 y 2026. Requiere registro biométrico."
+      "nota": "Para egresados de secundaria de 2025 y 2026. Inscripción extemporánea del 3 al 5 de enero. Registro biométrico del 7 al 9 de enero en Tacna y del 9 al 10 en Puno."
+    },
+    {
+      "institucion": "unajma",
+      "fecha": "2027-01-31",
+      "proceso": "CEPRE UNAJMA 2027 · Primer examen del ciclo intensivo",
+      "fuente": "https://unajma2.unajma.edu.pe/paginas/cepre-unajma",
+      "inscripcion": {
+        "inicio": "2026-12-01",
+        "fin": "2026-12-23"
+      },
+      "nota": "El plazo corresponde a la inscripción al ciclo intensivo de ingreso directo. Las clases empiezan el 4 de enero."
+    },
+    {
+      "institucion": "unajma",
+      "fecha": "2027-02-28",
+      "proceso": "CEPRE UNAJMA 2027 · Segundo examen del ciclo intensivo",
+      "fuente": "https://unajma2.unajma.edu.pe/paginas/cepre-unajma",
+      "inscripcion": {
+        "inicio": "2026-12-01",
+        "fin": "2026-12-23"
+      },
+      "nota": "Para estudiantes del ciclo intensivo de ingreso directo. La inscripción corresponde al ciclo completo."
     },
     {
       "institucion": "unheval",
@@ -659,11 +729,13 @@
       "fecha": "2027-02-07",
       "proceso": "Admisión 2027-I · Examen extraordinario",
       "fuente": "https://admision.unjbg.edu.pe/extraordinario",
+      "cronograma": "https://admision.unjbg.edu.pe/reglamento-2027-1.pdf#page=60",
       "inscripcion": {
         "inicio": "2026-12-28",
-        "fin": "2027-01-23"
+        "fin": "2027-01-23",
+        "fin_extemporaneo": "2027-01-25"
       },
-      "nota": "El registro biométrico en Tacna va del 28 al 30 de enero."
+      "nota": "Inscripción extemporánea el 24 y 25 de enero. El registro biométrico en Tacna va del 28 al 30 de enero."
     },
     {
       "institucion": "unprg",
@@ -736,11 +808,13 @@
       "fecha": "2027-03-07",
       "proceso": "Admisión 2027-I · Fase II",
       "fuente": "https://admision.unjbg.edu.pe/fase2",
+      "cronograma": "https://admision.unjbg.edu.pe/reglamento-2027-1.pdf#page=60",
       "inscripcion": {
         "inicio": "2027-01-25",
-        "fin": "2027-02-20"
+        "fin": "2027-02-20",
+        "fin_extemporaneo": "2027-02-23"
       },
-      "nota": "Examen simultáneo en Tacna, Jorge Basadre, Tarata y Candarave."
+      "nota": "Inscripción extemporánea del 21 al 23 de febrero. El plazo adicional del 1 y 2 de marzo es exclusivo para estudiantes del ciclo III del CEPU. Examen simultáneo en Tacna, Jorge Basadre, Tarata y Candarave."
     },
     {
       "institucion": "uns",
@@ -839,7 +913,7 @@
       "proceso": "Admisión 2027-1 · Inicio de evaluaciones de Traslado Externo",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/traslado-externo",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "Estudios Generales evalúa del 25 al 29 de enero. Las demás unidades tienen plazo hasta el 5 de febrero. Consulta tu turno en el manual del postulante."
     },
@@ -860,7 +934,7 @@
       "proceso": "Admisión 2027-1 · Ingreso Adulto, prueba presencial",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/ingreso-adulto",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "Para egresados de secundaria de 25 años a más que postulan a Estudios Generales Letras. La entrevista virtual será el 6 de febrero."
     },
@@ -881,7 +955,7 @@
       "proceso": "Admisión 2027-1 · Rendimiento Superior para egresados",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/admision-por-rendimiento-superior",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "Para egresados de 2024, 2025 o 2026. Verifica si tu colegio figura en la lista de la PUCP y qué nivel de rendimiento debes acreditar."
     },
@@ -891,7 +965,7 @@
       "proceso": "Admisión 2027-1 · Alto Desempeño y Primeros Puestos",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/alto-desempeno-y-primeros-puestos",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "Para el primer y segundo puesto de la promoción o quienes acrediten décimo o quinto superior, según la carrera. Ambos grupos rinden la misma evaluación."
     },
@@ -901,7 +975,7 @@
       "proceso": "Admisión 2027-1 · Arquitectura, segunda convocatoria",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/admision-arquitectura",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "La evaluación académica vale el 40 % y la de potencial, el 60 %. Ambas se rinden el mismo día."
     },
@@ -911,7 +985,7 @@
       "proceso": "Admisión 2027-1 · Especialidades Artísticas, evaluación académica",
       "fuente": "https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/especialidades-artisticas-0",
       "inscripcion": {
-        "abierta_al": "2026-12-29"
+        "abierta_al": "2027-01-01"
       },
       "nota": "Los postulantes aptos pasan a la evaluación artística y de creación, programada del 15 al 19 de febrero."
     },
@@ -1114,6 +1188,101 @@
       "proceso": "CEPRE 2028-IA · Examen final",
       "fuente": "https://untrm.edu.pe/calendario-academico-untrm/calaendario-2027.pdf",
       "nota": "Corresponde al ciclo de ingreso 2028-IA que se dicta de septiembre a diciembre de 2027."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-01-17",
+      "proceso": "CEPREPUCP · Ciclo no escolar de verano · Práctica calificada 1",
+      "fuente": "https://ceprepucp.pucp.edu.pe/servicios-general/ciclo-no-escolar-de-verano",
+      "inscripcion": {
+        "inicio": "2026-11-26",
+        "fin": "2026-12-21"
+      },
+      "nota": "Evaluación presencial en el campus para alumnos del ciclo. Para el ingreso directo se cuentan las dos mejores prácticas, con un peso del 30 % cada una. El plazo de pago terminó el 22 de diciembre de 2026."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-01-24",
+      "proceso": "CEPREPUCP · Ciclo no escolar de verano · Práctica calificada 2",
+      "fuente": "https://ceprepucp.pucp.edu.pe/servicios-general/ciclo-no-escolar-de-verano",
+      "inscripcion": {
+        "inicio": "2026-11-26",
+        "fin": "2026-12-21"
+      },
+      "nota": "Evaluación presencial en el campus para alumnos del ciclo. Para el ingreso directo se cuentan las dos mejores prácticas, con un peso del 30 % cada una. El plazo de pago terminó el 22 de diciembre de 2026."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-01-31",
+      "proceso": "CEPREPUCP · Ciclo no escolar de verano · Práctica calificada 3",
+      "fuente": "https://ceprepucp.pucp.edu.pe/servicios-general/ciclo-no-escolar-de-verano",
+      "inscripcion": {
+        "inicio": "2026-11-26",
+        "fin": "2026-12-21"
+      },
+      "nota": "Evaluación presencial en el campus para alumnos del ciclo. Para el ingreso directo se cuentan las dos mejores prácticas, con un peso del 30 % cada una. El plazo de pago terminó el 22 de diciembre de 2026."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-14",
+      "proceso": "CEPREPUCP · Ciclo no escolar de verano · Examen 1 de ingreso directo",
+      "fuente": "https://ceprepucp.pucp.edu.pe/servicios-general/ciclo-no-escolar-de-verano",
+      "inscripcion": {
+        "inicio": "2026-11-26",
+        "fin": "2026-12-21"
+      },
+      "nota": "Examen presencial obligatorio para alumnos del ciclo. Vale el 40 % de la nota. Los resultados del ingreso directo se publican ese día. El plazo de pago terminó el 22 de diciembre de 2026."
+    },
+    {
+      "institucion": "unm",
+      "fecha": "2027-02-13",
+      "proceso": "Admisión de pregrado 2027 · Especialidad",
+      "inscripcion": {
+        "inicio": "2027-01-25",
+        "fin": "2027-02-05"
+      },
+      "fuente": "https://www.unm.edu.pe/wp-content/uploads/2026/12/PROSPECTO-PREGRADO-2027-7-dic-final.pdf#page=8",
+      "ubicacion": "Carabaya o Camaná, Lima",
+      "nota": "Para ingreso ordinario, extraordinario y exoneración con cambio de especialidad. El examen empieza a las 9 a. m. Confirma tu local según la especialidad en el prospecto."
+    },
+    {
+      "institucion": "unm",
+      "fecha": "2027-02-14",
+      "proceso": "Admisión de pregrado 2027 · Conocimientos musicales",
+      "inscripcion": {
+        "inicio": "2027-01-25",
+        "fin": "2027-02-05"
+      },
+      "fuente": "https://www.unm.edu.pe/wp-content/uploads/2026/12/PROSPECTO-PREGRADO-2027-7-dic-final.pdf#page=8",
+      "ubicacion": "Carabaya o Camaná, Lima",
+      "nota": "Para ingreso ordinario y extraordinario, excepto traslado interno. El examen empieza a las 9 a. m. Confirma tu local según la especialidad en el prospecto."
+    },
+    {
+      "institucion": "unm",
+      "fecha": "2027-02-15",
+      "proceso": "Admisión de pregrado 2027 · Conocimientos generales",
+      "inscripcion": {
+        "inicio": "2027-01-25",
+        "fin": "2027-02-05"
+      },
+      "fuente": "https://www.unm.edu.pe/wp-content/uploads/2026/12/PROSPECTO-PREGRADO-2027-7-dic-final.pdf#page=8",
+      "ubicacion": "Carabaya o Camaná, Lima",
+      "nota": "Para ingreso ordinario y extraordinario, excepto traslado interno. El examen empieza a las 9 a. m. Confirma tu local según la especialidad en el prospecto."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-06",
+      "proceso": "Admisión 2027-1 · Ingreso Adulto, entrevista virtual",
+      "ubicacion": "En línea",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante",
+      "nota": "Segunda etapa del proceso de Ingreso Adulto. La prueba presencial es el 30 de enero. Revisa tu turno con la PUCP."
+    },
+    {
+      "institucion": "pucp",
+      "fecha": "2027-02-15",
+      "proceso": "Admisión 2027-1 · Inicio de la evaluación artística y de creación",
+      "fuente": "https://admision.pucp.edu.pe/guia-del-postulante",
+      "nota": "Del 15 al 19 de febrero para postulantes aptos de Especialidades Artísticas. Consulta el día y horario asignados por tu facultad."
     }
   ]
 }

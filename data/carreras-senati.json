@@ -1,0 +1,128 @@
+{
+  "revision": "2027-01-01",
+  "fuente": "https://www.senati.edu.pe/buscar/carreras",
+  "areas": {
+    "Administración de empresas": [
+      { "nombre": "Administración Industrial", "semestres": 6, "ruta": "administracion-de-empresas/administracion-industrial" },
+      { "nombre": "Administración Logística", "semestres": 6, "ruta": "administracion-de-empresas/administracion-logistica" },
+      { "nombre": "Administración Turística", "semestres": 6, "ruta": "administracion-de-empresas/administracion-turistica-nueva" },
+      { "nombre": "Administración de Empresas", "semestres": 6, "ruta": "administracion-de-empresas/administracion-de-empresas" },
+      { "nombre": "Administración de Negocios Internacionales", "semestres": 6, "ruta": "administracion-de-empresas/administracion-de-negocios-internacionales" },
+      { "nombre": "Administración de Recursos Humanos", "semestres": 6, "ruta": "administracion-de-empresas/administracion-de-recursos-humanos-nueva" },
+      { "nombre": "Contabilidad", "semestres": 6, "ruta": "administracion-de-empresas/contabilidad-nueva" },
+      { "nombre": "Marketing y Gestión Comercial", "semestres": 6, "ruta": "administracion-de-empresas/marketing-y-gestion-comercial" },
+      { "nombre": "Seguridad Industrial y Prevención de Riesgos", "semestres": 6, "ruta": "administracion-de-empresas/seguridad-industrial-y-prevencion-de-riesgos" },
+      { "nombre": "Trade Marketing y Visual Merchandising", "semestres": 6, "ruta": "administracion-de-empresas/trade-marketing-y-visual-merchandising-nueva" }
+    ],
+    "Agroindustria": [
+      { "nombre": "Agroindustria", "semestres": 6, "ruta": "agroindustria/agroindustria" }
+    ],
+    "Artes gráficas": [
+      { "nombre": "Diseño Gráfico", "semestres": 6, "ruta": "artes-graficas/diseno-grafico" },
+      { "nombre": "Diseño y producción de animación digital", "semestres": 6, "ruta": "artes-graficas/diseno-y-produccion-de-animacion-digital" },
+      { "nombre": "Producción Gráfica", "semestres": 6, "ruta": "artes-graficas/produccion-grafica" }
+    ],
+    "Carreras virtuales": [
+      { "nombre": "Administración Industrial (virtual)", "semestres": 6, "ruta": "carreras-remotas/administracion-industrial-carrera-virtual" },
+      { "nombre": "Administración Logística (virtual)", "semestres": 6, "ruta": "carreras-remotas/administracion-logistica-carrera-virtual" },
+      { "nombre": "Administración de Empresas (virtual)", "semestres": 6, "ruta": "carreras-remotas/administracion-de-empresas-carrera-virtual" },
+      { "nombre": "Administración de Negocios Internacionales (virtual)", "semestres": 6, "ruta": "carreras-remotas/administracion-de-negocios-internacionales-carrera-virtual" },
+      { "nombre": "Administración de Recursos Humanos (virtual)", "semestres": 6, "ruta": "carreras-remotas/administracion-de-recursos-humanos-carrera-virtual" },
+      { "nombre": "Contabilidad (virtual)", "semestres": 6, "ruta": "carreras-remotas/contabilidad-carrera-virtual" },
+      { "nombre": "Diseño Gráfico Digital (virtual)", "semestres": 6, "ruta": "carreras-remotas/diseno-grafico-digital-carrera-virtual" },
+      { "nombre": "Ingeniería de Software e Inteligencia Artificial (virtual)", "semestres": 6, "ruta": "carreras-remotas/ingenieria-de-software-e-inteligencia-artificial-carrera-virtual" }
+    ],
+    "Confecciones": [
+      { "nombre": "Confeccionista de Prendas de Vestir", "semestres": 4, "ruta": "confecciones/confeccionista-de-prendas-de-vestir" },
+      { "nombre": "Desarrollo de Producto en la Industria de la Moda", "semestres": 6, "ruta": "confecciones/desarrollo-de-producto-en-la-industria-de-la-moda-0" },
+      { "nombre": "Diseño y Gestión de Moda", "semestres": 6, "ruta": "confecciones/diseno-y-gestion-de-moda" },
+      { "nombre": "Mecatrónica en la Industria de la Moda", "semestres": 6, "ruta": "confecciones/mecatronica-en-la-industria-de-la-moda" },
+      { "nombre": "Tecnología de Procesos de Producción de Prendas de Vestir", "semestres": 6, "ruta": "confecciones/tecnologia-de-procesos-de-produccion-de-prendas-de-vestir" }
+    ],
+    "Electrotecnia": [
+      { "nombre": "Climatización y Refrigeración Industrial", "semestres": 6, "ruta": "electrotecnia/climatizacion-y-refrigeracion-industrial-nueva" },
+      { "nombre": "Climatización y refrigeración en edificaciones", "semestres": 6, "ruta": "electrotecnia/climatizacion-y-refrigeracion-en-edificaciones-nueva" },
+      { "nombre": "Electricidad industrial", "semestres": 6, "ruta": "electrotecnia/electricidad-industrial" },
+      { "nombre": "Electrotecnia industrial y energías renovables", "semestres": 6, "ruta": "electrotecnia/electrotecnia-industrial-y-energias-renovables" },
+      { "nombre": "Electrónica y automatización industrial", "semestres": 6, "ruta": "electrotecnia/electronica-y-automatizacion-industrial" },
+      { "nombre": "Instrumentación y control de procesos industriales", "semestres": 6, "ruta": "electrotecnia/instrumentacion-y-control-de-procesos-industriales" },
+      { "nombre": "Mecatrónica Industrial", "semestres": 6, "ruta": "electrotecnia/mecatronica-industrial" }
+    ],
+    "Escuela Superior de Tecnología": [
+      { "nombre": "Administración de Sistemas de Información", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/administracion-de-sistemas-de-informacion" },
+      { "nombre": "Ingeniería Mecatrónica", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/ingenieria-mecatronica" },
+      { "nombre": "Ingeniería de Ciencia de Datos e Inteligencia Artificial", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/ingenieria-de-ciencia-de-datos-e-inteligencia-0" },
+      { "nombre": "Ingeniería de Industrias Alimentarias", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/ingenieria-de-industrias-alimentarias" },
+      { "nombre": "Ingeniería de Mantenimiento Industrial", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/ingenieria-de-mantenimiento-industrial" },
+      { "nombre": "Ingeniería de Producción Industrial", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/ingenieria-de-produccion-industrial" },
+      { "nombre": "Ingeniería de Tecnologías de la Información y Comunicación", "semestres": 8, "ruta": "escuela-superior-de-tecnologia/ingenieria-de-tecnologias-de-la-informacion-y-comunicacion" }
+    ],
+    "Hotelería y turismo": [
+      { "nombre": "Guía Oficial de Turismo", "semestres": 6, "ruta": "hoteleria-y-turismo/guia-oficial-de-turismo" }
+    ],
+    "Industrias alimentarias": [
+      { "nombre": "Cocina Peruana e Internacional", "semestres": 6, "ruta": "industrias-alimentarias/cocina-peruana-e-internacional" },
+      { "nombre": "Control de calidad y procesos en la industria alimentaria", "semestres": 6, "ruta": "industrias-alimentarias/control-de-calidad-y-procesos-en-la-industria-alimentaria" },
+      { "nombre": "Operaciones industriales de alimentos y bebidas", "semestres": 6, "ruta": "industrias-alimentarias/operaciones-industriales-de-alimentos-y-bebidas" },
+      { "nombre": "Panadería y Pastelería", "semestres": 6, "ruta": "industrias-alimentarias/panaderia-y-pasteleria-nueva" },
+      { "nombre": "Procesamiento Industrial de Alimentos", "semestres": 6, "ruta": "industrias-alimentarias/procesamiento-industrial-de-alimentos" },
+      { "nombre": "Procesos de la Industria Alimentaria y Productos Hidrobiológicos", "semestres": 6, "ruta": "industrias-alimentarias/procesos-de-la-industria-alimentaria-y-productos" }
+    ],
+    "Joyería, orfebrería y platería": [
+      { "nombre": "Diseño y gestión en joyería", "semestres": 6, "ruta": "joyeria-orfebreria-y-plateria/diseno-y-gestion-en-joyeria" }
+    ],
+    "Mantenimiento": [
+      { "nombre": "Mantenimiento de Plantas Industriales", "semestres": 6, "ruta": "mantenimiento/mantenimiento-de-plantas-industriales" },
+      { "nombre": "Mecánica de Mantenimiento para Minería", "semestres": 6, "ruta": "mantenimiento/mecanica-de-mantenimiento-para-mineria" },
+      { "nombre": "Mecánico de Mantenimiento", "semestres": 6, "ruta": "mantenimiento/mecanico-de-mantenimiento" },
+      { "nombre": "Procesos Mineros Metalúrgicos", "semestres": 6, "ruta": "mantenimiento/procesos-mineros-metalurgicos-2" }
+    ],
+    "Mecánica automotriz": [
+      { "nombre": "Mantenimiento de Maquinaria Pesada", "semestres": 6, "ruta": "mecanica-automotriz/mantenimiento-de-maquinaria-pesada" },
+      { "nombre": "Mantenimiento de Maquinaria Pesada para Construcción", "semestres": 6, "ruta": "mecanica-automotriz/mantenimiento-de-maquinaria-pesada-para-construccion-0" },
+      { "nombre": "Mecatrónica Automotriz", "semestres": 6, "ruta": "mecanica-automotriz/mecatronica-automotriz" },
+      { "nombre": "Mecatrónica de Buses y Camiones", "semestres": 6, "ruta": "mecanica-automotriz/mecatronica-de-buses-y-camiones" },
+      { "nombre": "Mecatrónica de Maquinaria Agrícola", "semestres": 6, "ruta": "mecanica-automotriz/mecatronica-de-maquinaria-agricola" },
+      { "nombre": "Mecatrónica de Motores Diesel", "semestres": 6, "ruta": "mecanica-automotriz/mecatronica-de-motores-diesel" },
+      { "nombre": "Mecánica de vehículos y motores menores", "semestres": 6, "ruta": "mecanica-automotriz/mecanica-de-vehiculos-y-motores-menores-nueva" },
+      { "nombre": "Mecánico Automotriz", "semestres": 6, "ruta": "mecanica-automotriz/mecanico-automotriz" },
+      { "nombre": "Mecánico de Maquinaria Pesada", "semestres": 6, "ruta": "mecanica-automotriz/mecanico-de-maquinaria-pesada" }
+    ],
+    "Metalmecánica": [
+      { "nombre": "Diseño y Desarrollo de Máquinas", "semestres": 6, "ruta": "metalmecanica/diseno-y-desarrollo-de-maquinas" },
+      { "nombre": "Estructuras y construcciones metálicas", "semestres": 6, "ruta": "metalmecanica/estructuras-y-construcciones-metalicas" },
+      { "nombre": "Mecatrónica de Fabricación Metalmecánica", "semestres": 6, "ruta": "metalmecanica/mecatronica-de-fabricacion-metalmecanica" },
+      { "nombre": "Mecánica de Producción", "semestres": 6, "ruta": "metalmecanica/mecanica-de-produccion" },
+      { "nombre": "Mecánico de Construcciones Metálicas", "semestres": 6, "ruta": "metalmecanica/mecanico-de-construcciones-metalicas" },
+      { "nombre": "Procesos de la Industria del Plástico", "semestres": 6, "ruta": "metalmecanica/procesos-de-la-industria-del-plastico-nueva" },
+      { "nombre": "Procesos tecnológicos de soldadura", "semestres": 6, "ruta": "metalmecanica/procesos-tecnologicos-de-soldadura" },
+      { "nombre": "Soldador Universal", "semestres": 6, "ruta": "metalmecanica/soldador-universal" },
+      { "nombre": "Soldadura para construcciones Navales", "semestres": 6, "ruta": "metalmecanica/soldadura-para-construcciones-navales" }
+    ],
+    "Tecnologías ambientales": [
+      { "nombre": "Química Industrial", "semestres": 6, "ruta": "tecnologias-ambientales/quimica-industrial" },
+      { "nombre": "Tecnologías Ambientales", "semestres": 6, "ruta": "tecnologias-ambientales/tecnologias-ambientales" }
+    ],
+    "Tecnologías de la información": [
+      { "nombre": "Computación e Informática", "semestres": 6, "ruta": "tecnologias-de-la-informacion/computacion-e-informatica" },
+      { "nombre": "Desarrollo de Software", "semestres": 6, "ruta": "tecnologias-de-la-informacion/desarrollo-de-software" },
+      { "nombre": "Diseño Gráfico Digital", "semestres": 6, "ruta": "tecnologias-de-la-informacion/diseno-grafico-digital" },
+      { "nombre": "Diseño de Estructuras Metálicas y Modelamiento BIM", "semestres": 6, "ruta": "tecnologias-de-la-informacion/diseno-de-estructuras-metalicas-y-modelamiento-bim" },
+      { "nombre": "Diseño y desarrollo de videojuegos y realidad aumentada", "semestres": 6, "ruta": "tecnologias-de-la-informacion/diseno-y-desarrollo-de-videojuegos-y-realidad-aumentada" },
+      { "nombre": "Informática y Desarrollo de aplicaciones web", "semestres": 6, "ruta": "tecnologias-de-la-informacion/informatica-y-desarrollo-de-aplicaciones-web" },
+      { "nombre": "Ingeniería de Ciberseguridad", "semestres": 6, "ruta": "tecnologias-de-la-informacion/ingenieria-de-ciberseguridad" },
+      { "nombre": "Ingeniería de Software con Inteligencia Artificial", "semestres": 6, "ruta": "tecnologias-de-la-informacion/ingenieria-de-software-con-inteligencia-artificial" },
+      { "nombre": "Ingeniería de cloud computing y data center", "semestres": 6, "ruta": "tecnologias-de-la-informacion/ingenieria-de-cloud-computing-y-data-center" },
+      { "nombre": "Ingeniería de soporte de TI", "semestres": 6, "ruta": "tecnologias-de-la-informacion/ingenieria-de-soporte-de-ti" },
+      { "nombre": "Redes y Seguridad Informática", "semestres": 6, "ruta": "tecnologias-de-la-informacion/redes-y-seguridad-informatica" },
+      { "nombre": "Soporte y Mantenimiento de Equipos de Computación", "semestres": 6, "ruta": "tecnologias-de-la-informacion/soporte-y-mantenimiento-de-equipos-de-computacion" }
+    ],
+    "Textil": [
+      { "nombre": "Analista de calidad textil", "semestres": 6, "ruta": "textil/analista-de-calidad-textil" },
+      { "nombre": "Diseño y desarrollo textil", "semestres": 6, "ruta": "textil/diseno-y-desarrollo-textil-nueva" },
+      { "nombre": "Mecatrónica textil", "semestres": 6, "ruta": "textil/mecatronica-textil" },
+      { "nombre": "Procesos de producción textil", "semestres": 6, "ruta": "textil/procesos-de-produccion-textil" },
+      { "nombre": "Tintorería y acabados textiles", "semestres": 6, "ruta": "textil/tintoreria-y-acabados-textiles-nueva" }
+    ]
+  }
+}

@@ -75,15 +75,20 @@ function instituteCard(row, today) {
         detail.append(logo);
     }
     description.append(instituteNode('h3', null, row.nombre), instituteNode('p', 'event-process', row.proceso));
+    if (row.inscripcion?.fin) {
+        const cierre = new Date(row.inscripcion.fin).toLocaleDateString('es-PE', { dateStyle: 'long', timeZone: 'UTC' });
+        description.append(instituteNode('p', 'event-note', 'Cierre de inscripción el ' + cierre + '.'));
+    }
     if (row.nota) description.append(instituteNode('p', 'event-note', row.nota));
     for (const plazo of row.plazos || []) {
         description.append(instituteNode('p', 'event-note', plazo));
     }
     detail.append(description);
-    place.append(instituteNode('p', 'deadline-label', 'Ubicación'), instituteNode('p', null, row.ubicacion));
+    place.append(instituteNode('p', 'deadline-label', 'Ubicación'), instituteNode('p', null, row.sedes?.[instituteRegion.value] || row.ubicacion));
     admission.append(instituteNode('p', 'deadline-label', 'Admisión'));
     const past = row.fecha && row.fecha < today.slice(0, row.fecha.length);
     const sourceLabel = past ? 'Ver convocatoria anterior' : 'Ver convocatoria oficial';
+    if (row.guia) admission.append(instituteLink(row.guia, 'Ver carreras y requisitos'));
     if (row.fuente) admission.append(instituteLink(row.fuente, row.etiqueta || sourceLabel));
     else admission.append(instituteNode('p', null, `Código modular ${row.codigo}`));
     if (row.postulacion) admission.append(instituteLink(row.postulacion, 'Postular en línea'));
@@ -102,6 +107,7 @@ async function loadInstitutes() {
     instituteRegion.append(...regions.map(region => new Option(region, region)));
     return [
         admision.senati,
+        ...admision.sencico.evaluaciones.map(examen => ({ ...admision.sencico, ...examen })),
         ...padron.institutos.map(row => ({
             ...row,
             ubicacion: [...new Set([row.distrito, row.provincia, row.departamento])].join(', '),
@@ -144,16 +150,17 @@ function updateInstituteList(query, today, order) {
         return 3;
     }
     instituteMatches = instituteRecords.filter(row =>
-        (!instituteRegion.value || row.departamento === instituteRegion.value) &&
+        (!instituteRegion.value || row.departamento === instituteRegion.value || row.sedes?.[instituteRegion.value]) &&
         (!instituteKind.value || row.formacion === instituteKind.value) &&
-        words.every(word => row.search.includes(word))
+        words.every(word => row.search.includes(word) || row.sedes && Object.entries(row.sedes).some(([region, cities]) =>
+            (!instituteRegion.value || region === instituteRegion.value) && searchable(region + ' ' + cities).includes(word)))
     ).sort((a, b) => priority(a) - priority(b) ||
         (a.fecha && b.fecha ? direction * (priority(a) === 2 ? -1 : 1) * a.fecha.localeCompare(b.fecha) :
             Number(b.departamento === 'Lima') - Number(a.departamento === 'Lima') || Number(Boolean(b.fuente)) - Number(Boolean(a.fuente))) ||
         a.nombre.localeCompare(b.nombre, 'es'));
 
     const count = instituteMatches.length;
-    instituteStatus.textContent = count === 1 ? '1 institución' : count ? `${count} instituciones` : 'No hay institutos con esa búsqueda.';
+    instituteStatus.textContent = count === 1 ? '1 resultado' : count ? `${count} resultados` : 'No hay institutos con esa búsqueda.';
     instituteEvents.hidden = !count;
     instituteEvents.replaceChildren();
     instituteShown = 0;

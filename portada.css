@@ -121,6 +121,9 @@ body {background:#f2f5f9}
 .edicion .tools { grid-column:1/-1; grid-row:3; border-top:1px solid var(--rule); padding:14px 0 0; align-items:end }
 .edicion .tools label:has([type=checkbox]) { min-height:38px }
 .edicion .meta { padding:14px 4px 11px; background:transparent; font-size:.88rem }
+.edicion #daily-summary { font-size:.94rem; line-height:1.5 }
+.edicion #daily-summary strong { color:var(--ink); font-weight:650 }
+.edicion #count { white-space:nowrap }
 .edicion #list { display:grid; gap:14px }
 .edicion article { display:grid; align-items:center; grid-template-columns:94px minmax(0,1fr) 157px; gap:16px 22px; background:#fff; border:1px solid var(--rule); border-radius:16px; padding:20px 22px }
 .edicion article:hover, .edicion article:focus-within { border-color:#aec1d7; box-shadow:0 4px 13px #19365d0e }
@@ -288,6 +291,7 @@ body {background:#f2f5f9}
 .edicion .quick { font-size:.82rem; padding:4px 0 9px; justify-content:space-between }
 .edicion .quick #clear, .edicion .quick #all { position:static }
 .edicion .meta { padding:10px 3px; font-size:.77rem }
+.edicion #daily-summary { width:100%; font-size:.86rem }
 .edicion .title p { font-size:.81rem; margin-top:7px }
 .edicion .title h1 { font-size:clamp(1.53rem,6.9vw,1.85rem) }
 .edicion .mobile { margin-top:9px; font-size:.86rem }

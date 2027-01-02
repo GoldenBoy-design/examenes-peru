@@ -32,6 +32,28 @@ const searchSave=['',''];
 let tech=false,limit=6;
 const acronyms=new Set(data.schools.map(s=>norm(s.s)));
 function options(id,all,values){$(id).replaceChildren(new Option(all,''),...values.map(x=>new Option(id==='month'?months(x):x,x)))}
+function actualizarMeses(){
+ const actual=$('month').value;
+ const fechas=(tech?data.tech:data.universities).map(e=>e.fecha).filter(d=>d && d>=today.slice(0,d.length));
+ const disponibles=new Set(fechas.map(d=>d.slice(0,7)));
+ options('month','Todos',[...disponibles].sort());
+ if(disponibles.has(actual))$('month').value=actual;
+}
+function resumenDiario(){
+ const manana=new Date(Date.parse(today+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+ const proximas=data.universities.filter(e=>e.fecha>=today);
+ const lista=new Intl.ListFormat('es-PE');
+ function jornada(dia,etiqueta){
+  const siglas=new Set(proximas.filter(e=>e.fecha===dia).map(e=>e.name));
+  const nombres=siglas.size?esc(lista.format([...siglas])):'Sin exámenes registrados';
+  const fecha=date(dia,{day:'numeric',month:'long'});
+  return '<strong><time datetime="'+dia+'">'+etiqueta+fecha+'</time></strong> · '+nombres;
+ }
+ const primera=proximas[0]?.fecha;
+ if(!primera)return 'No hay próximas fechas registradas. Consulta el directorio de universidades.';
+ if(primera>manana)return 'No hay exámenes registrados para hoy ni mañana.<br>'+jornada(primera,'Próxima fecha, ');
+ return jornada(today,'Hoy, ')+'<br>'+jornada(manana,'Mañana, ');
+}
 function switchList(next){
  searchSave[+tech]=$('query').value;
  tech=next;
@@ -47,8 +69,9 @@ function switchList(next){
  $('univ').setAttribute('aria-pressed',!tech);
  $('all').setAttribute('href',tech?'/institutos/':'/#directorio');
  const arr=tech?data.tech:data.universities;
- options('month','Todos',[...new Set(arr.map(e=>e.fecha?.slice(0,7)).filter(Boolean))].sort());
- options('department','Todas',[...new Set(arr.map(e=>e.zone))].sort((a,b)=>a.localeCompare(b,'es')));
+ $('month').selectedIndex=0;
+ actualizarMeses();
+ options('department','Todas',[...new Set(arr.flatMap(e=>e.sedes?Object.keys(e.sedes):[e.zone]))].sort((a,b)=>a.localeCompare(b,'es')));
  update();
 }
 const shapes={
@@ -74,6 +97,7 @@ const shortDate=d=>date(d,{day:'numeric',month:'short'}).replace(/\.$/,'');
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function state(e){
  const r=e.inscripcion||{};
+ if(r.fin<today && today<=r.fin_extemporaneo)return ['Extemporánea hasta el '+shortDate(r.fin_extemporaneo),true,'open'];
  if(r.fin && (r.fin<today || (r.fin===today && r.hora_cierre && r.hora_cierre<=localTime))) return ['Inscripción cerrada',false,'closed'];
  if(r.inicio && r.inicio>today) return ['Abre el '+shortDate(r.inicio),false,'soon'];
  if(r.fin && r.inicio) return ['Inscripción hasta el '+shortDate(r.fin),true,'open'];
@@ -98,13 +122,14 @@ function leaf(e){
 }
 let visibleItems=[];
 function cityLabel(e){
+ if(e.sedes?.[$('department').value])return e.sedes[$('department').value];
  return e.institucion==='unica' && e.proceso.endsWith(' · Ica, Chincha y Nasca')?'Ica, Chincha y Nasca':e.city;
 }
 function card(e,i){
  const r=e.inscripcion||{},[label,open,variant]=state(e),logo=data.logos[e.institucion];
  const reg=r.inicio&&r.fin?'Inscripciones del '+date(r.inicio)+' al '+date(r.fin)+(r.hora_cierre?' a las '+r.hora_cierre:'')+'.':r.fin?'Cierre de inscripciones el '+date(r.fin)+'.':r.abierta_al?'Inscripción abierta al '+date(r.abierta_al)+'. Consulta el cierre con la universidad.':'';
  const notes=e.plazos?.length?e.plazos:[e.nota||(!reg?'Consulta los plazos en la convocatoria.':'')];
- const links=[['resultados','Resultados'],['historial','Historial de admisión'],['cronograma','Cronograma'],['postulacion','Postulación'],['escuela','Escuela superior']].filter(([key])=>e[key]&&e[key]!==e.fuente).map(([key,text])=>'<a href="'+esc(e[key])+'">'+text+icon('go')+'</a>').join('');
+ const links=[['guia','Carreras y requisitos'],['resultados','Resultados'],['historial','Historial de admisión'],['cronograma','Cronograma'],['postulacion','Postulación'],['escuela','Escuela superior']].filter(([key])=>e[key]&&e[key]!==e.fuente).map(([key,text])=>'<a href="'+esc(e[key])+'">'+text+icon('go')+'</a>').join('');
  const save=e.fecha?.length===10?'<button class="save-date" data-at="'+i+'" aria-label="Añadir el examen de '+esc(e.name)+' a mi calendario">'+icon('calendar')+'Añadir a mi calendario</button>':'';
  let process=e.proceso,city=cityLabel(e);
  if(process.endsWith(' · '+city))process=process.slice(0,-3-city.length);
@@ -114,7 +139,7 @@ function card(e,i){
  const place='<span class="place">'+icon('pin')+esc(city)+'</span>';
  return '<article>'+leaf(e)+'<div class="info"><div class="who">'+
  (logo?'<img src="'+logo+'" alt="">':'<span class="emblem">'+icon('school')+'</span>')+
- '<h3'+(tech?' class="institute"':'')+'>'+(e.historial?'<a href="'+esc(e.historial)+'">'+esc(e.name)+'</a>':esc(e.name))+(tech?'':'<small>'+esc(e.full)+'</small>')+'<span class="compact">'+place+'</span></h3></div>'+
+ '<h3'+(tech?' class="institute"':'')+'>'+(e.guia||e.historial?'<a href="'+esc(e.guia||e.historial)+'">'+esc(e.name)+'</a>':esc(e.name))+(tech?'':'<small>'+esc(e.full)+'</small>')+'<span class="compact">'+place+'</span></h3></div>'+
  '<p>'+esc(process)+'</p><div class="facts">'+place+badge+'</div></div>'+
  '<div class="actions"><a class="source" aria-label="'+esc(e.etiqueta_fuente||e.etiqueta||'Ver convocatoria')+' de '+esc(e.name)+'" href="'+esc(e.fuente)+'">'+cta+icon('go')+'</a>'+
  '<button class="expand" aria-controls="extra-'+i+'" aria-expanded="false" aria-label="Detalles de '+esc(e.name)+'">Detalles'+icon('more')+'</button></div>'+
@@ -158,12 +183,16 @@ function update(reset=true){
  $('filtercount').hidden=!count;$('filtercount').textContent=count;
  const clear=!!(count||q||(tech?$('day'):$('open')).checked);
  $('clear').hidden=!clear;$('all').hidden=clear;
+ $('daily-summary').hidden=tech||clear;
+ $('senati-link').hidden=!tech||(clear&&!q.includes('senati'));
+ if(!tech&&!clear)$('daily-summary').innerHTML=resumenDiario();
  const list=(tech?data.tech:data.universities).filter(e=>{
  if(e.fecha && e.fecha < today.slice(0,e.fecha.length))return false;
  if(tech&&$('kind').value&&e.formacion!==$('kind').value)return false;
  if(tech?($('day').checked&&e.fecha?.length!==10):(($('open').checked&&!state(e)[1])||($('public').checked&&!e.publica)))return false;
- if(month&&!e.fecha?.startsWith(month)||dep&&e.zone!==dep)return false;
- const text=norm([e.name,e.full,e.proceso,e.zone,e.city,e.institucion].join(' '));
+ if(month&&!e.fecha?.startsWith(month)||dep&&e.zone!==dep&&!e.sedes?.[dep])return false;
+ const sedes=e.sedes?Object.entries(e.sedes).filter(([region])=>!dep||dep===region).flat().join(' '):'';
+ const text=norm([e.name,e.full,e.proceso,e.zone,e.city,e.institucion,sedes].join(' '));
  return q.split(/\s+/).every(word=>!tech&&acronyms.has(word)?norm(e.name)===word:text.includes(word));
  }).sort((a,b)=>!a.fecha||!b.fecha?Number(!a.fecha)-Number(!b.fecha):order*a.fecha.localeCompare(b.fecha));
  while(limit<list.length&&list[limit].fecha&&list[limit].fecha===list[limit-1].fecha)limit++;
@@ -171,12 +200,15 @@ function update(reset=true){
  const candidates=q?data.schools.filter(s=>norm(s.n).includes(q)):[];
  const match=data.schools.find(s=>norm(s.s)===q)||(candidates.length===1?candidates[0]:null);
  const link=match&&!tech?'<a href="'+esc(match.url)+'">Portal de '+esc(match.s)+'</a>':'<a href="'+(tech?'/institutos/':'/#directorio')+'">Abrir directorio completo</a>';
+ const vacio=!tech&&q.includes('senati')
+    ?'<div class="empty"><strong>Admisión SENATI 2027</strong><p>Consulta el ingreso directo, los requisitos y las fechas por sede.</p><a href="/senati/">Buscar carreras de SENATI</a></div>'
+    :'<div class="empty"><strong>Sin fechas para esta búsqueda</strong><p>Prueba a cambiar los filtros o revisa el portal de admisión.</p>'+link+'</div>';
  const shown=list.slice(0,n);visibleItems=shown;
- $('count').textContent=(n<list.length?n+' de ':'')+list.length+(tech?(list.length===1?' institución':' instituciones'):(list.length===1?' evaluación':' evaluaciones'));
+ $('count').textContent=(n<list.length?n+' de ':'')+list.length+(tech?(list.length===1?' convocatoria':' convocatorias'):(list.length===1?' evaluación':' evaluaciones'));
  if(!reset) {
    const start=$('list').childElementCount;
    $('list').insertAdjacentHTML('beforeend',shown.slice(start).map((event,i)=>card(event,start+i)).join(''));
- } else $('list').innerHTML=shown.map(card).join('')||'<div class="empty"><strong>Sin fechas para esta búsqueda</strong><p>Prueba a cambiar los filtros o revisa el portal de admisión.</p>'+link+'</div>';
+ } else $('list').innerHTML=shown.map(card).join('')||vacio;
  $('more').hidden=n>=list.length;
  $('more').textContent='Ver más '+(tech?'institutos':'fechas')+' ('+(list.length-n)+')';
 }
@@ -194,6 +226,7 @@ function renovar(){
  if(dia===today && !data.universities.some(e=>e.inscripcion?.fin===dia && e.inscripcion.hora_cierre>localTime && e.inscripcion.hora_cierre<=hora))return;
  today=dia;localTime=hora;
  archivar();
+ actualizarMeses();
  $('calendar-archive').hidden=tech||!archivo.children.length;
  update();
 }

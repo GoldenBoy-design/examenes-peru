@@ -228,10 +228,12 @@ def ficha_evento(evento: dict, instituciones: dict, historial: dict, ahora: date
     nota = f'\n                    <p class="event-note">{escape(evento["nota"])}</p>' if evento.get("nota") else ""
     hoy = ahora.date().isoformat()
     pasada = fecha < ahora.date()
+    extemporanea = cierre and cierre < hoy <= inscripcion.get("fin_extemporaneo", "")
     estado_fecha = "Fecha pasada" if pasada else "Hoy" if fecha == ahora.date() else ""
     vencida = cierre and (cierre < hoy or (cierre == hoy and hora_cierre and hora_cierre <= ahora.strftime("%H:%M")))
-    abierta = apertura and (cierre or inscripcion.get("abierta_al") == hoy) and apertura <= hoy and not vencida and not pasada
+    abierta = extemporanea or (apertura and (cierre or inscripcion.get("abierta_al") == hoy) and apertura <= hoy and not vencida and not pasada)
     estado_inscripcion = (
+        "Inscripción extemporánea" if extemporanea else
         "Inscripciones abiertas" if abierta else "Plazo vencido" if vencida else
         "Inscripción próxima" if apertura > hoy else ""
     )
@@ -417,10 +419,10 @@ def main(ahora=None):
     futuros = [evento for evento in eventos if evento["fecha"] >= hoy]
     anios = sorted({evento["fecha"][:4] for evento in futuros})
     periodo = "–".join(anios if len(anios) <= 2 else [anios[0], anios[-1]])
-    titulo = "Próximos exámenes de admisión en Perú | Fechas" + (f" {periodo}" if periodo else "")
+    titulo = "Próximos exámenes de admisión" + (f" {periodo}" if periodo else "") + " en Perú | Calendario"
     descripcion = (
-        "¿Qué examen de admisión hay hoy? Consulta el calendario de universidades nacionales y la PUCP. "
-        "Compara fechas, sedes y plazos de inscripción en Perú."
+        "¿Qué examen de admisión hay hoy? Consulta las próximas fechas de universidades "
+        "públicas y privadas del Perú, inscripciones abiertas y cronogramas oficiales."
     )
     agendas = agendas_mensuales(eventos)
     meses_visibles = [mes for mes in agendas if mes >= hoy[:7]] or list(agendas)[-3:]
@@ -436,7 +438,7 @@ def main(ahora=None):
     )
     opciones = "\n".join(f'                            <option value="{escape(region)}">{escape(region)}</option>' for region in regiones)
     nacionales = sum(u["tipo"] == "publica" for u in directorio)
-    carga, titulares = datos_portada()
+    carga, titulares = datos_portada(hoy)
     for evento in carga["universities"]:
         evento["historial"] = ruta_historial(evento["institucion"], historial)
     datos_json = json.dumps(carga, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -457,9 +459,9 @@ def main(ahora=None):
         .replace("{{FONTS}}", FONTS_HTML)
         .replace("{{FOOTER}}", render_footer())
         .replace("{{GUIAS_UNIVERSIDADES}}", guias_destacadas_html())
+        .replace("{{RESUMEN_FECHAS}}", resumen_fechas(futuros, instituciones))
         .replace("{{PROXIMOS_COUNT}}", str(len(proximos)))
         .replace("{{FECHA_REVISION}}", fecha_html(datos["revision"]))
-        .replace("{{REVISION_ISO}}", datos["revision"])
         .replace("{{TITULARES}}", titulares)
         .replace("{{DATOS_PORTADA}}", datos_json)
         .replace("{{PUNTAJES}}", portada_puntajes(instituciones, puntajes))

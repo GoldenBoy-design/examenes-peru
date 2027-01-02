@@ -18,20 +18,20 @@ def _logo(ruta):
     return f"/{ruta}" if (RAIZ / ruta).is_file() else ""
 
 
-def _vigente(convocatoria, revision):
+def _vigente(convocatoria, hoy):
     fecha = convocatoria.get("fecha")
     if fecha:
         # Si solo se conoce el mes, conservarlo hasta que termine.
-        return fecha >= revision[:len(fecha)]
+        return fecha >= hoy[:len(fecha)]
     # Los institutos sin fecha de examen anuncian el año en el nombre del proceso.
     anios = re.findall(r"\b\d{4}\b", convocatoria.get("proceso", ""))
-    return any(anio >= revision[:4] for anio in anios)
+    return any(anio >= hoy[:4] for anio in anios)
 
 
-def _titulares(revision):
+def _titulares(hoy):
     vigentes = [
         noticia for noticia in _leer("noticias-admision")
-        if noticia["publicado"] <= revision <= noticia["fecha_examen"]
+        if noticia["publicado"] <= hoy <= noticia["fecha_examen"]
     ]
     vigentes.sort(key=lambda noticia: noticia["publicado"], reverse=True)
     return "".join(
@@ -42,7 +42,14 @@ def _titulares(revision):
     )
 
 
-def datos_portada() -> tuple[dict, str]:
+def convocatorias_nacionales(institutos):
+    centro = institutos["sencico"]
+    yield institutos["senati"]
+    for examen in centro["evaluaciones"]:
+        yield {**centro, **examen}
+
+
+def datos_portada(hoy: str) -> tuple[dict, str]:
     calendario = _leer("cronogramas-verificados")
     revision = calendario["revision"]
     universidades = {u["id"]: u for u in _leer("padron-sunedu")["universidades"]}
@@ -52,7 +59,7 @@ def datos_portada() -> tuple[dict, str]:
 
     eventos = []
     for evento in calendario["eventos"]:
-        if evento["fecha"] < revision:
+        if evento["fecha"] < hoy:
             continue
         uni = universidades[evento["institucion"]]
         eventos.append(dict(
@@ -64,7 +71,7 @@ def datos_portada() -> tuple[dict, str]:
 
     tecnicos = []
     for codigo, convocatoria in institutos["convocatorias"].items():
-        if not _vigente(convocatoria, revision):
+        if not _vigente(convocatoria, hoy):
             continue
         centro = padron[codigo]
         lugar = dict.fromkeys((centro["distrito"], centro["provincia"], centro["departamento"]))
@@ -73,11 +80,10 @@ def datos_portada() -> tuple[dict, str]:
             city=convocatoria.get("ubicacion", ", ".join(lugar)), zone=centro["departamento"],
             institucion=codigo, formacion=centro["formacion"],
         ))
-    senati = institutos["senati"]
-    tecnicos.append(dict(
-        senati, name=senati["nombre"], city=senati["ubicacion"], zone=senati["departamento"],
-        institucion="senati", nota=" ".join(senati["plazos"]),
-    ))
+    for ficha in convocatorias_nacionales(institutos):
+        if _vigente(ficha, hoy):
+            tecnicos.append(dict(ficha, name=ficha["nombre"], city=ficha["ubicacion"],
+                                institucion=ficha["codigo"]))
     tecnicos.sort(key=lambda centro: (not centro.get("fecha"), centro.get("fecha", "")))
 
     codigos = {fila["institucion"] for fila in eventos + puntajes}
@@ -98,4 +104,4 @@ def datos_portada() -> tuple[dict, str]:
             for u in universidades.values()
         ],
     }
-    return carga, _titulares(revision)
+    return carga, _titulares(hoy)

@@ -1,0 +1,70 @@
+<article class="sen-guia">
+    <header class="month-cover">
+        <h1>Admisión SENATI 2027</h1>
+        <p>Para el periodo 2027-10, SENATI anuncia <strong>ingreso directo</strong> en la modalidad regular. Puedes postular gratis en línea. El cierre depende de la sede y la carrera.</p>
+        <nav aria-label="Secciones de la guía de SENATI">{{INDICE}}</nav>
+    </header>
+    <div class="sen-layout">
+        <div>
+            <section id="carreras">
+                <h2>¿Qué carreras ofrece SENATI?</h2>
+                <p>Compara {{CANTIDAD}} opciones de estudio, incluidas las modalidades virtuales. Abre cada ficha oficial para ver los cursos y las sedes.</p>
+                <div class="sen-filtros" id="filtros-carreras" hidden>
+                    <label>Carrera o área
+                        <input type="search" id="buscar-carrera" placeholder="Ej. mecánica, software, virtual">
+                    </label>
+                    <label>Duración
+                        <select id="duracion">
+                            <option value="">Todas</option>
+                            <option value="4">2 años</option>
+                            <option value="6">3 años</option>
+                            <option value="8">4 años</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="sen-contador" hidden>
+                    <span id="resultados-carreras" role="status"></span>
+                    <button type="button" id="limpiar-carreras" hidden>Limpiar filtros</button>
+                </div>
+                <div id="lista-carreras">{{CARRERAS}}</div>
+                <p class="sen-fuente">Revisamos el <a href="{{CATALOGO}}">catálogo de SENATI</a> el {{REVISION}}. La oferta puede variar por periodo. La <a href="{{ESCUELA}}">Escuela Superior de SENATI</a> ofrece carreras de cuatro años en Independencia, Lima.</p>
+            </section>
+            <section id="sedes">
+                <h2>¿Cuándo cierran las inscripciones en mi sede?</h2>
+                <p>En <a href="{{ADMISION}}">Admisión SENATI</a>, abre el calendario de admisiones y elige tu sede. Revisa el periodo, el cierre y las vacantes. Si falta el año, confirma la fecha con la sede antes de pagar.</p>
+                <p>Estos son los locales que aparecen en el selector del calendario. Para Ventanilla, busca «Callao - Ventanilla» dentro de Lima.</p>
+                <label hidden id="filtro-sedes">Busca por ciudad o región
+                    <input id="buscar-sede" type="search" placeholder="Ej. Trujillo, Junín, Lima">
+                </label>
+                <dl id="lista-sedes">{{SEDES}}</dl>
+                <p id="sin-sedes" hidden>No encontramos esa sede en el calendario. Prueba con el departamento o consulta el directorio oficial.</p>
+                <p><a href="https://www.senati.edu.pe/sedes">Ver el directorio de sedes de SENATI</a></p>
+            </section>
+        </div>
+        <aside aria-label="Proceso de admisión de SENATI">
+            <section id="inscripcion">
+                <h2>Cómo inscribirte</h2>
+                <ol>
+                    <li>Elige tu carrera y comprueba que tenga vacantes en tu sede.</li>
+                    <li>Registra tus datos, la sede y la carrera en el portal oficial.</li>
+                    <li>En «Mis postulaciones», completa la ficha de ingresante y revisa el ticket de matrícula.</li>
+                </ol>
+                <a class="sen-postular" href="{{POSTULAR}}">Postular en SENATI</a>
+                <a href="{{POSTULAR}}ingresa">Continuar mi postulación</a>
+            </section>
+            <section id="costos">
+                <h2>¿Cuánto cuesta la mensualidad?</h2>
+                <p>Postular es gratis. La matrícula y las pensiones se pagan por separado. Para consultar la pensión que te corresponde, selecciona el periodo, la sede, la carrera y el semestre en el <a href="https://services.senati.edu.pe/tarifas/">tarifario oficial</a>.</p>
+            </section>
+            <section id="requisitos">
+                <h2>¿Hay examen de admisión en SENATI?</h2>
+                <p>El <a href="{{ADMISION}}">aviso de admisión 2027-10</a> indica ingreso directo en lugar de una prueba de aptitud. Si terminaste secundaria, puedes postular por la vía regular con DNI o carné de extranjería.</p>
+                <p>Si aún cursas quinto, consulta «Adelanta tu carrera». Para traslados o excelencia académica, revisa las <a href="https://www.senati.edu.pe/modalidades-de-admisi%C3%B3n-para-programas-de-formaci%C3%B3n">condiciones de cada modalidad</a>.</p>
+                <h3>Documentos para la matrícula</h3>
+                <p>Prepara una copia digital de ambas caras de tu documento de identidad y tu certificado de secundaria firmado por la dirección del colegio.</p>
+                <p>Si estudiaste en el extranjero o tienes patrocinio de una empresa, revisa los <a href="https://www.senati.edu.pe/node/365">requisitos adicionales de matrícula</a>.</p>
+            </section>
+        </aside>
+    </div>
+    <p class="sen-fuente">Exámenes Perú es una guía independiente. La inscripción y los pagos se hacen en los canales de SENATI. <a href="/institutos/">Comparar con otros institutos</a></p>
+</article>

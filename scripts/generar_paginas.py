@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import date
 from html import escape
 from xml.etree import ElementTree as ET
+from datos_portada import convocatorias_nacionales
 
 from componentes import (
     ADSENSE, ANALYTICS, DOMINIO, FAVICONS_HTML, FONTS_HTML,
@@ -24,6 +25,7 @@ RUTAS = (
     "/guia-preparacion-examen-admision-peru/",
     "/historial/",
     "/institutos/",
+    "/senati/",
     "/puntajes/",
     "/practica-admision/",
     "/privacidad/",
@@ -164,9 +166,9 @@ def generar_historiales():
     datos = json.loads((RAIZ / "data/puntajes-san-marcos.json").read_text(encoding="utf-8"))
     escuelas = datos["escuelas"]
     ejemplo = {escuela["escuela"]: escuela for escuela in escuelas}
-    titulo = f'Puntajes mínimos y máximos San Marcos {datos["ciclo"]} | UNMSM'
-    descripcion = (f'Busca los puntajes de ingreso a San Marcos {datos["ciclo"]} por carrera y sede. '
-                   f'Filtra las {len(escuelas)} opciones con tu puntaje y consulta las actas de la OCA.')
+    titulo = f'Puntajes San Marcos {datos["ciclo"]} | Mínimos y máximos por carrera'
+    descripcion = (f'Consulta los puntajes mínimos y máximos de los ingresantes a la UNMSM {datos["ciclo"]}. '
+                   f'Compara tu puntaje con {len(escuelas)} opciones de carrera y sede.')
     guardar_pagina("/san-marcos/", "san-marcos.template.html", {
         "HEADER": render_header(activa="universidades"),
         "TITULO": escape(titulo), "DESCRIPCION": escape(descripcion),
@@ -286,7 +288,7 @@ def generar_fichas_universidades(hoy=None) -> tuple:
             if proximos:
                 bloques_fechas.append(
                     f'                    <details class="calendar-archive"><summary>Ver fechas pasadas registradas de {escape(siglas)}</summary>'
-                    f'<ul class="uni-events">\n{render_eventos_cards(list(reversed(pasados)), True)}\n</ul></details>'
+                    f'<div data-nosnippet><ul class="uni-events">\n{render_eventos_cards(list(reversed(pasados)), True)}\n</ul></div></details>'
                 )
             else:
                 bloques_fechas.append(
@@ -603,10 +605,11 @@ def generar_simulacros() -> tuple:
         minutos = simulacro.get("minutos", 20)
         tipo = "Selección histórica" if simulacro.get("formato") == "cuadernillo" else "Práctica original"
         cantidad = sum(len(bloque["preguntas"]) for bloque in simulacro["bloques"])
-        titulo_busqueda = simulacro.get("titulo_busqueda", f"{titulo} | Preguntas resueltas")
+        preguntas = "1 pregunta" if cantidad == 1 else f"{cantidad} preguntas"
+        titulo_busqueda = simulacro.get("titulo_busqueda", f"{titulo} gratis | {preguntas}")
         descripcion = (
-            f'{escape(institucion["siglas"])} · {enfoque}. Resuelve {cantidad} preguntas en {minutos} minutos '
-            'y revisa tus resultados con soluciones explicadas.'
+            f'Practica gratis con {preguntas} en {minutos} minutos. '
+            f'{enfoque}. Revisa tu puntaje y las respuestas explicadas.'
         )
         tarjeta = f'''                        <li class="sim-item">
                             <a href="{ruta}">{escape(titulo)}</a>
@@ -671,7 +674,7 @@ def generar_simulacros() -> tuple:
         "TITULO": "Simulacros de admisión por universidad",
         "TITULO_BUSQUEDA": "Simulacros de admisión gratis | UNI, San Marcos, UNAC y UNC",
         "CANONICAL": DOMINIO + rutas[0],
-        "DESCRIPCION": "Practica para la UNI, San Marcos, la UNAC y Cajamarca. Resuelve ejercicios de Exámenes Perú con cronómetro y revisa tus resultados por tema.",
+        "DESCRIPCION": "Elige un simulacro de la UNI, San Marcos, la UNAC o la UNC. Practica en línea con cronómetro y revisa tu puntaje y la explicación de cada respuesta.",
         "SCRIPT": "",
         "MAIN_CLASE": " editorial-main--wide",
         "DATA_MINUTOS": "",
@@ -964,8 +967,11 @@ def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
     )
     cantidad = len({e["institucion"] for e in eventos_mes})
     titulo = f"Exámenes de admisión en {nombre} de {anio}"
+    universidades_mes = "1 universidad" if cantidad == 1 else f"{cantidad} universidades"
+    titulo_busqueda = f"Exámenes de admisión en {nombre} {anio} | {universidades_mes}"
+    evaluaciones = "1 evaluación" if len(eventos_mes) == 1 else f"{len(eventos_mes)} evaluaciones"
     descripcion = (
-        f"Consulta {len(eventos_mes)} evaluaciones de {cantidad} universidades del Perú en {nombre} de {anio}. "
+        f"Consulta {evaluaciones} de {universidades_mes} del Perú en {nombre} de {anio}. "
         "Compara sedes, modalidades y plazos de inscripción por día."
     )
     cruces = ""
@@ -990,11 +996,11 @@ def generar_agenda(mes, eventos_mes, universidades, agendas, noticias):
         </div>"""
     guardar_pagina(ruta, "noticias.template.html", {
         "HEADER": render_header(activa="calendario"),
-        "TITULO_BUSQUEDA": f"{titulo} | Perú",
+        "TITULO_BUSQUEDA": titulo_busqueda,
         "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + ruta,
         "TIPO": "website",
         "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
-        "ESTRUCTURADOS": datos_calendario(ruta, titulo, descripcion, enlaces),
+        "ESTRUCTURADOS": datos_calendario(ruta, titulo_busqueda, descripcion, enlaces),
         "CONTENIDO": contenido, "MIGAS": f'<a href="/">Inicio</a> / <span aria-current="page">{nombre_mes(mes).capitalize()}</span>',
     })
 
@@ -1079,11 +1085,51 @@ def generar_puntajes():
     })
 
 
+def generar_senati(senati):
+    catalogo = json.loads((RAIZ / "data/carreras-senati.json").read_text(encoding="utf-8"))
+    ruta = senati["guia"]
+    titulo = "Admisión SENATI 2027 | Carreras, sedes e inscripciones"
+    descripcion = ("¿Hay examen de admisión en SENATI? Revisa el ingreso directo 2027-10, "
+                   "busca carreras por duración y consulta requisitos, pensiones y plazos por sede.")
+    grupos = []
+    cantidad = 0
+    for area, carreras in catalogo["areas"].items():
+        filas = []
+        for carrera in carreras:
+            url = "https://www.senati.edu.pe/especialidades/" + carrera["ruta"]
+            semestres = carrera["semestres"]
+            filas.append(f'<li data-semestres="{semestres}"><a href="{escape(url)}">{escape(carrera["nombre"])}</a>'
+                         f'<span>{semestres} semestres</span></li>')
+        cantidad += len(filas)
+        grupos.append(f'<details class="sen-area"><summary>{escape(area)} <span>{len(filas)}</span></summary>'
+                      f'<ul>{"".join(filas)}</ul></details>')
+    sedes = "".join(f'<div><dt>{escape(region)}</dt><dd>{escape(locales)}</dd></div>'
+                    for region, locales in senati["sedes"].items())
+    contenido = (RAIZ / "templates/senati.contenido.html").read_text(encoding="utf-8")
+    secciones = [("Carreras", "carreras"), ("Sedes", "sedes"), ("Inscripción", "inscripcion"),
+                 ("Costos", "costos"), ("Requisitos", "requisitos")]
+    enlaces = [(nombre, ruta + "#" + ancla) for nombre, ancla in secciones]
+    guardar_pagina(ruta, "noticias.template.html", {
+        "HEADER": render_header(activa="institutos"), "TITULO_BUSQUEDA": titulo,
+        "DESCRIPCION": descripcion, "CANONICAL": DOMINIO + ruta, "TIPO": "website",
+        "OG_IMAGEN": f'    <meta property="og:image" content="{DOMINIO}/logos/og-cover.png">',
+        "RECURSOS": '    <link rel="stylesheet" href="/senati/guia.css">\n    <script src="/senati/guia.js" defer></script>',
+        "ESTRUCTURADOS": datos_calendario(ruta, titulo, descripcion, enlaces),
+        "MIGAS": '<a href="/">Inicio</a> / <a href="/institutos/">Institutos</a> / <span aria-current="page">SENATI</span>',
+        "CONTENIDO": contenido,
+        "INDICE": "".join(f'<a href="#{ancla}">{nombre}</a>' for nombre, ancla in secciones),
+        "CARRERAS": "\n".join(grupos), "CANTIDAD": cantidad, "SEDES": sedes,
+        "REVISION": fecha_html(catalogo["revision"]), "CATALOGO": escape(catalogo["fuente"]),
+        "ADMISION": escape(senati["fuente"]), "POSTULAR": escape(senati["postulacion"]),
+        "ESCUELA": escape(senati["escuela"]),
+    })
+
+
 def generar_institutos():
     ruta = "/institutos/"
-    titulo = "Admisión 2027 en institutos públicos del Perú y SENATI"
-    descripcion = ("Busca institutos por departamento y tipo de formación. Revisa fechas de examen, "
-                   "vacantes, plazos por sede y requisitos de ingreso directo para 2027.")
+    titulo = "Admisión 2027 en institutos públicos, SENCICO y SENATI"
+    descripcion = ("Consulta fechas de examen e inscripción de institutos públicos y SENCICO en Perú. "
+                   "Busca por departamento y revisa cómo postular a SENATI.")
     padron = json.loads((RAIZ / "data/institutos-publicos.json").read_text(encoding="utf-8"))
     datos = json.loads((RAIZ / "data/admision-institutos.json").read_text(encoding="utf-8"))
     registros = {fila["codigo"]: fila for fila in padron["institutos"]}
@@ -1094,7 +1140,8 @@ def generar_institutos():
             continue
         lugar = ", ".join(dict.fromkeys(instituto[k] for k in ("distrito", "provincia", "departamento")))
         fichas.append({**instituto, "ubicacion": lugar, **aviso})
-    fichas.append(datos["senati"])
+    generar_senati(datos["senati"])
+    fichas.extend(convocatorias_nacionales(datos))
     fichas.sort(key=lambda f: (f.get("fecha", "9999"), f["nombre"]))
     enlaces, tarjetas = [], []
     for ficha in fichas:
@@ -1108,9 +1155,13 @@ def generar_institutos():
         else:
             periodo = escape(ficha.get("periodo", "Por confirmar"))
         fuente = enlace_oficial(ficha["fuente"], ficha.get("etiqueta", "Ver convocatoria oficial"), nombre)
+        if ficha.get("guia"):
+            fuente = f'<a class="official-link" href="{escape(ficha["guia"])}">Ver carreras y requisitos</a>' + fuente
         enlaces.append((nombre, ruta + "#instituto-" + codigo))
         notas = "".join(f'<p class="event-note">{escape(nota)}</p>'
                         for nota in [ficha.get("nota"), *ficha.get("plazos", [])] if nota)
+        if cierre := ficha.get("inscripcion", {}).get("fin"):
+            notas = f'<p class="event-note">Cierre de inscripción el {fecha_html(cierre)}.</p>' + notas
         tarjetas.append(f'''<li id="instituto-{codigo}" class="event institute-event">
                     <div class="event-date"><span class="event-period">{periodo}</span></div>
                     <div class="event-detail"><div><h3>{escape(nombre)}</h3>
@@ -1122,7 +1173,7 @@ def generar_institutos():
     contenido = f'''        <header class="calendar-heading">
             <h1>{titulo}</h1>
             <p class="section-copy">Si el instituto solo anunció el mes del examen, el día figura por confirmar. En ingreso directo revisa el plazo de matrícula y los requisitos de tu carrera.</p>
-            <p class="review-date">Directorio de {total} institutos del <a href="{escape(padron["fuente"])}">padrón de ESCALE</a> y SENATI. También puedes consultar el <a href="/#calendario">calendario de universidades</a>.</p>
+            <p class="review-date">Consulta {total} institutos del <a href="{escape(padron["fuente"])}">padrón de ESCALE</a>, las convocatorias de SENCICO y la <a href="/senati/">guía de carreras e inscripciones de SENATI</a>. También puedes consultar el <a href="/#calendario">calendario de universidades</a>.</p>
         </header>
         <section id="calendar-institutes" aria-labelledby="institute-title">
             <h2 id="institute-title">Fechas y modalidades de admisión</h2>

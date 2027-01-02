@@ -31,7 +31,7 @@
 <a class="skip-link" href="#portada">Ir al contenido</a>
 <div class="edicion"><header><div class="wrap"><a href="/" class="brand"><img alt="" src="/logos/logo.svg" width="41" height="41">Exámenes Perú</a><button class="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menú</button><nav id="nav"><a class="here" aria-current="page" href="#calendario">Calendario</a><a href="/puntajes/">Puntajes</a><a href="/noticias/">Noticias</a><a href="/historial/">Universidades</a><a href="/simulacros/">Simulacros</a><a data-auth-nav class="login" href="/acceso/">Ingresar</a></nav></div></header></div>
 <main id="portada"><div class="edicion"><div class="wrap">
-<div class="title" id="calendario"><div><h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1><p>Calendario actualizado el <time id="revision" datetime="{{REVISION_ISO}}">{{FECHA_REVISION}}</time></p>
+<div class="title" id="calendario"><div><h1 id="calendar-title">Próximos exámenes de admisión en Perú</h1><p><span data-nosnippet id="revision">Calendario actualizado el {{FECHA_REVISION}}</span></p>
 <div class="mobile"><a href="/puntajes/" id="to-grades">Puntajes por carrera</a><a href="/noticias/">Noticias</a></div></div>
 <nav class="escudos" aria-label="Admisión por universidad">
     <svg class="papeleria" aria-hidden="true" focusable="false" viewBox="0 0 400 130">
@@ -93,7 +93,11 @@
 <label id="pub"><input type="checkbox" id="public">Solo públicas</label></div>
 <div class="quick"><label id="active"><input type="checkbox" id="open">Inscripciones abiertas</label><label hidden id="exact"><input type="checkbox" id="day">Con día confirmado</label>
 <button id="clear" class="quiet" hidden>Limpiar</button><a class="quiet" id="all" href="/#directorio">Directorio</a></div></div>
-<div class="meta between"><span id="count" role="status" data-nosnippet>{{PROXIMOS_COUNT}} evaluaciones</span></div>
+<div class="meta between">
+    <div id="daily-summary" data-nosnippet>{{RESUMEN_FECHAS}}</div>
+    <a id="senati-link" href="/senati/" hidden>SENATI 2027 · Carreras, sedes e inscripción</a>
+    <span id="count" role="status" data-nosnippet>{{PROXIMOS_COUNT}} evaluaciones</span>
+</div>
 <div id="list">
     <ul class="events" id="calendar-events" aria-label="Exámenes y evaluaciones" role="list">
 {{EVENTOS}}
@@ -101,13 +105,15 @@
 </div>
 <button id="more" class="more" hidden>Ver más fechas</button>
 <nav id="por-mes" aria-label="Calendario de admisión por mes">{{MESES}}</nav>
-<details class="calendar-archive" data-nosnippet id="calendar-archive"{{OCULTAR_ARCHIVO}}>
+<div data-nosnippet>
+<details class="calendar-archive" id="calendar-archive"{{OCULTAR_ARCHIVO}}>
     <summary>Consultar fechas pasadas</summary>
     <ul class="events" id="calendar-past-events" aria-label="Exámenes y evaluaciones anteriores" role="list">
 {{EVENTOS_PASADOS}}
     </ul>
 </details>
-<noscript><p class="recover"><a href="/institutos/">Ver todas las convocatorias de institutos y SENATI</a></p></noscript>
+</div>
+<p class="recover"><a href="/institutos/">Admisión en institutos</a> · <a href="/senati/">Guía de admisión SENATI 2027</a></p>
 </section>
 <aside id="puntajes"><section id="scores" class="paper" aria-roledescription="carrusel" aria-labelledby="score-title">
  <div class="score-head">

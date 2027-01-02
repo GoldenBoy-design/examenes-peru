@@ -3,19 +3,77 @@
     "codigo": "senati",
     "nombre": "SENATI",
     "formacion": "Tecnológica",
-    "departamento": "Lima",
-    "ubicacion": "Independencia, Lima (sede central) y sedes en el país",
-    "periodo": "Según la sede",
-    "proceso": "Admisión a carreras técnicas",
-    "nota": "Consulta el cierre y las vacantes de tu carrera en el calendario oficial por sede.",
+    "ubicacion": "Sedes en el Perú y campus virtual",
+    "sedes": {
+      "Amazonas": "Chachapoyas, Utcubamba",
+      "Áncash": "Chimbote - Universitaria, Huaraz - Los Girasoles",
+      "Apurímac": "Andahuaylas, Abancay",
+      "Arequipa": "Arequipa, Mollendo",
+      "Ayacucho": "Ayacucho",
+      "Cajamarca": "Cajamarca - Baños del Inca, Jaén",
+      "Callao": "Ventanilla",
+      "Cusco": "Cusco",
+      "Huancavelica": "Huancavelica",
+      "Huánuco": "Huánuco",
+      "Ica": "Pisco, Chincha, Ica",
+      "Junín": "Huancayo - Las Violetas, La Oroya, San Ramón, Río Negro",
+      "La Libertad": "Trujillo - Parque Industrial, Trujillo ETI-Idiomas",
+      "Lambayeque": "Chiclayo",
+      "Lima": "Cañete, San Juan de Lurigancho, Surquillo, Surquillo - CTA, San Martín de Porres, Villa El Salvador, Cercado de Lima, Huaura, Independencia",
+      "Loreto": "Iquitos - Pampa Chica, Yurimaguas",
+      "Madre de Dios": "Puerto Maldonado",
+      "Moquegua": "Ilo - Pampa Inalámbrica",
+      "Pasco": "Cerro de Pasco - Industrial",
+      "Piura": "Talara - Aproviser, Sechura, Paita, Sullana",
+      "Puno": "Puno",
+      "San Martín": "Moyobamba, Tarapoto",
+      "Tacna": "Tacna - Baquijano y Carrillo, Tacna - Gregorio Albacarrín",
+      "Tumbes": "Tumbes",
+      "Ucayali": "Pucallpa",
+      "Virtual": "Campus Virtual"
+    },
+    "periodo": "Por sede",
+    "proceso": "Admisión 2027-10 · Ingreso directo",
+    "guia": "/senati/",
+    "nota": "La postulación regular es gratuita. Verifica el cierre y las vacantes de tu carrera en el calendario de tu sede.",
     "plazos": [
-      "Independencia, Lima: la Escuela Superior anuncia inscripciones abiertas para 2027. El portal aún no indica el cierre.",
-      "Chimbote, Áncash: cierre indicado para el 3 de febrero a las 8:00 p. m. El calendario de la sede no especifica el año."
+      "SENATI anuncia ingreso directo en la convocatoria regular, sin una fecha nacional de examen.",
+      "En Independencia, Lima, la Escuela Superior anuncia inscripciones para 2027 en carreras de cuatro años."
     ],
     "fuente": "https://www.senati.edu.pe/admision",
     "etiqueta": "Ver fechas por sede",
     "postulacion": "https://admision.senati.edu.pe/",
     "escuela": "https://escuelasuperior.senati.edu.pe/"
+  },
+  "sencico": {
+    "nombre": "SENCICO",
+    "formacion": "Tecnológica",
+    "ubicacion": "Según la carrera y filial",
+    "sedes": {
+      "Arequipa": "Arequipa", "Ayacucho": "Ayacucho", "Cajamarca": "Cajamarca",
+      "Cusco": "Cusco", "Junín": "Huancayo", "La Libertad": "Trujillo",
+      "Lambayeque": "Chiclayo", "Lima": "Lima", "Loreto": "Iquitos",
+      "Piura": "Piura", "Puno": "Puno", "Tacna": "Tacna", "Ucayali": "Pucallpa"
+    },
+    "fuente": "https://escuela.sencico.gob.pe/wp-content/uploads/2026/12/Guia_de_Admision_2027.pdf#page=22",
+    "etiqueta": "Guía de admisión 2027",
+    "postulacion": "https://admision.sencico.gob.pe/",
+    "evaluaciones": [
+      {
+        "codigo": "sencico-admision",
+        "proceso": "Examen de admisión 2027-I",
+        "fecha": "2027-02-27",
+        "inscripcion": { "fin": "2027-02-25" },
+        "nota": "El examen es presencial incluso para los programas virtuales. Elige la filial al inscribirte. Los resultados se publican el 27 de febrero."
+      },
+      {
+        "codigo": "sencico-exoneracion",
+        "proceso": "Examen de exoneración 2027-I",
+        "fecha": "2027-03-12",
+        "inscripcion": { "fin": "2027-03-10" },
+        "nota": "El plazo incluye traslados. Consulta los requisitos de tu modalidad en la guía. Resultados el 12 de marzo."
+      }
+    ]
   },
   "convocatorias": {
     "0337915": {

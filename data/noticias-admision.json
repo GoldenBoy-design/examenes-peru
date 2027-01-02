@@ -456,8 +456,8 @@
   },
   {
     "slug": "unac-examen-general-diciembre-2026",
-    "titulo_busqueda": "Resultados UNAC 2026-II | Examen del 20 de diciembre en PDF",
-    "descripcion_busqueda": "Consulta los resultados del examen general de admisión UNAC 2026-II. Busca tu puntaje por escuela en el PDF oficial y revisa los plazos para la constancia.",
+    "titulo_busqueda": "Resultados UNAC 2026-II | Consulta por código y PDF oficial",
+    "descripcion_busqueda": "Busca tu código de postulante en el PDF oficial del examen del 20 de diciembre de 2026. Revisa tu puntaje y las fechas para la constancia de ingreso.",
     "institucion": "unac",
     "imagen": "unac",
     "lugar": "Callao",
@@ -537,8 +537,8 @@
   },
   {
     "slug": "unsaac-primera-oportunidad-diciembre-2026",
-    "titulo_busqueda": "Resultados UNSAAC Primera Oportunidad 2027 por carrera",
-    "descripcion_busqueda": "Consulta tu nota en los resultados oficiales de Primera Oportunidad UNSAAC 2027. Elige tu carrera y sede para revisar el examen del 12 de diciembre de 2026.",
+    "titulo_busqueda": "Resultados UNSAAC 2027 | Primera Oportunidad por carrera",
+    "descripcion_busqueda": "Elige tu carrera y sede en el listado oficial de la UNSAAC. Busca tu apellido y verifica tu nota del examen del 12 de diciembre de 2026.",
     "institucion": "unsaac",
     "imagen": "unsaac",
     "lugar": "Cusco",
@@ -889,8 +889,8 @@
   },
   {
     "slug": "unprg-extraordinario-egresados-2026-febrero-2027",
-    "titulo_busqueda": "Admisión UNPRG 2027-I | Extraordinario del 7 de febrero",
-    "descripcion_busqueda": "La UNPRG tomará un examen para egresados de secundaria de 2026 el 7 de febrero de 2027. Revisa las fechas de pago e inscripción.",
+    "titulo_busqueda": "Examen Pedro Ruiz Gallo 2027 | Extraordinario del 7 de febrero",
+    "descripcion_busqueda": "La UNPRG evaluará a los egresados de secundaria de 2026. Paga del 6 al 27 de enero de 2027 e inscríbete en línea del 9 al 28 de enero.",
     "institucion": "unprg",
     "imagen": "unitru",
     "lugar": "Lambayeque",
